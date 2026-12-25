@@ -20,6 +20,11 @@ export default defineConfig({
       favicon: '/favicon.svg',
       social: [
         {
+          icon: 'open-book',
+          label: 'Docs',
+          href: '/getting-started/introduction/',
+        },
+        {
           icon: 'github',
           label: 'GitHub',
           href: 'https://github.com/RJLABS/c3coreThree',
