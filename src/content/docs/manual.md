@@ -37,6 +37,22 @@ Follow these steps in order for a new or newly installed gateway.
 
 ### Step 3 — Configure Wi-Fi
 
+You can set the Wi-Fi parameters in two ways: from the WebUI when the gateway is already reachable, or in **AP mode** using the GPIO0 push button.
+
+#### Option A — Using AP mode (GPIO0 button)
+
+Use this method for first-time setup or when the gateway is not connected to your Wi-Fi network yet.
+
+1. Make sure the gateway is powered on.
+2. Press the **GPIO0 push button 6 times**.
+3. The gateway enters **AP mode** and broadcasts a Wi-Fi access point named **`chetree_xxx`** (for example `chetree_DA98`).
+4. On your phone or laptop, connect to the **`chetree_xxx`** Wi-Fi network.
+5. Open the gateway WebUI in your browser (in AP mode the default address is usually `http://192.168.4.1/`).
+6. Open **Config → WiFi**, enter your Wi-Fi parameters, and click **Save**.
+7. Reconnect your phone or laptop to your normal Wi-Fi network, then open the gateway at its new IP address.
+
+#### Option B — From the WebUI (gateway already on the network)
+
 From the sidebar, open **Config**, then click **WiFi**.
 
 [![Config WiFi page](/images/manual/config-wifi.png)](/images/manual/config-wifi.png)
@@ -283,6 +299,7 @@ The **Tools** page contains diagnostic utilities:
 | Problem | What to check |
 | --- | --- |
 | Cannot open the WebUI | Make sure your device is on the same Wi-Fi network. Confirm the gateway IP on your router or try the hostname from the **Info** page |
+| Gateway is not on Wi-Fi / need to change network | Press the **GPIO0 push button 6 times** to enter AP mode, connect to the **`chetree_xxx`** access point, then open **Config → WiFi** and save your Wi-Fi parameters |
 | Wi-Fi network not listed | Click **Scan for all WiFi Networks** on the WiFi page, or type the network name manually. Use a 2.4 GHz network |
 | No values on the dashboard | Check sensor wiring and power. On **Devices**, confirm the channel and register exist, click **Read now** for Modbus, and check the polling interval |
 | Telemetry is not sent | On **Sync**, confirm **Enabled** is checked and the destination is enabled. Only the first enabled destination is used. Click **Test** and check **Last HTTP result** in **Offline queue** |
