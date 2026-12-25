@@ -21,13 +21,13 @@ export default defineConfig({
       social: [
         {
           icon: 'open-book',
-          label: 'Docs',
-          href: '/getting-started/introduction/',
+          label: 'Manual',
+          href: '/manual/',
         },
         {
           icon: 'github',
           label: 'GitHub',
-          href: 'https://github.com/RJLABS/c3coreThree',
+          href: 'https://github.com/RJLABS/rjlabs.github.io',
         },
       ],
       editLink: {
@@ -54,46 +54,8 @@ export default defineConfig({
       ],
       sidebar: [
         {
-          label: 'Start here',
-          items: [
-            { label: 'What is Chetree?', slug: 'getting-started/introduction' },
-            { label: 'Quick start', slug: 'getting-started/quickstart' },
-            { label: 'Flashing & OTA', slug: 'getting-started/flashing' },
-            { label: 'Dashboard tour', slug: 'getting-started/dashboard' },
-          ],
-        },
-        {
-          label: 'Guides',
-          items: [
-            { label: 'Devices & channels', slug: 'guides/devices' },
-            { label: 'Analog inputs', slug: 'guides/analog' },
-            { label: 'Formulas', slug: 'guides/formulas' },
-            { label: 'CSV storage', slug: 'guides/csv-storage' },
-            { label: 'Sync & offline queue', slug: 'guides/sync' },
-            { label: 'Telemetry formatting', slug: 'guides/telemetry' },
-            { label: 'ThingsBoard integration', slug: 'guides/thingsboard' },
-            { label: 'WireGuard VPN', slug: 'guides/wireguard' },
-            { label: 'Firmware protection', slug: 'guides/firmware-protection' },
-          ],
-        },
-        {
-          label: 'Developer reference',
-          items: [
-            { label: 'Architecture', slug: 'development/architecture' },
-            { label: 'Building firmware', slug: 'development/build' },
-            { label: 'Gateway engine', slug: 'development/gateway-engine' },
-            { label: 'Sync engine', slug: 'development/sync-engine' },
-            { label: 'Testing & CI', slug: 'development/testing' },
-            { label: 'Contributing', slug: 'development/contributing' },
-          ],
-        },
-        {
-          label: 'Reference',
-          items: [
-            { label: 'Console commands', slug: 'reference/commands' },
-            { label: 'HTTP endpoints', slug: 'reference/endpoints' },
-            { label: 'Glossary', slug: 'reference/glossary' },
-          ],
+          label: 'End-user manual',
+          items: [{ label: 'Chetree-GW OS Manual', slug: 'manual' }],
         },
       ],
     }),

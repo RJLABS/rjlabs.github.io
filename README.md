@@ -26,22 +26,18 @@ Requires Node.js 24 (see `.nvmrc`).
 ├── astro.config.mjs            # Starlight config: title, sidebar, social links, site URL
 ├── public/
 │   ├── favicon.svg             # browser tab icon
-│   └── robots.txt              # crawler rules + sitemap URL
+│   ├── robots.txt              # crawler rules + sitemap URL
+│   └── images/manual/          # device WebUI screenshots used in the manual
 ├── src/
 │   ├── assets/
 │   │   ├── logo.svg            # nav/sidebar brand mark (Chetree tree + nodes)
 │   │   └── hero-monitoring.svg # landing hero: Chetree Water Monitoring preview
 │   ├── components/
 │   │   ├── Icon.astro          # inline SVG icon set
-│   │   └── Landing.astro       # landing page sections (features, pipeline, CTA, …)
+│   │   └── Landing.astro       # landing page sections (solutions, pillars, CTA, …)
 │   ├── content/docs/
 │   │   ├── index.mdx           # splash landing page (hero + <Landing />)
-│   │   ├── getting-started/    # intro, quick start, flashing & OTA, dashboard tour
-│   │   ├── guides/             # devices, analog, formulas, CSV, sync, telemetry,
-│   │   │                       # ThingsBoard, WireGuard, firmware protection
-│   │   ├── development/        # architecture, build, gateway engine, sync engine,
-│   │   │                       # testing & CI, contributing
-│   │   └── reference/          # console commands, HTTP endpoints, glossary
+│   │   └── manual.md           # Chetree-GW OS end-user manual (setup + every menu)
 │   └── styles/custom.css       # Chetree theme: fonts, accent colors, landing tokens
 └── .github/workflows/deploy.yml  # build + deploy to GitHub Pages on push to main
 ```
@@ -62,7 +58,7 @@ Requires Node.js 24 (see `.nvmrc`).
   `astro.config.mjs`. This repo must be named **`rjlabs.github.io`** to be served at the
   domain root. If you move to a project repo (e.g. `chetree-docs`), set `site` to
   `https://rjlabs.github.io/chetree-docs` and add `base: '/chetree-docs'`; internal
-  absolute links in docs (`/guides/...`) would then need the base prefix or relative paths.
+  absolute links in docs (`/manual/...`) would then need the base prefix or relative paths.
 
 ## Deploying to GitHub Pages
 
@@ -81,11 +77,15 @@ Requires Node.js 24 (see `.nvmrc`).
 > `backup/portfolio-src-2021` (old `master`) and `backup/portfolio-gh-pages-2021` (old
 > `gh-pages`) before this site replaced it.
 
-## Docs map
+## Docs
 
-| Section | Pages |
-| --- | --- |
-| Start here | What is Chetree?, Quick start, Flashing & OTA, Dashboard tour |
-| Guides | Devices & channels, Analog inputs, Formulas, CSV storage, Sync & offline queue, Telemetry formatting, ThingsBoard integration, WireGuard VPN, Firmware protection |
-| Developer reference | Architecture, Building firmware, Gateway engine, Sync engine, Testing & CI, Contributing |
-| Reference | Console commands, HTTP endpoints, Glossary |
+The documentation is intentionally minimal and end-user focused. For now it has one entry:
+
+- **`/manual/` — Chetree-GW OS Manual**: setup steps and a screenshot-guided tour of every
+  menu (Dashboard, Devices, Sync, Console, Info, CSV Storage, Config, Upgrade, Tools,
+  Restart) plus high-level troubleshooting.
+
+Screenshots live in `public/images/manual/` and were captured from the lab gateway at
+`192.168.196.165`. To refresh them after a UI change, open each menu on the gateway (width
+~1680 px) and replace the matching PNG. Additional manual pages can be added under
+`src/content/docs/manual/` and listed in the `sidebar` in `astro.config.mjs`.
