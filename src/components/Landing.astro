@@ -1,6 +1,12 @@
 ---
 import Icon from './Icon.astro';
 
+interface Props {
+  docsLink?: string;
+}
+
+const { docsLink = '/manual/' } = Astro.props;
+
 const WA_LINK =
   'https://wa.me/6281222332260?text=Halo%20Chetree%2C%20saya%20ingin%20konsultasi%20mengenai%20solusi%20IoT%20monitoring.';
 
@@ -101,7 +107,7 @@ const pillars = [
         </a>
       </div>
       <p class="docs-hint">
-        Butuh panduan penggunaan gateway? <a href="/manual/">Baca manual Chetree-GW OS <Icon name="arrow" size={14} /></a>
+        Butuh panduan penggunaan gateway? <a href={docsLink}>Baca manual Chetree-GW OS <Icon name="arrow" size={14} /></a>
       </p>
     </div>
 
@@ -132,7 +138,7 @@ const pillars = [
       <span>·</span>
       <a href="https://chetree.com/kontak/" target="_blank" rel="noopener noreferrer">Kontak</a>
       <span>·</span>
-      <a href="/manual/">Manual</a>
+      <a href={docsLink}>Manual</a>
     </p>
   </footer>
 </div>

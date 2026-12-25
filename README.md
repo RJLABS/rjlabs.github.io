@@ -37,7 +37,8 @@ Requires Node.js 24 (see `.nvmrc`).
 │   │   └── Landing.astro       # landing page sections (solutions, pillars, CTA, …)
 │   ├── content/docs/
 │   │   ├── index.mdx           # splash landing page (hero + <Landing />)
-│   │   └── manual.md           # Chetree-GW OS end-user manual (setup + every menu)
+│   │   ├── manual.md           # Chetree-GW OS end-user manual, English (/manual/)
+│   │   └── id/                 # Bahasa Indonesia locale (/id/, /id/manual/)
 │   └── styles/custom.css       # Chetree theme: fonts, accent colors, landing tokens
 └── .github/workflows/deploy.yml  # build + deploy to GitHub Pages on push to main
 ```
@@ -81,9 +82,12 @@ Requires Node.js 24 (see `.nvmrc`).
 
 The documentation is intentionally minimal and end-user focused. For now it has one entry:
 
-- **`/manual/` — Chetree-GW OS Manual**: setup steps and a screenshot-guided tour of every
-  menu (Dashboard, Devices, Sync, Console, Info, CSV Storage, Config, Upgrade, Tools,
+- **`/manual/` — Chetree-GW OS Manual** (English): setup steps and a screenshot-guided tour of
+  every menu (Dashboard, Devices, Sync, Console, Info, CSV Storage, Config, Upgrade, Tools,
   Restart) plus high-level troubleshooting.
+- **`/id/manual/` — Manual Chetree-GW OS** (Bahasa Indonesia): the same manual translated.
+  Starlight's language selector (enabled via `defaultLocale`/`locales` in `astro.config.mjs`)
+  switches between `/` (English locale) and `/id/` (Indonesian locale).
 
 Screenshots live in `public/images/manual/` and were captured from the lab gateway at
 `192.168.196.165`. To refresh them after a UI change, open each menu on the gateway (width

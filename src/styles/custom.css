@@ -153,6 +153,16 @@ site-search button {
   border-radius: 0.6rem;
 }
 
+/* Give the header language and theme selects enough room for longer labels
+   such as “Bahasa Indonesia” and “Otomatis”. */
+starlight-lang-select label {
+  --sl-select-width: 13.5em !important;
+}
+
+starlight-theme-select label {
+  --sl-select-width: 7.5em !important;
+}
+
 /* Scrollbar (subtle, WebKit) */
 * {
   scrollbar-width: thin;

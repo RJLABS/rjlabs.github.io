@@ -13,17 +13,17 @@ export default defineConfig({
       title: 'Chetree',
       description:
         'Chetree — solusi IoT & telemetri terintegrasi: AWLR, data logger, gateway, dan dashboard IoT untuk monitoring sungai, sumur pantau, serta aset indoor dan outdoor.',
+      defaultLocale: 'root',
+      locales: {
+        root: { label: 'English', lang: 'en' },
+        id: { label: 'Bahasa Indonesia', lang: 'id' },
+      },
       logo: {
         src: './src/assets/logo.svg',
         replacesTitle: false,
       },
       favicon: '/favicon.svg',
       social: [
-        {
-          icon: 'open-book',
-          label: 'Manual',
-          href: '/manual/',
-        },
         {
           icon: 'github',
           label: 'GitHub',
@@ -55,7 +55,14 @@ export default defineConfig({
       sidebar: [
         {
           label: 'End-user manual',
-          items: [{ label: 'Chetree-GW OS Manual', slug: 'manual' }],
+          translations: { id: 'Panduan pengguna' },
+          items: [
+            {
+              label: 'Chetree-GW OS Manual',
+              translations: { id: 'Manual Chetree-GW OS' },
+              slug: 'manual',
+            },
+          ],
         },
       ],
     }),
