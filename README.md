@@ -1,8 +1,8 @@
 # Chetree — landing page & documentation
 
-Product landing page and developer documentation for **Chetree OS**, an industrial IoT
-gateway firmware for ESP32 (Modbus + analog acquisition, edge formulas, offline-first SD sync,
-ThingsBoard telemetry).
+Minimal company landing page (based on [chetree.com](https://chetree.com)) and developer
+documentation for **Chetree** — IoT & telemetry solutions (AWLR, data logger, gateway, dan
+dashboard IoT) and the Chetree OS ESP32 gateway firmware.
 
 Built with [Astro](https://astro.build/) + [Starlight](https://starlight.astro.build/) and
 deployed to GitHub Pages at **https://rjlabs.github.io/**.
@@ -30,7 +30,7 @@ Requires Node.js 24 (see `.nvmrc`).
 ├── src/
 │   ├── assets/
 │   │   ├── logo.svg            # nav/sidebar brand mark (Chetree tree + nodes)
-│   │   └── hero-gateway.svg    # landing hero illustration
+│   │   └── hero-monitoring.svg # landing hero: Chetree Water Monitoring preview
 │   ├── components/
 │   │   ├── Icon.astro          # inline SVG icon set
 │   │   └── Landing.astro       # landing page sections (features, pipeline, CTA, …)
@@ -48,8 +48,11 @@ Requires Node.js 24 (see `.nvmrc`).
 
 ## Editing content
 
-- **Landing page copy** lives in `src/components/Landing.astro` (feature cards, stats,
-  quick start steps, CTA). Hero copy lives in `src/content/docs/index.mdx`.
+- **Landing page** is a minimal Indonesian company page based on [chetree.com](https://chetree.com):
+  hero copy lives in `src/content/docs/index.mdx`, and the solutions grid, pillars, contact CTA,
+  and footer live in `src/components/Landing.astro`. External links point to chetree.com pages;
+  the "Baca Dokumentasi" link points to the internal docs. Hero art is
+  `src/assets/hero-monitoring.svg` (a Water Monitoring dashboard preview).
 - **Docs pages** are Markdown in `src/content/docs/`. The sidebar is defined explicitly in
   `astro.config.mjs` under `starlight({ sidebar })`; add an entry there when you add a page,
   or change an entry to use `autogenerate` if you prefer file-based ordering.

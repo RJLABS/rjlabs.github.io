@@ -7,46 +7,46 @@
   --sl-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --ch-display: 'Space Grotesk Variable', 'Space Grotesk', 'Inter Variable', ui-sans-serif, sans-serif;
 
-  /* Dark theme (default in Starlight) */
-  --sl-color-accent-low: #0a2f25;
-  --sl-color-accent: #10b981;
-  --sl-color-accent-high: #a7f3d0;
-  --sl-color-bg-nav: #061a15;
-  --sl-color-bg-sidebar: #071f19;
-  --sl-color-hairline-shade: #123c30;
-  --sl-color-hairline: #143f33;
+  /* Dark theme (default in Starlight) — aligned with chetree.com palette */
+  --sl-color-accent-low: #0a2f27;
+  --sl-color-accent: #19b394;
+  --sl-color-accent-high: #9ef0dd;
+  --sl-color-bg-nav: #060c0a;
+  --sl-color-bg-sidebar: #08120f;
+  --sl-color-hairline-shade: #20312a;
+  --sl-color-hairline: #1a2b24;
 
   /* Landing page tokens */
-  --ch-border: rgba(110, 231, 183, 0.16);
-  --ch-border-strong: rgba(110, 231, 183, 0.32);
-  --ch-card-bg: linear-gradient(180deg, rgba(13, 52, 41, 0.72), rgba(6, 28, 22, 0.72));
-  --ch-card-bg-solid: #08241d;
-  --ch-muted: #9cc9b9;
-  --ch-heading: #f0fdf8;
-  --ch-eyebrow: #6ee7b7;
-  --ch-chip-bg: rgba(16, 185, 129, 0.12);
-  --ch-glow: radial-gradient(60% 60% at 50% 0%, rgba(16, 185, 129, 0.16), transparent 70%);
-  --ch-code-bg: #04140f;
+  --ch-border: rgba(124, 245, 214, 0.16);
+  --ch-border-strong: rgba(124, 245, 214, 0.32);
+  --ch-card-bg: linear-gradient(180deg, rgba(15, 47, 39, 0.72), rgba(6, 25, 20, 0.72));
+  --ch-card-bg-solid: #0c1411;
+  --ch-muted: #93a49c;
+  --ch-heading: #eef5f1;
+  --ch-eyebrow: #7cf5d6;
+  --ch-chip-bg: rgba(25, 179, 148, 0.12);
+  --ch-glow: radial-gradient(60% 60% at 50% 0%, rgba(25, 179, 148, 0.16), transparent 70%);
+  --ch-code-bg: #04110d;
 }
 
 :root[data-theme='light'] {
-  --sl-color-accent-low: #d5f9e7;
-  --sl-color-accent: #047857;
-  --sl-color-accent-high: #064e3b;
-  --sl-color-bg-nav: #f4fbf7;
-  --sl-color-bg-sidebar: #f4fbf7;
-  --sl-color-hairline-shade: #cbe8db;
-  --sl-color-hairline: #d3ebdf;
+  --sl-color-accent-low: #d3f3ec;
+  --sl-color-accent: #0f7a5a;
+  --sl-color-accent-high: #0a5a43;
+  --sl-color-bg-nav: #f5f7f6;
+  --sl-color-bg-sidebar: #f5f7f6;
+  --sl-color-hairline-shade: #dbe6e2;
+  --sl-color-hairline: #e2e8e5;
 
-  --ch-border: rgba(6, 78, 59, 0.13);
-  --ch-border-strong: rgba(6, 78, 59, 0.26);
-  --ch-card-bg: linear-gradient(180deg, #ffffff, #f5fbf8);
+  --ch-border: rgba(15, 122, 90, 0.14);
+  --ch-border-strong: rgba(15, 122, 90, 0.28);
+  --ch-card-bg: linear-gradient(180deg, #ffffff, #f5f7f6);
   --ch-card-bg-solid: #ffffff;
-  --ch-muted: #46685c;
-  --ch-heading: #062a20;
-  --ch-eyebrow: #047857;
-  --ch-chip-bg: rgba(4, 120, 87, 0.08);
-  --ch-glow: radial-gradient(60% 60% at 50% 0%, rgba(16, 185, 129, 0.13), transparent 70%);
+  --ch-muted: #55645f;
+  --ch-heading: #0f1a17;
+  --ch-eyebrow: #0f7a5a;
+  --ch-chip-bg: rgba(15, 122, 90, 0.08);
+  --ch-glow: radial-gradient(60% 60% at 50% 0%, rgba(25, 179, 148, 0.12), transparent 70%);
   --ch-code-bg: #06231b;
 }
 
@@ -96,10 +96,10 @@ body {
 }
 
 .hero .actions a.button.primary {
-  background: linear-gradient(135deg, #10b981, #059669);
+  background: linear-gradient(135deg, #19b394, #0f7a5a);
   border-color: transparent;
-  color: #032119;
-  box-shadow: 0 10px 30px -10px rgba(16, 185, 129, 0.7);
+  color: #031f19;
+  box-shadow: 0 10px 30px -10px rgba(25, 179, 148, 0.7);
 }
 
 :root[data-theme='light'] .hero .actions a.button.primary {

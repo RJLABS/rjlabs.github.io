@@ -1,306 +1,148 @@
 ---
 import Icon from './Icon.astro';
 
-const stats = [
-  { value: 'ESP32-S2', label: 'Reference gateway target' },
-  { value: '8 rows / 2 KB', label: 'Max batched sync payload' },
-  { value: 'HTTP · MQTT', label: 'ThingsBoard transports' },
-  { value: 'SD + Flash', label: 'Offline queue & ack store' },
-];
+const WA_LINK =
+  'https://wa.me/6281222332260?text=Halo%20Chetree%2C%20saya%20ingin%20konsultasi%20mengenai%20solusi%20IoT%20monitoring.';
 
-const features = [
+const solutions = [
   {
-    icon: 'plug',
-    title: 'Multi-source acquisition',
-    body: 'Bind Modbus registers, auto-detected sensors, and analog channels into one clean, processed value per tag.',
-    tags: ['Modbus RTU/TCP', 'Sensors', 'ADS1115'],
-  },
-  {
-    icon: 'sigma',
-    title: 'Edge processing with formulas',
-    body: 'Apply calibration and EasyFormula expressions at the edge. Invalid, domain, or non-finite results are rejected before they leave the device.',
-    tags: ['Calibration', 'EasyFormula', '%value%'],
+    icon: 'monitor',
+    title: 'AWLR & Pemantauan Air',
+    body: 'Pantau tinggi muka air sungai, sumur, dan saluran secara otomatis dengan pengiriman data jarak jauh.',
+    href: 'https://chetree.com/solusi/water-monitoring/',
   },
   {
     icon: 'database',
-    title: 'Offline-first SD queue',
-    body: 'CSV logs and the send queue live on SD. Batched sends advance only after an ack, so outages and reboots never lose a row.',
-    tags: ['At-least-once', 'Ack v2', 'Retention'],
+    title: 'Data Logger',
+    body: 'Rekam data sensor secara berkala dan simpan dengan aman di perangkat, siap dikirim ke server.',
+    href: 'https://chetree.com/produk/data-logger/',
+  },
+  {
+    icon: 'plug',
+    title: 'Gateway & Konektivitas',
+    body: 'Hubungkan perangkat di lokasi ke jaringan dan server melalui gateway yang andal.',
+    href: 'https://chetree.com/produk/gateway/',
   },
   {
     icon: 'cloud',
-    title: 'ThingsBoard-ready telemetry',
-    body: 'Shape payloads with a pure Berry formatter and publish telemetry plus system attributes over HTTP or MQTT.',
-    tags: ['Berry', 'Attributes', 'Profiles'],
-  },
-  {
-    icon: 'monitor',
-    title: 'Local-first dashboard',
-    body: 'Watch raw versus processed values, configure devices, inspect sync diagnostics, and download CSVs straight from the device.',
-    tags: ['/gwt', '/gws', '/csv'],
-  },
-  {
-    icon: 'shield',
-    title: 'Hardened by design',
-    body: 'Bind firmware to a specific chip with the Chetree signature, reach private networks over WireGuard, and recover safely through OTA.',
-    tags: ['Chip binding', 'WireGuard', 'Safeboot'],
+    title: 'Dashboard IoT',
+    body: 'Pantau status perangkat, data terkini, dan riwayat pengukuran dari satu dashboard online.',
+    href: 'https://chetree.com/produk/device-management-online-dashboard/',
   },
 ];
 
-const steps = [
+const pillars = [
   {
-    num: '01',
-    title: 'Acquire',
-    body: 'Poll Modbus registers, detected sensors, and analog channels on a fixed cadence.',
+    title: 'Otomatis',
+    body: 'Sensor mengirim data langsung ke server, tanpa jeda dan tanpa pencatatan manual.',
   },
   {
-    num: '02',
-    title: 'Process',
-    body: 'Bind the source, apply calibration, then evaluate the formula to get the final value.',
+    title: 'Terpusat',
+    body: 'Semua perangkat dan semua datanya dalam satu dashboard.',
   },
   {
-    num: '03',
-    title: 'Buffer',
-    body: 'Append final values to the CSV log and send queue on SD — even while the link is down.',
-  },
-  {
-    num: '04',
-    title: 'Deliver',
-    body: 'Batch JSON objects into a ThingsBoard request and advance the queue offset only on ack.',
-  },
-];
-
-const docsMap = [
-  {
-    icon: 'compass',
-    title: 'Use the gateway',
-    body: 'Quick start, device binding, analog setup, formulas, CSV storage, sync, and ThingsBoard integration.',
-    href: '/getting-started/introduction/',
-    cta: 'Open user guides',
-  },
-  {
-    icon: 'code',
-    title: 'Build & extend',
-    body: 'Architecture map, gateway engine, sync engine internals, PlatformIO build flags, memory budget, and CI.',
-    href: '/development/architecture/',
-    cta: 'Open developer docs',
-  },
-  {
-    icon: 'book',
-    title: 'Reference',
-    body: 'Console commands, HTTP endpoints, and a glossary of gateway, queue, and telemetry terms.',
-    href: '/reference/commands/',
-    cta: 'Open reference',
+    title: 'Terpantau',
+    body: 'Status perangkat dan riwayat data bisa diakses kapan saja lewat browser.',
   },
 ];
 ---
 
 <div class="landing-root">
-  <!-- Stats strip -->
-  <section class="stats" aria-label="Chetree at a glance">
-    {stats.map((s) => (
-      <div class="stat">
-        <div class="stat-value">{s.value}</div>
-        <div class="stat-label">{s.label}</div>
-      </div>
-    ))}
-  </section>
-
-  <!-- Features -->
-  <section class="section" aria-labelledby="features-title">
+  <!-- Solutions -->
+  <section class="section" aria-labelledby="solusi-title">
     <div class="section-head">
-      <p class="eyebrow">Everything at the edge</p>
-      <h2 id="features-title">Built for substations, plants, and remote sites</h2>
+      <p class="eyebrow">Solusi</p>
+      <h2 id="solusi-title">Satu sistem untuk monitoring lapangan</h2>
       <p class="lead">
-        Chetree OS turns an ESP32 into an industrial gateway: acquire field data, process it locally,
-        buffer it through outages, and deliver clean telemetry to ThingsBoard.
+        Dari pemantauan air hingga dashboard terpusat — perangkat, konektivitas, dan layanan
+        yang saling terhubung.
       </p>
     </div>
-    <div class="feature-grid">
-      {features.map((f) => (
-        <article class="feature-card">
-          <div class="feature-icon"><Icon name={f.icon} /></div>
-          <h3>{f.title}</h3>
-          <p>{f.body}</p>
-          <div class="tags">
-            {f.tags.map((t) => <span class="tag">{t}</span>)}
-          </div>
-        </article>
-      ))}
-    </div>
-  </section>
-
-  <!-- Pipeline -->
-  <section class="section" aria-labelledby="pipeline-title">
-    <div class="pipeline">
-      <div class="pipeline-copy">
-        <p class="eyebrow">From sensor to dashboard</p>
-        <h2 id="pipeline-title">No sample left behind</h2>
-        <p class="lead">
-          Every channel moves through the same auditable pipeline. Raw counts stay visible for
-          commissioning, while processed values drive sends, CSV, and the dashboard.
-        </p>
-        <ol class="steps">
-          {steps.map((s) => (
-            <li class="step">
-              <span class="step-num">{s.num}</span>
-              <div>
-                <h3>{s.title}</h3>
-                <p>{s.body}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </div>
-
-      <div class="pipeline-visual" aria-label="Example telemetry flow">
-        <div class="visual-bar">
-          <span class="dot red"></span><span class="dot amber"></span><span class="dot green"></span>
-          <span class="visual-title">gateway / edge pipeline</span>
-        </div>
-        <div class="visual-body">
-          <div class="flow-row">
-            <span class="flow-label">modbus · ads1115 · sensors</span>
-            <span class="flow-value">raw counts</span>
-          </div>
-          <div class="flow-arrow">↓ calibrate + formula</div>
-          <div class="flow-row active">
-            <span class="flow-label">processed final</span>
-            <span class="flow-value">27.4 °C · 12.08 V</span>
-          </div>
-          <div class="flow-arrow">↓ SD queue · batch ack</div>
-          <div class="payload">
-            <div><span class="tok-p">{'{'}</span></div>
-            <div class="indent"><span class="tok-k">"ts"</span>: <span class="tok-n">1735120800</span>,</div>
-            <div class="indent"><span class="tok-k">"temperature"</span>: <span class="tok-n">27.4</span>,</div>
-            <div class="indent"><span class="tok-k">"voltage"</span>: <span class="tok-n">12.08</span>,</div>
-            <div class="indent"><span class="tok-k">"rssi"</span>: <span class="tok-n">-61</span></div>
-            <div><span class="tok-p">{'}'}</span> <span class="tok-c">// → ThingsBoard HTTP / MQTT</span></div>
-          </div>
-          <div class="flow-footer">
-            <span class="pulse"></span> queued on SD&nbsp;&nbsp;·&nbsp;&nbsp;acked&nbsp;&nbsp;·&nbsp;&nbsp;0 drops
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Quick start -->
-  <section class="section" aria-labelledby="start-title">
-    <div class="start">
-      <div class="start-copy">
-        <p class="eyebrow">Start in minutes</p>
-        <h2 id="start-title">Bring up your first gateway</h2>
-        <ol class="start-steps">
-          <li><strong>Build or flash</strong> the gateway firmware with PlatformIO env <code>tasmota32s2cdc-gw</code>.</li>
-          <li><strong>Connect Wi-Fi</strong> and open <code>http://&lt;device-ip&gt;/</code> for the Chetree dashboard.</li>
-          <li><strong>Bind a device</strong> on <code>/gwt</code>, then add a destination profile on <code>/gws</code>.</li>
-          <li><strong>Send telemetry</strong> to ThingsBoard over HTTP or MQTT and watch the queue drain.</li>
-        </ol>
-        <div class="start-actions">
-          <a class="btn primary" href="/getting-started/quickstart/">
-            Quick start guide <Icon name="arrow" size={18} />
-          </a>
-          <a class="btn ghost" href="/development/build/">
-            Build firmware
-          </a>
-        </div>
-      </div>
-
-      <div class="terminal" aria-label="Example build and console commands">
-        <div class="visual-bar">
-          <span class="dot red"></span><span class="dot amber"></span><span class="dot green"></span>
-          <span class="visual-title">developer shell</span>
-        </div>
-        <pre><code><span class="tok-c"># build the ESP32-S2 gateway target</span>
-<span class="tok-p">$</span> platformio run -e tasmota32s2cdc-gw
-
-<span class="tok-c"># check the BSS budget gate</span>
-<span class="tok-p">$</span> python3 tools/test_gateway_budget.py \
-    --env tasmota32s2cdc-gw --require
-
-<span class="tok-c"># talk to the device (Referer required for /cm)</span>
-<span class="tok-p">$</span> curl -H <span class="tok-s">'Referer: http://192.168.196.176/'</span> \
-    <span class="tok-s">'http://192.168.196.176/cm?cmnd=GwStatus'</span></code></pre>
-      </div>
-    </div>
-  </section>
-
-  <!-- Docs map -->
-  <section class="section" aria-labelledby="docs-title">
-    <div class="section-head">
-      <p class="eyebrow">Documentation</p>
-      <h2 id="docs-title">Find what you need</h2>
-    </div>
-    <div class="docs-grid">
-      {docsMap.map((d) => (
-        <a class="doc-card" href={d.href}>
-          <div class="doc-icon"><Icon name={d.icon} /></div>
-          <h3>{d.title}</h3>
-          <p>{d.body}</p>
-          <span class="doc-cta">{d.cta} <Icon name="arrow" size={16} /></span>
+    <div class="solution-grid">
+      {solutions.map((s) => (
+        <a class="solution-card" href={s.href} target="_blank" rel="noopener noreferrer">
+          <div class="solution-icon"><Icon name={s.icon} /></div>
+          <h3>{s.title}</h3>
+          <p>{s.body}</p>
+          <span class="solution-link">Selengkapnya <Icon name="arrow" size={15} /></span>
         </a>
       ))}
     </div>
   </section>
 
-  <!-- CTA -->
-  <section class="cta">
-    <div>
-      <h2>Ready to connect your field data?</h2>
-      <p>Read the quick start, flash a gateway, and send your first ack-tracked telemetry batch today.</p>
-    </div>
-    <div class="cta-actions">
-      <a class="btn primary" href="/getting-started/quickstart/">Get started <Icon name="arrow" size={18} /></a>
-      <a class="btn ghost" href="https://github.com/RJLABS/c3coreThree" target="_blank" rel="noopener noreferrer">
-        View on GitHub
-      </a>
-    </div>
+  <!-- Pillars -->
+  <section class="pillars" aria-label="Prinsip solusi Chetree">
+    {pillars.map((p, i) => (
+      <div class="pillar">
+        <span class="pillar-num">0{i + 1}</span>
+        <div>
+          <h3>{p.title}</h3>
+          <p>{p.body}</p>
+        </div>
+      </div>
+    ))}
   </section>
+
+  <!-- Contact CTA -->
+  <section class="cta" aria-labelledby="cta-title">
+    <div class="cta-copy">
+      <p class="eyebrow">Konsultasi gratis</p>
+      <h2 id="cta-title">Siap memantau tanpa rekaman manual?</h2>
+      <p class="lead">
+        Bicarakan kebutuhan monitoring Anda dengan tim Chetree — dari pemilihan sensor, instalasi,
+        hingga dukungan teknis setelah perangkat terpasang.
+      </p>
+      <div class="cta-actions">
+        <a class="btn primary" href={WA_LINK} target="_blank" rel="noopener noreferrer">
+          Konsultasi via WhatsApp <Icon name="arrow" size={17} />
+        </a>
+        <a class="btn ghost" href="https://chetree.com/" target="_blank" rel="noopener noreferrer">
+          Kunjungi chetree.com
+        </a>
+      </div>
+      <p class="docs-hint">
+        Butuh dokumentasi teknis gateway? <a href="/getting-started/introduction/">Baca dokumentasi <Icon name="arrow" size={14} /></a>
+      </p>
+    </div>
+
+    <address class="contact-card">
+      <div class="contact-row">
+        <span class="contact-label">Telepon / WhatsApp</span>
+        <a href="tel:+6281222332260">+62 812-2233-2260</a>
+      </div>
+      <div class="contact-row">
+        <span class="contact-label">Email</span>
+        <a href="mailto:info@chetree.com">info@chetree.com</a>
+      </div>
+      <div class="contact-row">
+        <span class="contact-label">Alamat</span>
+        <span>Jl. Lettu Sugiarno Km. 8, Muntilan, Magelang</span>
+      </div>
+      <div class="contact-row">
+        <span class="contact-label">Area layanan</span>
+        <span>Jakarta · Yogyakarta · Magelang · kota besar lain di Indonesia</span>
+      </div>
+    </address>
+  </section>
+
+  <footer class="landing-footer">
+    <p>© 2026 CV Cipta Reka Otomasi. Brand: Chetree.</p>
+    <p class="footer-links">
+      <a href="https://chetree.com/produk/" target="_blank" rel="noopener noreferrer">Produk</a>
+      <span>·</span>
+      <a href="https://chetree.com/kontak/" target="_blank" rel="noopener noreferrer">Kontak</a>
+      <span>·</span>
+      <a href="/getting-started/introduction/">Dokumentasi</a>
+    </p>
+  </footer>
 </div>
 
 <style>
   .landing-root {
     display: flex;
     flex-direction: column;
-    gap: clamp(3.5rem, 7vw, 6rem);
-    padding-block: 0 clamp(3rem, 6vw, 5rem);
-  }
-
-  /* Stats */
-  .stats {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 1px;
-    overflow: hidden;
-    border: 1px solid var(--ch-border);
-    border-radius: 1.25rem;
-    background: var(--ch-border);
-  }
-
-  .stat {
-    padding: 1.25rem 1.4rem;
-    background: var(--ch-card-bg-solid);
-  }
-
-  .stat-value {
-    font-family: var(--ch-display);
-    font-size: clamp(1.05rem, 1.7vw, 1.35rem);
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    color: var(--ch-heading);
-  }
-
-  .stat-label {
-    margin-top: 0.3rem;
-    font-size: 0.82rem;
-    color: var(--ch-muted);
-  }
-
-  /* Section headers */
-  .section-head {
-    max-width: 44rem;
-    margin-bottom: 2rem;
+    gap: clamp(3rem, 6vw, 5rem);
+    padding-block: 0 clamp(2rem, 4vw, 3rem);
   }
 
   .eyebrow {
@@ -315,295 +157,155 @@ const docsMap = [
   h2 {
     margin: 0;
     font-family: var(--ch-display);
-    font-size: clamp(1.7rem, 3.2vw, 2.4rem);
+    font-size: clamp(1.65rem, 3vw, 2.25rem);
     font-weight: 700;
     letter-spacing: -0.03em;
-    line-height: 1.12;
+    line-height: 1.14;
     color: var(--ch-heading);
   }
 
   .lead {
-    margin: 0.9rem 0 0;
-    font-size: 1.02rem;
+    margin: 0.85rem 0 0;
+    font-size: 1rem;
     line-height: 1.7;
     color: var(--ch-muted);
   }
 
-  /* Features */
-  .feature-grid {
+  .section-head {
+    max-width: 40rem;
+    margin-bottom: 1.75rem;
+  }
+
+  /* Solutions */
+  .solution-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 1rem;
   }
 
-  .feature-card {
-    position: relative;
+  .solution-card {
     display: flex;
     flex-direction: column;
-    padding: 1.4rem;
+    padding: 1.3rem;
     border: 1px solid var(--ch-border);
-    border-radius: 1.15rem;
+    border-radius: 1.1rem;
     background: var(--ch-card-bg);
+    text-decoration: none;
     transition: border-color 0.2s ease, transform 0.2s ease;
   }
 
-  .feature-card:hover {
+  .solution-card:hover {
     border-color: var(--ch-border-strong);
     transform: translateY(-2px);
+    text-decoration: none;
   }
 
-  .feature-icon,
-  .doc-icon {
+  .solution-icon {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 2.5rem;
-    height: 2.5rem;
-    border-radius: 0.75rem;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 0.7rem;
     background: var(--ch-chip-bg);
     border: 1px solid var(--ch-border);
     color: var(--ch-eyebrow);
   }
 
-  .feature-card h3,
-  .doc-card h3 {
-    margin: 1rem 0 0.45rem;
+  .solution-card h3 {
+    margin: 0.95rem 0 0.4rem;
     font-family: var(--ch-display);
-    font-size: 1.08rem;
+    font-size: 1.02rem;
     font-weight: 600;
     letter-spacing: -0.015em;
     color: var(--ch-heading);
   }
 
-  .feature-card p,
-  .doc-card p {
-    margin: 0;
-    font-size: 0.92rem;
-    line-height: 1.65;
-    color: var(--ch-muted);
+  .solution-card p {
     flex: 1;
+    margin: 0;
+    font-size: 0.89rem;
+    line-height: 1.62;
+    color: var(--ch-muted);
   }
 
-  .tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-    margin-top: 1.1rem;
-  }
-
-  .tag {
-    font-size: 0.7rem;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    padding: 0.25rem 0.55rem;
-    border-radius: 999px;
-    color: var(--ch-eyebrow);
-    background: var(--ch-chip-bg);
-    border: 1px solid var(--ch-border);
-  }
-
-  /* Pipeline */
-  .pipeline {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-    gap: clamp(1.5rem, 4vw, 3.5rem);
+  .solution-link {
+    display: inline-flex;
     align-items: center;
-    padding: clamp(1.5rem, 3.5vw, 2.75rem);
+    gap: 0.3rem;
+    margin-top: 1rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--ch-eyebrow);
+  }
+
+  /* Pillars */
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+    padding: 1.5rem 1.6rem;
     border: 1px solid var(--ch-border);
-    border-radius: 1.5rem;
-    background: var(--ch-card-bg), var(--ch-glow);
-    background-blend-mode: normal;
+    border-radius: 1.25rem;
+    background: var(--ch-card-bg-solid);
   }
 
-  .steps {
-    list-style: none;
-    margin: 1.75rem 0 0;
-    padding: 0;
+  .pillar {
     display: flex;
-    flex-direction: column;
-    gap: 1.1rem;
-  }
-
-  .step {
-    display: flex;
-    gap: 0.95rem;
+    gap: 0.85rem;
     align-items: flex-start;
   }
 
-  .step-num {
+  .pillar-num {
     flex: none;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 2.2rem;
-    height: 2.2rem;
-    border-radius: 0.65rem;
     font-family: var(--ch-display);
     font-size: 0.78rem;
     font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 0.28rem 0.5rem;
+    border-radius: 0.5rem;
     color: #032119;
-    background: linear-gradient(135deg, #6ee7b7, #10b981);
-    box-shadow: 0 6px 18px -8px rgba(16, 185, 129, 0.8);
+    background: linear-gradient(135deg, #7cf5d6, #19b394);
   }
 
-  .step h3 {
-    margin: 0.15rem 0 0.2rem;
+  .pillar h3 {
+    margin: 0.1rem 0 0.25rem;
     font-family: var(--ch-display);
-    font-size: 1rem;
+    font-size: 0.98rem;
     font-weight: 600;
     color: var(--ch-heading);
   }
 
-  .step p {
+  .pillar p {
     margin: 0;
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     line-height: 1.6;
     color: var(--ch-muted);
   }
 
-  /* Terminal / visual panels */
-  .pipeline-visual,
-  .terminal {
-    border-radius: 1.1rem;
-    overflow: hidden;
-    border: 1px solid rgba(110, 231, 183, 0.22);
-    background: #04140f;
-    box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.55);
-  }
-
-  .visual-bar {
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-    padding: 0.7rem 0.95rem;
-    border-bottom: 1px solid rgba(110, 231, 183, 0.14);
-    background: rgba(16, 185, 129, 0.06);
-  }
-
-  .dot {
-    width: 0.62rem;
-    height: 0.62rem;
-    border-radius: 999px;
-  }
-
-  .dot.red { background: #f87171; }
-  .dot.amber { background: #fbbf24; }
-  .dot.green { background: #34d399; }
-
-  .visual-title {
-    margin-left: 0.5rem;
-    font-family: var(--sl-font-mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.04em;
-    color: #86efac;
-  }
-
-  .visual-body {
-    padding: 1.15rem 1.2rem 1rem;
-    font-family: var(--sl-font-mono);
-    font-size: 0.8rem;
-    color: #a7f3d0;
-  }
-
-  .flow-row {
-    display: flex;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 0.65rem 0.8rem;
-    border-radius: 0.6rem;
-    border: 1px solid rgba(110, 231, 183, 0.16);
-    background: rgba(16, 185, 129, 0.05);
-  }
-
-  .flow-row.active {
-    border-color: rgba(52, 211, 153, 0.5);
-    background: rgba(16, 185, 129, 0.14);
-    color: #ecfdf5;
-  }
-
-  .flow-label { color: #6ee7b7; }
-  .flow-row.active .flow-label { color: #d1fae5; }
-  .flow-value { color: inherit; }
-
-  .flow-arrow {
-    padding: 0.35rem 0 0.35rem 0.8rem;
-    font-size: 0.72rem;
-    color: #5ea88d;
-  }
-
-  .payload {
-    margin-top: 0.35rem;
-    padding: 0.8rem 0.9rem;
-    border-radius: 0.6rem;
-    border: 1px solid rgba(110, 231, 183, 0.16);
-    background: #020c09;
-    line-height: 1.65;
-    color: #d1fae5;
-    overflow-x: auto;
-  }
-
-  .payload .indent { padding-left: 1.1rem; }
-  .tok-k { color: #6ee7b7; }
-  .tok-n { color: #fbbf24; }
-  .tok-p { color: #93c5fd; }
-  .tok-s { color: #fcd34d; }
-  .tok-c { color: #5f9c85; }
-
-  .flow-footer {
-    display: flex;
-    align-items: center;
-    margin-top: 0.9rem;
-    font-size: 0.72rem;
-    color: #86efac;
-  }
-
-  .pulse {
-    width: 0.5rem;
-    height: 0.5rem;
-    margin-right: 0.5rem;
-    border-radius: 999px;
-    background: #34d399;
-    box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.18);
-  }
-
-  /* Quick start */
-  .start {
+  /* CTA */
+  .cta {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
     gap: clamp(1.5rem, 4vw, 3rem);
     align-items: center;
+    padding: clamp(1.5rem, 3.5vw, 2.5rem);
+    border: 1px solid var(--ch-border-strong);
+    border-radius: 1.5rem;
+    background:
+      radial-gradient(55% 120% at 0% 50%, rgba(25, 179, 148, 0.16), transparent 70%),
+      var(--ch-card-bg-solid);
   }
 
-  .start-steps {
-    margin: 1.4rem 0 0;
-    padding-left: 1.15rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.7rem;
-    font-size: 0.96rem;
-    line-height: 1.65;
-    color: var(--ch-muted);
+  .cta .lead {
+    max-width: 34rem;
   }
 
-  .start-steps strong {
-    color: var(--ch-heading);
-    font-weight: 600;
-  }
-
-  .start-steps code {
-    font-size: 0.84em;
-    padding: 0.1rem 0.35rem;
-    border-radius: 0.35rem;
-    background: var(--ch-chip-bg);
-    color: var(--ch-eyebrow);
-  }
-
-  .start-actions,
   .cta-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.75rem;
-    margin-top: 1.6rem;
+    gap: 0.7rem;
+    margin-top: 1.5rem;
   }
 
   .btn {
@@ -612,10 +314,10 @@ const docsMap = [
     gap: 0.45rem;
     padding: 0.65rem 1.15rem;
     border-radius: 999px;
-    font-size: 0.92rem;
+    font-size: 0.9rem;
     font-weight: 600;
     text-decoration: none;
-    transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    transition: transform 0.15s ease, border-color 0.15s ease;
   }
 
   .btn:hover {
@@ -624,9 +326,9 @@ const docsMap = [
   }
 
   .btn.primary {
-    background: linear-gradient(135deg, #10b981, #059669);
-    color: #032119;
-    box-shadow: 0 12px 28px -12px rgba(16, 185, 129, 0.8);
+    background: linear-gradient(135deg, #19b394, #0f7a5a);
+    color: #031f19;
+    box-shadow: 0 12px 28px -12px rgba(25, 179, 148, 0.75);
   }
 
   .btn.ghost {
@@ -639,116 +341,116 @@ const docsMap = [
     border-color: var(--ch-eyebrow);
   }
 
-  .terminal pre {
-    margin: 0;
-    padding: 1.15rem 1.25rem 1.3rem;
-    overflow-x: auto;
-    font-family: var(--sl-font-mono);
-    font-size: 0.79rem;
-    line-height: 1.8;
-    color: #d1fae5;
-    background: transparent;
-    border: 0;
-  }
-
-  .terminal code {
-    font-family: inherit;
-    background: transparent;
-    padding: 0;
-    color: inherit;
-    font-size: inherit;
-  }
-
-  /* Docs map */
-  .docs-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1rem;
-  }
-
-  .doc-card {
-    display: flex;
-    flex-direction: column;
-    padding: 1.4rem;
-    border: 1px solid var(--ch-border);
-    border-radius: 1.15rem;
-    background: var(--ch-card-bg);
-    text-decoration: none;
-    transition: border-color 0.2s ease, transform 0.2s ease;
-  }
-
-  .doc-card:hover {
-    border-color: var(--ch-border-strong);
-    transform: translateY(-2px);
-    text-decoration: none;
-  }
-
-  .doc-cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    margin-top: 1.1rem;
-    font-size: 0.86rem;
-    font-weight: 600;
-    color: var(--ch-eyebrow);
-  }
-
-  /* CTA */
-  .cta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1.5rem;
-    padding: clamp(1.5rem, 3.5vw, 2.5rem);
-    border: 1px solid var(--ch-border-strong);
-    border-radius: 1.5rem;
-    background:
-      radial-gradient(60% 120% at 0% 50%, rgba(16, 185, 129, 0.18), transparent 70%),
-      var(--ch-card-bg-solid);
-  }
-
-  .cta h2 {
-    font-size: clamp(1.45rem, 2.6vw, 2rem);
-  }
-
-  .cta p {
-    margin: 0.55rem 0 0;
-    max-width: 34rem;
-    font-size: 0.96rem;
-    line-height: 1.65;
+  .docs-hint {
+    margin: 1rem 0 0;
+    font-size: 0.85rem;
     color: var(--ch-muted);
   }
 
-  .cta-actions {
-    margin-top: 0;
+  .docs-hint a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-weight: 600;
+    color: var(--ch-eyebrow);
+    text-decoration: none;
   }
 
-  /* Responsive */
-  @media (max-width: 60rem) {
-    .feature-grid,
-    .docs-grid {
+  .docs-hint a:hover {
+    text-decoration: underline;
+  }
+
+  .contact-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    padding: 1.25rem 1.35rem;
+    border: 1px solid var(--ch-border);
+    border-radius: 1.1rem;
+    background: var(--ch-card-bg);
+    font-style: normal;
+  }
+
+  .contact-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.18rem;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--ch-heading);
+  }
+
+  .contact-row + .contact-row {
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--ch-border);
+  }
+
+  .contact-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ch-eyebrow);
+  }
+
+  .contact-card a {
+    color: var(--ch-heading);
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .contact-card a:hover {
+    color: var(--ch-eyebrow);
+  }
+
+  /* Footer */
+  .landing-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--ch-border);
+    font-size: 0.82rem;
+    color: var(--ch-muted);
+  }
+
+  .landing-footer p {
+    margin: 0;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+  }
+
+  .footer-links a {
+    color: var(--ch-muted);
+    text-decoration: none;
+  }
+
+  .footer-links a:hover {
+    color: var(--ch-eyebrow);
+  }
+
+  @media (max-width: 62rem) {
+    .solution-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .pipeline,
-    .start {
+    .cta {
       grid-template-columns: minmax(0, 1fr);
     }
   }
 
-  @media (max-width: 42rem) {
-    .stats {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .feature-grid,
-    .docs-grid {
+  @media (max-width: 45rem) {
+    .solution-grid,
+    .pillars {
       grid-template-columns: minmax(0, 1fr);
     }
   }
 
-  /* Light theme button contrast tweaks */
   :global(:root[data-theme='light']) .btn.primary {
     color: #ffffff;
   }

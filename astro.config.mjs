@@ -12,7 +12,7 @@ export default defineConfig({
     starlight({
       title: 'Chetree',
       description:
-        'Chetree OS is an industrial IoT gateway firmware for ESP32 — Modbus and analog acquisition, edge formulas, offline-first SD sync, and ThingsBoard-ready telemetry.',
+        'Chetree — solusi IoT & telemetri terintegrasi: AWLR, data logger, gateway, dan dashboard IoT untuk monitoring sungai, sumur pantau, serta aset indoor dan outdoor.',
       logo: {
         src: './src/assets/logo.svg',
         replacesTitle: false,
