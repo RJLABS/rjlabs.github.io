@@ -66,15 +66,18 @@ Requires Node.js 24 (see `.nvmrc`).
 
 ## Deploying to GitHub Pages
 
-1. The repository is `git@github.com:RJLABS/rjlabs.github.io.git` (branch `main`).
-2. In **Settings → Pages → Build and deployment**, set **Source** to **GitHub Actions**.
+1. The repository is `git@github.com:RJLABS/rjlabs.github.io.git` (source branch `main`).
+2. **Settings → Pages → Build and deployment** serves from the **`gh-pages`** branch,
+   root folder. This is the existing configuration for https://rjlabs.github.io/.
 3. Push to `main` (or run the **Deploy to GitHub Pages** workflow manually). The workflow
-   builds with `withastro/action` and deploys with `actions/deploy-pages`.
-4. The site appears at https://rjlabs.github.io/.
+   installs dependencies, builds `dist/`, and force-pushes an orphan commit with the built
+   site (including `.nojekyll` from `public/`) to `gh-pages` via
+   `peaceiris/actions-gh-pages`.
+4. The site appears at https://rjlabs.github.io/ (allow a minute for Pages to rebuild).
 
-> **Note:** the remote `rjlabs.github.io` repo currently contains an older devfolio
-> portfolio (from 2021). Publishing this project replaces that content on the live site —
-> keep a backup branch/tag of the old `master` if you want to preserve it.
+> **History:** the old 2021 devfolio portfolio was preserved on the remote branches
+> `backup/portfolio-src-2021` (old `master`) and `backup/portfolio-gh-pages-2021` (old
+> `gh-pages`) before this site replaced it.
 
 ## Docs map
 
