@@ -1,0 +1,83 @@
+# Chetree — landing page & documentation
+
+Product landing page and developer documentation for **Chetree OS**, an industrial IoT
+gateway firmware for ESP32 (Modbus + analog acquisition, edge formulas, offline-first SD sync,
+ThingsBoard telemetry).
+
+Built with [Astro](https://astro.build/) + [Starlight](https://starlight.astro.build/) and
+deployed to GitHub Pages at **https://rjlabs.github.io/**.
+
+## Quick start
+
+```bash
+npm install        # first time only
+npm run dev        # local dev server at http://localhost:4321
+npm run build      # production build into ./dist
+npm run preview    # preview the production build locally
+npm run check      # Astro + TypeScript diagnostics
+```
+
+Requires Node.js 24 (see `.nvmrc`).
+
+## Project layout
+
+```text
+.
+├── astro.config.mjs            # Starlight config: title, sidebar, social links, site URL
+├── public/
+│   ├── favicon.svg             # browser tab icon
+│   └── robots.txt              # crawler rules + sitemap URL
+├── src/
+│   ├── assets/
+│   │   ├── logo.svg            # nav/sidebar brand mark (Chetree tree + nodes)
+│   │   └── hero-gateway.svg    # landing hero illustration
+│   ├── components/
+│   │   ├── Icon.astro          # inline SVG icon set
+│   │   └── Landing.astro       # landing page sections (features, pipeline, CTA, …)
+│   ├── content/docs/
+│   │   ├── index.mdx           # splash landing page (hero + <Landing />)
+│   │   ├── getting-started/    # intro, quick start, flashing & OTA, dashboard tour
+│   │   ├── guides/             # devices, analog, formulas, CSV, sync, telemetry,
+│   │   │                       # ThingsBoard, WireGuard, firmware protection
+│   │   ├── development/        # architecture, build, gateway engine, sync engine,
+│   │   │                       # testing & CI, contributing
+│   │   └── reference/          # console commands, HTTP endpoints, glossary
+│   └── styles/custom.css       # Chetree theme: fonts, accent colors, landing tokens
+└── .github/workflows/deploy.yml  # build + deploy to GitHub Pages on push to main
+```
+
+## Editing content
+
+- **Landing page copy** lives in `src/components/Landing.astro` (feature cards, stats,
+  quick start steps, CTA). Hero copy lives in `src/content/docs/index.mdx`.
+- **Docs pages** are Markdown in `src/content/docs/`. The sidebar is defined explicitly in
+  `astro.config.mjs` under `starlight({ sidebar })`; add an entry there when you add a page,
+  or change an entry to use `autogenerate` if you prefer file-based ordering.
+- **Theme**: edit `src/styles/custom.css`. Brand colors are the `--sl-color-accent-*` and
+  `--ch-*` variables. Logo and hero art are plain SVGs in `src/assets/`.
+- **Site URL / project pages**: `site: 'https://rjlabs.github.io'` is set in
+  `astro.config.mjs`. This repo must be named **`rjlabs.github.io`** to be served at the
+  domain root. If you move to a project repo (e.g. `chetree-docs`), set `site` to
+  `https://rjlabs.github.io/chetree-docs` and add `base: '/chetree-docs'`; internal
+  absolute links in docs (`/guides/...`) would then need the base prefix or relative paths.
+
+## Deploying to GitHub Pages
+
+1. The repository is `git@github.com:RJLABS/rjlabs.github.io.git` (branch `main`).
+2. In **Settings → Pages → Build and deployment**, set **Source** to **GitHub Actions**.
+3. Push to `main` (or run the **Deploy to GitHub Pages** workflow manually). The workflow
+   builds with `withastro/action` and deploys with `actions/deploy-pages`.
+4. The site appears at https://rjlabs.github.io/.
+
+> **Note:** the remote `rjlabs.github.io` repo currently contains an older devfolio
+> portfolio (from 2021). Publishing this project replaces that content on the live site —
+> keep a backup branch/tag of the old `master` if you want to preserve it.
+
+## Docs map
+
+| Section | Pages |
+| --- | --- |
+| Start here | What is Chetree?, Quick start, Flashing & OTA, Dashboard tour |
+| Guides | Devices & channels, Analog inputs, Formulas, CSV storage, Sync & offline queue, Telemetry formatting, ThingsBoard integration, WireGuard VPN, Firmware protection |
+| Developer reference | Architecture, Building firmware, Gateway engine, Sync engine, Testing & CI, Contributing |
+| Reference | Console commands, HTTP endpoints, Glossary |

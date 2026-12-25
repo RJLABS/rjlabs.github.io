@@ -1,0 +1,755 @@
+---
+import Icon from './Icon.astro';
+
+const stats = [
+  { value: 'ESP32-S2', label: 'Reference gateway target' },
+  { value: '8 rows / 2 KB', label: 'Max batched sync payload' },
+  { value: 'HTTP · MQTT', label: 'ThingsBoard transports' },
+  { value: 'SD + Flash', label: 'Offline queue & ack store' },
+];
+
+const features = [
+  {
+    icon: 'plug',
+    title: 'Multi-source acquisition',
+    body: 'Bind Modbus registers, auto-detected sensors, and analog channels into one clean, processed value per tag.',
+    tags: ['Modbus RTU/TCP', 'Sensors', 'ADS1115'],
+  },
+  {
+    icon: 'sigma',
+    title: 'Edge processing with formulas',
+    body: 'Apply calibration and EasyFormula expressions at the edge. Invalid, domain, or non-finite results are rejected before they leave the device.',
+    tags: ['Calibration', 'EasyFormula', '%value%'],
+  },
+  {
+    icon: 'database',
+    title: 'Offline-first SD queue',
+    body: 'CSV logs and the send queue live on SD. Batched sends advance only after an ack, so outages and reboots never lose a row.',
+    tags: ['At-least-once', 'Ack v2', 'Retention'],
+  },
+  {
+    icon: 'cloud',
+    title: 'ThingsBoard-ready telemetry',
+    body: 'Shape payloads with a pure Berry formatter and publish telemetry plus system attributes over HTTP or MQTT.',
+    tags: ['Berry', 'Attributes', 'Profiles'],
+  },
+  {
+    icon: 'monitor',
+    title: 'Local-first dashboard',
+    body: 'Watch raw versus processed values, configure devices, inspect sync diagnostics, and download CSVs straight from the device.',
+    tags: ['/gwt', '/gws', '/csv'],
+  },
+  {
+    icon: 'shield',
+    title: 'Hardened by design',
+    body: 'Bind firmware to a specific chip with the Chetree signature, reach private networks over WireGuard, and recover safely through OTA.',
+    tags: ['Chip binding', 'WireGuard', 'Safeboot'],
+  },
+];
+
+const steps = [
+  {
+    num: '01',
+    title: 'Acquire',
+    body: 'Poll Modbus registers, detected sensors, and analog channels on a fixed cadence.',
+  },
+  {
+    num: '02',
+    title: 'Process',
+    body: 'Bind the source, apply calibration, then evaluate the formula to get the final value.',
+  },
+  {
+    num: '03',
+    title: 'Buffer',
+    body: 'Append final values to the CSV log and send queue on SD — even while the link is down.',
+  },
+  {
+    num: '04',
+    title: 'Deliver',
+    body: 'Batch JSON objects into a ThingsBoard request and advance the queue offset only on ack.',
+  },
+];
+
+const docsMap = [
+  {
+    icon: 'compass',
+    title: 'Use the gateway',
+    body: 'Quick start, device binding, analog setup, formulas, CSV storage, sync, and ThingsBoard integration.',
+    href: '/getting-started/introduction/',
+    cta: 'Open user guides',
+  },
+  {
+    icon: 'code',
+    title: 'Build & extend',
+    body: 'Architecture map, gateway engine, sync engine internals, PlatformIO build flags, memory budget, and CI.',
+    href: '/development/architecture/',
+    cta: 'Open developer docs',
+  },
+  {
+    icon: 'book',
+    title: 'Reference',
+    body: 'Console commands, HTTP endpoints, and a glossary of gateway, queue, and telemetry terms.',
+    href: '/reference/commands/',
+    cta: 'Open reference',
+  },
+];
+---
+
+<div class="landing-root">
+  <!-- Stats strip -->
+  <section class="stats" aria-label="Chetree at a glance">
+    {stats.map((s) => (
+      <div class="stat">
+        <div class="stat-value">{s.value}</div>
+        <div class="stat-label">{s.label}</div>
+      </div>
+    ))}
+  </section>
+
+  <!-- Features -->
+  <section class="section" aria-labelledby="features-title">
+    <div class="section-head">
+      <p class="eyebrow">Everything at the edge</p>
+      <h2 id="features-title">Built for substations, plants, and remote sites</h2>
+      <p class="lead">
+        Chetree OS turns an ESP32 into an industrial gateway: acquire field data, process it locally,
+        buffer it through outages, and deliver clean telemetry to ThingsBoard.
+      </p>
+    </div>
+    <div class="feature-grid">
+      {features.map((f) => (
+        <article class="feature-card">
+          <div class="feature-icon"><Icon name={f.icon} /></div>
+          <h3>{f.title}</h3>
+          <p>{f.body}</p>
+          <div class="tags">
+            {f.tags.map((t) => <span class="tag">{t}</span>)}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- Pipeline -->
+  <section class="section" aria-labelledby="pipeline-title">
+    <div class="pipeline">
+      <div class="pipeline-copy">
+        <p class="eyebrow">From sensor to dashboard</p>
+        <h2 id="pipeline-title">No sample left behind</h2>
+        <p class="lead">
+          Every channel moves through the same auditable pipeline. Raw counts stay visible for
+          commissioning, while processed values drive sends, CSV, and the dashboard.
+        </p>
+        <ol class="steps">
+          {steps.map((s) => (
+            <li class="step">
+              <span class="step-num">{s.num}</span>
+              <div>
+                <h3>{s.title}</h3>
+                <p>{s.body}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <div class="pipeline-visual" aria-label="Example telemetry flow">
+        <div class="visual-bar">
+          <span class="dot red"></span><span class="dot amber"></span><span class="dot green"></span>
+          <span class="visual-title">gateway / edge pipeline</span>
+        </div>
+        <div class="visual-body">
+          <div class="flow-row">
+            <span class="flow-label">modbus · ads1115 · sensors</span>
+            <span class="flow-value">raw counts</span>
+          </div>
+          <div class="flow-arrow">↓ calibrate + formula</div>
+          <div class="flow-row active">
+            <span class="flow-label">processed final</span>
+            <span class="flow-value">27.4 °C · 12.08 V</span>
+          </div>
+          <div class="flow-arrow">↓ SD queue · batch ack</div>
+          <div class="payload">
+            <div><span class="tok-p">{'{'}</span></div>
+            <div class="indent"><span class="tok-k">"ts"</span>: <span class="tok-n">1735120800</span>,</div>
+            <div class="indent"><span class="tok-k">"temperature"</span>: <span class="tok-n">27.4</span>,</div>
+            <div class="indent"><span class="tok-k">"voltage"</span>: <span class="tok-n">12.08</span>,</div>
+            <div class="indent"><span class="tok-k">"rssi"</span>: <span class="tok-n">-61</span></div>
+            <div><span class="tok-p">{'}'}</span> <span class="tok-c">// → ThingsBoard HTTP / MQTT</span></div>
+          </div>
+          <div class="flow-footer">
+            <span class="pulse"></span> queued on SD&nbsp;&nbsp;·&nbsp;&nbsp;acked&nbsp;&nbsp;·&nbsp;&nbsp;0 drops
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick start -->
+  <section class="section" aria-labelledby="start-title">
+    <div class="start">
+      <div class="start-copy">
+        <p class="eyebrow">Start in minutes</p>
+        <h2 id="start-title">Bring up your first gateway</h2>
+        <ol class="start-steps">
+          <li><strong>Build or flash</strong> the gateway firmware with PlatformIO env <code>tasmota32s2cdc-gw</code>.</li>
+          <li><strong>Connect Wi-Fi</strong> and open <code>http://&lt;device-ip&gt;/</code> for the Chetree dashboard.</li>
+          <li><strong>Bind a device</strong> on <code>/gwt</code>, then add a destination profile on <code>/gws</code>.</li>
+          <li><strong>Send telemetry</strong> to ThingsBoard over HTTP or MQTT and watch the queue drain.</li>
+        </ol>
+        <div class="start-actions">
+          <a class="btn primary" href="/getting-started/quickstart/">
+            Quick start guide <Icon name="arrow" size={18} />
+          </a>
+          <a class="btn ghost" href="/development/build/">
+            Build firmware
+          </a>
+        </div>
+      </div>
+
+      <div class="terminal" aria-label="Example build and console commands">
+        <div class="visual-bar">
+          <span class="dot red"></span><span class="dot amber"></span><span class="dot green"></span>
+          <span class="visual-title">developer shell</span>
+        </div>
+        <pre><code><span class="tok-c"># build the ESP32-S2 gateway target</span>
+<span class="tok-p">$</span> platformio run -e tasmota32s2cdc-gw
+
+<span class="tok-c"># check the BSS budget gate</span>
+<span class="tok-p">$</span> python3 tools/test_gateway_budget.py \
+    --env tasmota32s2cdc-gw --require
+
+<span class="tok-c"># talk to the device (Referer required for /cm)</span>
+<span class="tok-p">$</span> curl -H <span class="tok-s">'Referer: http://192.168.196.176/'</span> \
+    <span class="tok-s">'http://192.168.196.176/cm?cmnd=GwStatus'</span></code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- Docs map -->
+  <section class="section" aria-labelledby="docs-title">
+    <div class="section-head">
+      <p class="eyebrow">Documentation</p>
+      <h2 id="docs-title">Find what you need</h2>
+    </div>
+    <div class="docs-grid">
+      {docsMap.map((d) => (
+        <a class="doc-card" href={d.href}>
+          <div class="doc-icon"><Icon name={d.icon} /></div>
+          <h3>{d.title}</h3>
+          <p>{d.body}</p>
+          <span class="doc-cta">{d.cta} <Icon name="arrow" size={16} /></span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <div>
+      <h2>Ready to connect your field data?</h2>
+      <p>Read the quick start, flash a gateway, and send your first ack-tracked telemetry batch today.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="btn primary" href="/getting-started/quickstart/">Get started <Icon name="arrow" size={18} /></a>
+      <a class="btn ghost" href="https://github.com/RJLABS/c3coreThree" target="_blank" rel="noopener noreferrer">
+        View on GitHub
+      </a>
+    </div>
+  </section>
+</div>
+
+<style>
+  .landing-root {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(3.5rem, 7vw, 6rem);
+    padding-block: 0 clamp(3rem, 6vw, 5rem);
+  }
+
+  /* Stats */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1px;
+    overflow: hidden;
+    border: 1px solid var(--ch-border);
+    border-radius: 1.25rem;
+    background: var(--ch-border);
+  }
+
+  .stat {
+    padding: 1.25rem 1.4rem;
+    background: var(--ch-card-bg-solid);
+  }
+
+  .stat-value {
+    font-family: var(--ch-display);
+    font-size: clamp(1.05rem, 1.7vw, 1.35rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ch-heading);
+  }
+
+  .stat-label {
+    margin-top: 0.3rem;
+    font-size: 0.82rem;
+    color: var(--ch-muted);
+  }
+
+  /* Section headers */
+  .section-head {
+    max-width: 44rem;
+    margin-bottom: 2rem;
+  }
+
+  .eyebrow {
+    margin: 0 0 0.65rem;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ch-eyebrow);
+  }
+
+  h2 {
+    margin: 0;
+    font-family: var(--ch-display);
+    font-size: clamp(1.7rem, 3.2vw, 2.4rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.12;
+    color: var(--ch-heading);
+  }
+
+  .lead {
+    margin: 0.9rem 0 0;
+    font-size: 1.02rem;
+    line-height: 1.7;
+    color: var(--ch-muted);
+  }
+
+  /* Features */
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .feature-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 1.4rem;
+    border: 1px solid var(--ch-border);
+    border-radius: 1.15rem;
+    background: var(--ch-card-bg);
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .feature-card:hover {
+    border-color: var(--ch-border-strong);
+    transform: translateY(-2px);
+  }
+
+  .feature-icon,
+  .doc-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.75rem;
+    background: var(--ch-chip-bg);
+    border: 1px solid var(--ch-border);
+    color: var(--ch-eyebrow);
+  }
+
+  .feature-card h3,
+  .doc-card h3 {
+    margin: 1rem 0 0.45rem;
+    font-family: var(--ch-display);
+    font-size: 1.08rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--ch-heading);
+  }
+
+  .feature-card p,
+  .doc-card p {
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.65;
+    color: var(--ch-muted);
+    flex: 1;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 1.1rem;
+  }
+
+  .tag {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    padding: 0.25rem 0.55rem;
+    border-radius: 999px;
+    color: var(--ch-eyebrow);
+    background: var(--ch-chip-bg);
+    border: 1px solid var(--ch-border);
+  }
+
+  /* Pipeline */
+  .pipeline {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    align-items: center;
+    padding: clamp(1.5rem, 3.5vw, 2.75rem);
+    border: 1px solid var(--ch-border);
+    border-radius: 1.5rem;
+    background: var(--ch-card-bg), var(--ch-glow);
+    background-blend-mode: normal;
+  }
+
+  .steps {
+    list-style: none;
+    margin: 1.75rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+
+  .step {
+    display: flex;
+    gap: 0.95rem;
+    align-items: flex-start;
+  }
+
+  .step-num {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.2rem;
+    height: 2.2rem;
+    border-radius: 0.65rem;
+    font-family: var(--ch-display);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #032119;
+    background: linear-gradient(135deg, #6ee7b7, #10b981);
+    box-shadow: 0 6px 18px -8px rgba(16, 185, 129, 0.8);
+  }
+
+  .step h3 {
+    margin: 0.15rem 0 0.2rem;
+    font-family: var(--ch-display);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--ch-heading);
+  }
+
+  .step p {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--ch-muted);
+  }
+
+  /* Terminal / visual panels */
+  .pipeline-visual,
+  .terminal {
+    border-radius: 1.1rem;
+    overflow: hidden;
+    border: 1px solid rgba(110, 231, 183, 0.22);
+    background: #04140f;
+    box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.55);
+  }
+
+  .visual-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.7rem 0.95rem;
+    border-bottom: 1px solid rgba(110, 231, 183, 0.14);
+    background: rgba(16, 185, 129, 0.06);
+  }
+
+  .dot {
+    width: 0.62rem;
+    height: 0.62rem;
+    border-radius: 999px;
+  }
+
+  .dot.red { background: #f87171; }
+  .dot.amber { background: #fbbf24; }
+  .dot.green { background: #34d399; }
+
+  .visual-title {
+    margin-left: 0.5rem;
+    font-family: var(--sl-font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    color: #86efac;
+  }
+
+  .visual-body {
+    padding: 1.15rem 1.2rem 1rem;
+    font-family: var(--sl-font-mono);
+    font-size: 0.8rem;
+    color: #a7f3d0;
+  }
+
+  .flow-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.65rem 0.8rem;
+    border-radius: 0.6rem;
+    border: 1px solid rgba(110, 231, 183, 0.16);
+    background: rgba(16, 185, 129, 0.05);
+  }
+
+  .flow-row.active {
+    border-color: rgba(52, 211, 153, 0.5);
+    background: rgba(16, 185, 129, 0.14);
+    color: #ecfdf5;
+  }
+
+  .flow-label { color: #6ee7b7; }
+  .flow-row.active .flow-label { color: #d1fae5; }
+  .flow-value { color: inherit; }
+
+  .flow-arrow {
+    padding: 0.35rem 0 0.35rem 0.8rem;
+    font-size: 0.72rem;
+    color: #5ea88d;
+  }
+
+  .payload {
+    margin-top: 0.35rem;
+    padding: 0.8rem 0.9rem;
+    border-radius: 0.6rem;
+    border: 1px solid rgba(110, 231, 183, 0.16);
+    background: #020c09;
+    line-height: 1.65;
+    color: #d1fae5;
+    overflow-x: auto;
+  }
+
+  .payload .indent { padding-left: 1.1rem; }
+  .tok-k { color: #6ee7b7; }
+  .tok-n { color: #fbbf24; }
+  .tok-p { color: #93c5fd; }
+  .tok-s { color: #fcd34d; }
+  .tok-c { color: #5f9c85; }
+
+  .flow-footer {
+    display: flex;
+    align-items: center;
+    margin-top: 0.9rem;
+    font-size: 0.72rem;
+    color: #86efac;
+  }
+
+  .pulse {
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-right: 0.5rem;
+    border-radius: 999px;
+    background: #34d399;
+    box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.18);
+  }
+
+  /* Quick start */
+  .start {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(1.5rem, 4vw, 3rem);
+    align-items: center;
+  }
+
+  .start-steps {
+    margin: 1.4rem 0 0;
+    padding-left: 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    font-size: 0.96rem;
+    line-height: 1.65;
+    color: var(--ch-muted);
+  }
+
+  .start-steps strong {
+    color: var(--ch-heading);
+    font-weight: 600;
+  }
+
+  .start-steps code {
+    font-size: 0.84em;
+    padding: 0.1rem 0.35rem;
+    border-radius: 0.35rem;
+    background: var(--ch-chip-bg);
+    color: var(--ch-eyebrow);
+  }
+
+  .start-actions,
+  .cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.6rem;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.65rem 1.15rem;
+    border-radius: 999px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+  }
+
+  .btn:hover {
+    transform: translateY(-1px);
+    text-decoration: none;
+  }
+
+  .btn.primary {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: #032119;
+    box-shadow: 0 12px 28px -12px rgba(16, 185, 129, 0.8);
+  }
+
+  .btn.ghost {
+    border: 1px solid var(--ch-border-strong);
+    background: var(--ch-chip-bg);
+    color: var(--ch-heading);
+  }
+
+  .btn.ghost:hover {
+    border-color: var(--ch-eyebrow);
+  }
+
+  .terminal pre {
+    margin: 0;
+    padding: 1.15rem 1.25rem 1.3rem;
+    overflow-x: auto;
+    font-family: var(--sl-font-mono);
+    font-size: 0.79rem;
+    line-height: 1.8;
+    color: #d1fae5;
+    background: transparent;
+    border: 0;
+  }
+
+  .terminal code {
+    font-family: inherit;
+    background: transparent;
+    padding: 0;
+    color: inherit;
+    font-size: inherit;
+  }
+
+  /* Docs map */
+  .docs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .doc-card {
+    display: flex;
+    flex-direction: column;
+    padding: 1.4rem;
+    border: 1px solid var(--ch-border);
+    border-radius: 1.15rem;
+    background: var(--ch-card-bg);
+    text-decoration: none;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .doc-card:hover {
+    border-color: var(--ch-border-strong);
+    transform: translateY(-2px);
+    text-decoration: none;
+  }
+
+  .doc-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-top: 1.1rem;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--ch-eyebrow);
+  }
+
+  /* CTA */
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: clamp(1.5rem, 3.5vw, 2.5rem);
+    border: 1px solid var(--ch-border-strong);
+    border-radius: 1.5rem;
+    background:
+      radial-gradient(60% 120% at 0% 50%, rgba(16, 185, 129, 0.18), transparent 70%),
+      var(--ch-card-bg-solid);
+  }
+
+  .cta h2 {
+    font-size: clamp(1.45rem, 2.6vw, 2rem);
+  }
+
+  .cta p {
+    margin: 0.55rem 0 0;
+    max-width: 34rem;
+    font-size: 0.96rem;
+    line-height: 1.65;
+    color: var(--ch-muted);
+  }
+
+  .cta-actions {
+    margin-top: 0;
+  }
+
+  /* Responsive */
+  @media (max-width: 60rem) {
+    .feature-grid,
+    .docs-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pipeline,
+    .start {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 42rem) {
+    .stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .feature-grid,
+    .docs-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  /* Light theme button contrast tweaks */
+  :global(:root[data-theme='light']) .btn.primary {
+    color: #ffffff;
+  }
+</style>

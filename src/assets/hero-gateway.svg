@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" fill="none" role="img" aria-label="Chetree OS gateway: field inputs, edge processing, and ThingsBoard-ready telemetry">
+  <defs>
+    <linearGradient id="panel" x1="60" y1="20" x2="580" y2="540" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0d3b2e"/>
+      <stop offset="1" stop-color="#041a14"/>
+    </linearGradient>
+    <linearGradient id="chip" x1="240" y1="190" x2="400" y2="370" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#115e45"/>
+      <stop offset="1" stop-color="#06382a"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#6ee7b7"/>
+      <stop offset="1" stop-color="#10b981"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+      <stop stop-color="#34d399" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#34d399" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1.2" fill="#6ee7b7" fill-opacity=".14"/>
+    </pattern>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+  </defs>
+
+  <rect x="16" y="16" width="608" height="528" rx="32" fill="url(#panel)" stroke="#34d399" stroke-opacity=".22" stroke-width="1.5"/>
+  <rect x="16" y="16" width="608" height="528" rx="32" fill="url(#dots)"/>
+  <circle cx="320" cy="280" r="220" fill="url(#glow)"/>
+
+  <!-- Header badge -->
+  <g>
+    <rect x="42" y="42" width="236" height="32" rx="16" fill="#06231b" stroke="#34d399" stroke-opacity=".35"/>
+    <circle cx="60" cy="58" r="4" fill="#34d399"/>
+    <text x="74" y="63" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" letter-spacing="1.4" fill="#a7f3d0">INDUSTRIAL IoT GATEWAY</text>
+  </g>
+
+  <!-- Inputs -->
+  <g font-family="Inter, system-ui, sans-serif">
+    <g>
+      <rect x="42" y="132" width="158" height="58" rx="14" fill="#07251d" stroke="#34d399" stroke-opacity=".3"/>
+      <rect x="42" y="132" width="5" height="58" rx="2.5" fill="#34d399"/>
+      <text x="62" y="156" font-size="13" font-weight="600" fill="#ecfdf5">Modbus</text>
+      <text x="62" y="174" font-size="11" fill="#86efac">RTU · TCP bridge</text>
+    </g>
+    <g>
+      <rect x="42" y="202" width="158" height="58" rx="14" fill="#07251d" stroke="#34d399" stroke-opacity=".3"/>
+      <rect x="42" y="202" width="5" height="58" rx="2.5" fill="#fbbf24"/>
+      <text x="62" y="226" font-size="13" font-weight="600" fill="#ecfdf5">Analog I/O</text>
+      <text x="62" y="244" font-size="11" fill="#86efac">ADS1115 · 4–20 mA</text>
+    </g>
+    <g>
+      <rect x="42" y="272" width="158" height="58" rx="14" fill="#07251d" stroke="#34d399" stroke-opacity=".3"/>
+      <rect x="42" y="272" width="5" height="58" rx="2.5" fill="#38bdf8"/>
+      <text x="62" y="296" font-size="13" font-weight="600" fill="#ecfdf5">Sensors</text>
+      <text x="62" y="314" font-size="11" fill="#86efac">Detected &amp; bound</text>
+    </g>
+  </g>
+
+  <!-- Connectors input -> chip -->
+  <g stroke="#34d399" stroke-width="2" stroke-opacity=".55" fill="none">
+    <path d="M200 161 H232 Q246 161 246 175 V236"/>
+    <path d="M200 231 H246"/>
+    <path d="M200 301 H232 Q246 301 246 287 V264"/>
+  </g>
+  <g fill="#34d399">
+    <circle cx="246" cy="231" r="3.5"/>
+    <circle cx="246" cy="250" r="3"/>
+  </g>
+
+  <!-- Gateway board -->
+  <g>
+    <rect x="222" y="150" width="196" height="242" rx="26" fill="#052219" stroke="#6ee7b7" stroke-opacity=".35" stroke-width="1.5"/>
+    <!-- pins -->
+    <g fill="#6ee7b7" fill-opacity=".45">
+      <rect x="236" y="140" width="8" height="14" rx="2"/><rect x="256" y="140" width="8" height="14" rx="2"/><rect x="276" y="140" width="8" height="14" rx="2"/><rect x="296" y="140" width="8" height="14" rx="2"/><rect x="316" y="140" width="8" height="14" rx="2"/><rect x="336" y="140" width="8" height="14" rx="2"/><rect x="356" y="140" width="8" height="14" rx="2"/><rect x="376" y="140" width="8" height="14" rx="2"/><rect x="396" y="140" width="8" height="14" rx="2"/>
+      <rect x="236" y="388" width="8" height="14" rx="2"/><rect x="256" y="388" width="8" height="14" rx="2"/><rect x="276" y="388" width="8" height="14" rx="2"/><rect x="296" y="388" width="8" height="14" rx="2"/><rect x="316" y="388" width="8" height="14" rx="2"/><rect x="336" y="388" width="8" height="14" rx="2"/><rect x="356" y="388" width="8" height="14" rx="2"/><rect x="376" y="388" width="8" height="14" rx="2"/><rect x="396" y="388" width="8" height="14" rx="2"/>
+    </g>
+    <circle cx="320" cy="270" r="92" fill="#10b981" fill-opacity=".14" filter="url(#soft)"/>
+    <rect x="246" y="186" width="148" height="164" rx="18" fill="url(#chip)" stroke="#6ee7b7" stroke-opacity=".5"/>
+    <!-- tree mark inside chip -->
+    <g stroke="url(#accent)" stroke-width="2.6" stroke-linecap="round">
+      <path d="M320 284V252"/>
+      <path d="M320 262 296 240"/>
+      <path d="M320 262 344 240"/>
+      <path d="M320 252 308 226"/>
+      <path d="M320 252 334 224"/>
+    </g>
+    <circle cx="308" cy="226" r="6" fill="#d1fae5"/>
+    <circle cx="334" cy="224" r="6" fill="#6ee7b7"/>
+    <circle cx="296" cy="240" r="5.4" fill="#a7f3d0"/>
+    <circle cx="344" cy="240" r="5.4" fill="#a7f3d0"/>
+    <circle cx="320" cy="252" r="7.5" fill="#fbbf24" stroke="#06382a" stroke-width="2.5"/>
+    <rect x="314" y="281" width="12" height="6" rx="2" fill="#a7f3d0"/>
+    <text x="320" y="318" text-anchor="middle" font-family="Space Grotesk, Inter, system-ui, sans-serif" font-size="17" font-weight="700" letter-spacing="1.6" fill="#ecfdf5">CHETREE</text>
+    <text x="320" y="335" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="600" letter-spacing="2.6" fill="#6ee7b7">OS · ESP32-S2</text>
+  </g>
+
+  <!-- Output: ThingsBoard -->
+  <g stroke="#34d399" stroke-width="2" stroke-opacity=".55" fill="none">
+    <path d="M418 246 H456 Q470 246 470 260 V284"/>
+    <path d="M418 270 H470"/>
+  </g>
+  <circle cx="470" cy="270" r="3.5" fill="#34d399"/>
+
+  <g font-family="Inter, system-ui, sans-serif">
+    <rect x="454" y="132" width="144" height="228" rx="20" fill="#07251d" stroke="#34d399" stroke-opacity=".3"/>
+    <circle cx="526" cy="166" r="20" fill="#0f513f" stroke="#6ee7b7" stroke-opacity=".5"/>
+    <!-- cloud icon -->
+    <path d="M516 172a6 6 0 0 1 1-11.9 8.5 8.5 0 0 1 16.2 2.4A5 5 0 0 1 532 174h-14a5 5 0 0 1-2-2z" fill="none" stroke="#d1fae5" stroke-width="2" stroke-linejoin="round" transform="translate(-2 2)"/>
+    <text x="526" y="208" text-anchor="middle" font-size="12.5" font-weight="600" fill="#ecfdf5">ThingsBoard</text>
+    <text x="526" y="224" text-anchor="middle" font-size="10.5" fill="#86efac">HTTP · MQTT</text>
+    <rect x="470" y="242" width="112" height="1" fill="#34d399" fill-opacity=".2"/>
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#a7f3d0">
+      <text x="470" y="264">{"temp": 27.4,</text>
+      <text x="470" y="280"> "volt": 12.08,</text>
+      <text x="470" y="296"> "rssi": -61}</text>
+    </g>
+    <circle cx="476" cy="324" r="4" fill="#34d399"/>
+    <text x="488" y="328" font-size="10.5" fill="#86efac">acked · 0 drops</text>
+  </g>
+
+  <!-- SD queue strip -->
+  <g font-family="Inter, system-ui, sans-serif">
+    <rect x="42" y="430" width="556" height="76" rx="18" fill="#06231b" stroke="#34d399" stroke-opacity=".28"/>
+    <g transform="translate(62 448)">
+      <rect x="0" y="0" width="40" height="40" rx="11" fill="#0f513f" stroke="#6ee7b7" stroke-opacity=".4"/>
+      <path d="M13 11h11l5 5v13a2 2 0 0 1-2 2H13a2 2 0 0 1-2-2V13a2 2 0 0 1 2-2z" fill="none" stroke="#d1fae5" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M16 29v-7h8v7M16 13h6" fill="none" stroke="#d1fae5" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <text x="118" y="464" font-size="13" font-weight="600" fill="#ecfdf5">Offline-first SD queue</text>
+    <text x="118" y="482" font-size="11" fill="#86efac">CSV log + ack-tracked store-and-forward, batched up to 8 rows / 2048 B</text>
+    <g transform="translate(548 458)">
+      <circle cx="0" cy="0" r="14" fill="#10b981" fill-opacity=".18" stroke="#34d399" stroke-opacity=".6"/>
+      <path d="M-6 0.5 3.5-2-1.5 7 0.5 1z" fill="#a7f3d0" transform="rotate(12)"/>
+    </g>
+  </g>
+</svg>
