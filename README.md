@@ -66,7 +66,9 @@ Requires Node.js 24 (see `.nvmrc`).
 
 ## Deploying to GitHub Pages
 
-1. The repository is `git@github.com:RJLABS/rjlabs.github.io.git` (source branch `main`).
+1. The repository is `git@github.com:RJLABS/rjlabs.github.io.git` (source branch `main`;
+   the repo's default branch `master` is kept at the same commit, and the workflow triggers on
+   both).
 2. **Settings → Pages → Build and deployment** serves from the **`gh-pages`** branch,
    root folder. This is the existing configuration for https://rjlabs.github.io/.
 3. Push to `main` (or run the **Deploy to GitHub Pages** workflow manually). The workflow
