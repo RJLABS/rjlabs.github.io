@@ -1,0 +1,590 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar data-astro-cid-g5ptsecz><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Chetree-GW OS Manual | Chetree</title><link rel="canonical" href="https://rjlabs.github.io/manual/"/><link rel="alternate" hreflang="en" href="https://rjlabs.github.io/manual/"/><link rel="alternate" hreflang="id" href="https://rjlabs.github.io/id/manual/"/><link rel="alternate" hreflang="x-default" href="https://rjlabs.github.io/manual/"/><link rel="sitemap" href="/sitemap-index.xml"/><link rel="shortcut icon" href="/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.5.3"/><meta name="generator" content="Starlight v0.43.4"/><meta property="og:title" content="Chetree-GW OS Manual"/><meta property="og:url" content="https://rjlabs.github.io/manual/"/><meta property="og:locale" content="en"/><meta property="og:description" content="End-user manual for Chetree-GW OS — how to set up the gateway and a guided tour of every menu with screenshots."/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="End-user manual for Chetree-GW OS — how to set up the gateway and a guided tour of every menu with screenshots."/><meta property="og:type" content="website"/><meta property="og:site_name" content="Chetree"/><meta name="theme-color" content="#0b3d2e"/><script>
+	(() => {
+		const storedTheme =
+			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+		const theme =
+			storedTheme ||
+			(window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+		document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+	})();
+</script><link rel="stylesheet" href="/_astro/print.C9eyqPGL.css" media="print"><link rel="stylesheet" href="/_astro/common.DpcpH01k.css"><script type="module" src="/_astro/page.Bqi_3Aqh.js"></script></head><body data-astro-cid-g5ptsecz><a class="sl-skip-link" href="#_top" data-astro-cid-qb7clj6f>Skip to content</a><div class="page sl-flex" data-astro-cid-yntsjkba><header class="header" data-astro-cid-yntsjkba><div class="header" data-astro-cid-nen7h5rs><div class="header-inner" data-astro-cid-nen7h5rs><div class="title-wrapper" data-astro-cid-nen7h5rs><a href="/" class="site-title sl-flex" data-astro-cid-6rvad3va><img alt src="/_astro/logo.C6QNn6tk.svg" width="64" height="64" data-astro-cid-6rvad3va><span translate="no" data-astro-cid-6rvad3va>Chetree</span></a></div><nav class="main-nav" aria-label="Navigasi utama" data-astro-cid-nen7h5rs><a href="https://chetree.com/" target="_blank" rel="noopener noreferrer" data-astro-cid-nen7h5rs>Beranda</a><a href="https://chetree.com/produk/" target="_blank" rel="noopener noreferrer" data-astro-cid-nen7h5rs>Produk</a><a href="https://chetree.com/solusi/" target="_blank" rel="noopener noreferrer" data-astro-cid-nen7h5rs>Solusi</a><a href="https://chetree.com/layanan/" target="_blank" rel="noopener noreferrer" data-astro-cid-nen7h5rs>Layanan</a><a href="https://chetree.com/proyek/" class="optional" target="_blank" rel="noopener noreferrer" data-astro-cid-nen7h5rs>Proyek</a><a href="https://chetree.com/blog/" class="optional" target="_blank" rel="noopener noreferrer" data-astro-cid-nen7h5rs>Blog</a><a href="/manual/" class="current" aria-current="page" data-astro-cid-nen7h5rs>Manual</a></nav><div class="search-slot" data-astro-cid-nen7h5rs><site-search data-translations="{&quot;placeholder&quot;:&quot;Search&quot;}" data-astro-cid-b5kgnn7o="true"><button data-open-modal disabled aria-label="Search" aria-keyshortcuts="Control+K" data-astro-cid-b5kgnn7o><svg data-astro-cid-b5kgnn7o="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg><span class="sl-hidden md:sl-block" aria-hidden="true" data-astro-cid-b5kgnn7o>Search</span><kbd class="sl-hidden md:sl-flex" style="display: none" data-astro-cid-b5kgnn7o><kbd data-astro-cid-b5kgnn7o>Ctrl</kbd><kbd data-astro-cid-b5kgnn7o>K</kbd></kbd></button><dialog style="padding: 0" aria-label="Search" data-astro-cid-b5kgnn7o><div class="dialog-frame sl-flex" data-astro-cid-b5kgnn7o><button data-close-modal class="sl-flex md:sl-hidden" data-astro-cid-b5kgnn7o>Cancel</button><div class="search-container" data-astro-cid-b5kgnn7o><div id="starlight__search" data-astro-cid-b5kgnn7o></div></div></div></dialog></site-search><script>
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script><script type="module" src="/_astro/Search.astro_astro_type_script_index_0_lang.DHozVTZK.js"></script></div><div class="right-group" data-astro-cid-nen7h5rs><starlight-lang-select><label style="--sl-select-width: 7em" data-astro-cid-2z5xp7gb><span class="sr-only" data-astro-cid-2z5xp7gb>Select language</span><span class="icon label-icon" data-astro-cid-2z5xp7gb><svg data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path fill-rule="evenodd" d="M8.516 3a.94.94 0 0 0-.941.94v1.15H2.94a.94.94 0 1 0 0 1.882h7.362a7.422 7.422 0 0 1-1.787 3.958 7.42 7.42 0 0 1-1.422-2.425.94.94 0 1 0-1.774.627 9.303 9.303 0 0 0 1.785 3.043 7.422 7.422 0 0 1-4.164 1.278.94.94 0 1 0 0 1.881 9.303 9.303 0 0 0 5.575-1.855 9.303 9.303 0 0 0 4.11 1.74l-.763 1.525a.968.968 0 0 0-.016.034l-1.385 2.77a.94.94 0 1 0 1.683.841l1.133-2.267h5.806l1.134 2.267a.94.94 0 0 0 1.683-.841l-1.385-2.769a.95.95 0 0 0-.018-.036l-3.476-6.951a.94.94 0 0 0-1.682 0l-1.82 3.639a7.423 7.423 0 0 1-3.593-1.256 9.303 9.303 0 0 0 2.27-5.203h1.894a.94.94 0 0 0 0-1.881H9.456V3.94A.94.94 0 0 0 8.516 3Zm6.426 11.794a1.068 1.068 0 0 1-.02.039l-.703 1.407h3.924l-1.962-3.924-1.24 2.478Z" clip-rule="evenodd"/></svg></span><select autocomplete="off" data-astro-cid-2z5xp7gb><option value="/manual/" data-astro-cid-2z5xp7gb>English</option><option value="/id/manual/" data-astro-cid-2z5xp7gb>Bahasa Indonesia</option></select><svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-lang-select><script type="module">var e=class extends HTMLElement{constructor(){super();let e=this.querySelector(`select`);e&&(e.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=e.currentTarget.value)}),window.addEventListener(`pageshow`,t=>{if(!t.persisted)return;let n=e.querySelector(`option[selected]`)?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}};customElements.define(`starlight-lang-select`,e);</script><starlight-theme-select data-astro-cid-smhvfpqh="true"><label style="--sl-select-width: 6.25em" data-astro-cid-2z5xp7gb><span class="sr-only" data-astro-cid-2z5xp7gb>Select theme</span><span class="icon label-icon" data-astro-cid-2z5xp7gb><svg class="sl-theme-icon-dark" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg class="sl-theme-icon-light" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg class="sl-theme-icon-auto" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></span><select autocomplete="off" data-astro-cid-2z5xp7gb><option value="dark" data-astro-cid-2z5xp7gb>Dark</option><option value="light" data-astro-cid-2z5xp7gb>Light</option><option value="auto" selected data-astro-cid-2z5xp7gb>Auto</option></select><svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script><script type="module">var e=`starlight-theme`,t=e=>e===`auto`||e===`dark`||e===`light`?e:`auto`,n=()=>t(typeof localStorage<`u`&&localStorage.getItem(e)),r=()=>matchMedia(`(prefers-color-scheme: light)`).matches?`light`:`dark`;function i(t){document.querySelectorAll(`starlight-theme-select select`).forEach(e=>{e.value=t}),document.documentElement.dataset.theme=t===`auto`?r():t,function(t){typeof localStorage<`u`&&localStorage.setItem(e,t===`light`||t===`dark`?t:``)}(t)}matchMedia(`(prefers-color-scheme: light)`).addEventListener(`change`,()=>{n()===`auto`&&i(`auto`)});var a=class extends HTMLElement{constructor(){super(),i(n()),this.querySelector(`select`)?.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&i(t(e.currentTarget.value))})}};customElements.define(`starlight-theme-select`,a);</script><a class="header-cta" href="https://wa.me/6281222332260?text=Halo%20Chetree%2C%20saya%20ingin%20konsultasi%20mengenai%20solusi%20IoT%20monitoring." target="_blank" rel="noopener noreferrer" data-astro-cid-nen7h5rs>Konsultasi Gratis</a></div></div></div></header><nav class="sidebar print:hidden" aria-label="Main" data-astro-cid-yntsjkba><button popovertarget="starlight__sidebar" class="sl-menu-button sl-flex md:sl-hidden print:hidden" data-astro-cid-r2osgdlg><svg class="open-menu" data-astro-cid-r2osgdlg="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg><svg class="close-menu" data-astro-cid-r2osgdlg="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg><span class="sr-only" data-astro-cid-r2osgdlg>Menu</span></button><script type="module">var e=class extends HTMLElement{constructor(){super();let e=matchMedia(`(min-width: 50em)`),t=()=>{this.popover=e.matches?null:`auto`};t(),e.addEventListener(`change`,()=>t()),this.addEventListener(`toggle`,({newState:e})=>this.trapFocus(e===`open`))}trapFocus(e){document.querySelectorAll(`.main-frame, .sl-skip-link`).forEach(t=>{t.toggleAttribute(`inert`,e)})}};customElements.define(`sl-sidebar-pane`,e);</script><sl-sidebar-pane popover id="starlight__sidebar" class="sidebar-pane" data-astro-cid-yntsjkba="true"><div class="sidebar-content sl-flex" data-astro-cid-yntsjkba><div class="docs-switcher" data-astro-cid-wv7whodv><div class="switcher-head" data-astro-cid-wv7whodv><span class="switcher-icon" aria-hidden="true" data-astro-cid-wv7whodv><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-wv7whodv><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z" data-astro-cid-wv7whodv></path><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5Z" data-astro-cid-wv7whodv></path></svg></span><div class="switcher-copy" data-astro-cid-wv7whodv><span class="switcher-kicker" data-astro-cid-wv7whodv>You&#39;re reading docs for</span><span class="switcher-title" data-astro-cid-wv7whodv>Chetree-GW OS</span></div></div><div class="switcher-tabs" data-astro-cid-wv7whodv><a href="/manual/" class="active" aria-current="page" data-astro-cid-wv7whodv>English</a><a href="/id/manual/" data-astro-cid-wv7whodv>Bahasa Indonesia</a></div></div><sl-sidebar-state-persist data-hash="0qbv01w" data-astro-cid-ipdry5cl="true"><script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script><ul class="top-level" data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>End-user manual</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="0"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/manual/" aria-current="page" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Chetree-GW OS Manual</span></a></li></ul></details></li></ul><script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script></sl-sidebar-state-persist><div class="md:sl-hidden" data-astro-cid-wv7whodv><div class="mobile-preferences sl-flex" data-astro-cid-p4azlveh><div class="social-icons" data-astro-cid-p4azlveh></div><starlight-theme-select data-astro-cid-smhvfpqh="true"><label style="--sl-select-width: 6.25em" data-astro-cid-2z5xp7gb><span class="sr-only" data-astro-cid-2z5xp7gb>Select theme</span><span class="icon label-icon" data-astro-cid-2z5xp7gb><svg class="sl-theme-icon-dark" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg class="sl-theme-icon-light" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg class="sl-theme-icon-auto" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></span><select autocomplete="off" data-astro-cid-2z5xp7gb><option value="dark" data-astro-cid-2z5xp7gb>Dark</option><option value="light" data-astro-cid-2z5xp7gb>Light</option><option value="auto" selected data-astro-cid-2z5xp7gb>Auto</option></select><svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script><starlight-lang-select><label style="--sl-select-width: 7em" data-astro-cid-2z5xp7gb><span class="sr-only" data-astro-cid-2z5xp7gb>Select language</span><span class="icon label-icon" data-astro-cid-2z5xp7gb><svg data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path fill-rule="evenodd" d="M8.516 3a.94.94 0 0 0-.941.94v1.15H2.94a.94.94 0 1 0 0 1.882h7.362a7.422 7.422 0 0 1-1.787 3.958 7.42 7.42 0 0 1-1.422-2.425.94.94 0 1 0-1.774.627 9.303 9.303 0 0 0 1.785 3.043 7.422 7.422 0 0 1-4.164 1.278.94.94 0 1 0 0 1.881 9.303 9.303 0 0 0 5.575-1.855 9.303 9.303 0 0 0 4.11 1.74l-.763 1.525a.968.968 0 0 0-.016.034l-1.385 2.77a.94.94 0 1 0 1.683.841l1.133-2.267h5.806l1.134 2.267a.94.94 0 0 0 1.683-.841l-1.385-2.769a.95.95 0 0 0-.018-.036l-3.476-6.951a.94.94 0 0 0-1.682 0l-1.82 3.639a7.423 7.423 0 0 1-3.593-1.256 9.303 9.303 0 0 0 2.27-5.203h1.894a.94.94 0 0 0 0-1.881H9.456V3.94A.94.94 0 0 0 8.516 3Zm6.426 11.794a1.068 1.068 0 0 1-.02.039l-.703 1.407h3.924l-1.962-3.924-1.24 2.478Z" clip-rule="evenodd"/></svg></span><select autocomplete="off" data-astro-cid-2z5xp7gb><option value="/manual/" data-astro-cid-2z5xp7gb>English</option><option value="/id/manual/" data-astro-cid-2z5xp7gb>Bahasa Indonesia</option></select><svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-lang-select></div></div></div></sl-sidebar-pane></nav><div class="main-frame" data-astro-cid-yntsjkba><script type="module">var e=document.getElementById(`starlight__sidebar`),t=e?.querySelector(`sl-sidebar-state-persist`),n=`sl-sidebar-state`,r=()=>{let r=[],i=t?.dataset.hash||``;try{let e=sessionStorage.getItem(n),t=JSON.parse(e||`{}`);Array.isArray(t.open)&&t.hash===i&&(r=t.open)}catch{}return{hash:i,open:r,scroll:e?.scrollTop||0}},i=e=>{try{sessionStorage.setItem(n,JSON.stringify(e))}catch{}},a=()=>i(r()),o=(e,t)=>{let n=r();n.open[t]=e,i(n)};t?.addEventListener(`click`,e=>{if(!(e.target instanceof Element))return;let t=e.target.closest(`summary`)?.closest(`details`);if(!t)return;let n=t.querySelector(`sl-sidebar-restore`),r=parseInt(n?.dataset.index||``);isNaN(r)||o(!t.open,r)}),addEventListener(`visibilitychange`,()=>{document.visibilityState===`hidden`&&a()});</script><div class="lg:sl-flex" data-astro-cid-lrzkfocr><aside class="right-sidebar-container print:hidden" data-astro-cid-lrzkfocr><div class="right-sidebar" data-astro-cid-lrzkfocr><div class="lg:sl-hidden" data-astro-cid-qok35upx><mobile-starlight-toc data-min-h="2" data-max-h="3" data-astro-cid-66cqc7ze="true"><nav aria-labelledby="starlight__on-this-page--mobile" data-astro-cid-66cqc7ze><details id="starlight__mobile-toc" data-astro-cid-66cqc7ze><summary id="starlight__on-this-page--mobile" class="sl-flex" data-astro-cid-66cqc7ze><span class="toggle sl-flex" data-astro-cid-66cqc7ze>On this page<svg class="caret" data-astro-cid-66cqc7ze="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current" data-astro-cid-66cqc7ze></span></summary><div class="dropdown" data-astro-cid-66cqc7ze><ul class="isMobile" style="--depth: 0;" data-astro-cid-jugkfwgx><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#_top" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Overview</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#1-before-you-begin" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>1. Before you begin</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#2-setup" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>2. Setup</span></a><ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#step-1--power-and-connect" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Step 1 — Power and connect</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#step-2--open-the-gateway-webui" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Step 2 — Open the gateway WebUI</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#step-3--configure-wi-fi" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Step 3 — Configure Wi-Fi</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#step-4--set-device-identity-and-security-optional" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Step 4 — Set device identity and security (optional)</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#step-5--check-the-dashboard" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Step 5 — Check the Dashboard</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#step-6--add-devices-and-channels" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Step 6 — Add devices and channels</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#step-7--connect-telemetry-sync" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Step 7 — Connect telemetry sync</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#step-8--enable-csv-logging-optional" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Step 8 — Enable CSV logging (optional)</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#step-9--save-a-configuration-backup" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Step 9 — Save a configuration backup</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#3-menu-guide" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>3. Menu guide</span></a><ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#dashboard" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Dashboard</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#devices" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Devices</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#sync" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Sync</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#console" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Console</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#info" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Info</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#csv-storage" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>CSV Storage</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#config" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Config</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#upgrade" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Upgrade</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#tools" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Tools</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#restart" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Restart</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#4-troubleshooting" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>4. Troubleshooting</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#5-support" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>5. Support</span></a></li></ul></div></details></nav></mobile-starlight-toc><script type="module" src="/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.Dzdv2VBQ.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block" data-astro-cid-qok35upx><div class="sl-container" data-astro-cid-qok35upx><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul style="--depth: 0;" data-astro-cid-jugkfwgx><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#_top" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Overview</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#1-before-you-begin" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>1. Before you begin</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#2-setup" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>2. Setup</span></a><ul style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#step-1--power-and-connect" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Step 1 — Power and connect</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#step-2--open-the-gateway-webui" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Step 2 — Open the gateway WebUI</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#step-3--configure-wi-fi" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Step 3 — Configure Wi-Fi</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#step-4--set-device-identity-and-security-optional" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Step 4 — Set device identity and security (optional)</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#step-5--check-the-dashboard" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Step 5 — Check the Dashboard</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#step-6--add-devices-and-channels" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Step 6 — Add devices and channels</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#step-7--connect-telemetry-sync" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Step 7 — Connect telemetry sync</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#step-8--enable-csv-logging-optional" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Step 8 — Enable CSV logging (optional)</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#step-9--save-a-configuration-backup" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Step 9 — Save a configuration backup</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#3-menu-guide" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>3. Menu guide</span></a><ul style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#dashboard" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Dashboard</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#devices" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Devices</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#sync" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Sync</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#console" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Console</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#info" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Info</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#csv-storage" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>CSV Storage</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#config" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Config</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#upgrade" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Upgrade</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#tools" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Tools</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#restart" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Restart</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#4-troubleshooting" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>4. Troubleshooting</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#5-support" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>5. Support</span></a></li></ul></nav></starlight-toc><script type="module" src="/_astro/TableOfContents.astro_astro_type_script_index_0_lang.BpJaGz7G.js"></script></div></div></div></aside><div class="main-pane" data-astro-cid-lrzkfocr><main data-pagefind-body lang="en" dir="ltr" data-astro-cid-g5ptsecz><div class="content-panel" data-astro-cid-a7po4psb><div class="sl-container" data-astro-cid-a7po4psb><h1 id="_top" data-astro-cid-bebwqqxs>Chetree-GW OS Manual</h1></div></div><div class="content-panel" data-astro-cid-a7po4psb><div class="sl-container" data-astro-cid-a7po4psb><div class="sl-markdown-content"><p><strong>Chetree-GW OS</strong> is the web-based operating system that runs on your Chetree gateway. This manual is written for end users and field technicians. It shows how to set up the gateway and explains every menu on the device WebUI.</p>
+<aside aria-label="Note" class="starlight-aside starlight-aside--note"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 11a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0v-4a1 1 0 0 0-1-1Zm.38-3.92a1 1 0 0 0-.76 0 1 1 0 0 0-.33.21 1.15 1.15 0 0 0-.21.33 1 1 0 0 0 .21 1.09c.097.088.209.16.33.21A1 1 0 0 0 13 8a1.05 1.05 0 0 0-.29-.71 1 1 0 0 0-.33-.21ZM12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 18a8 8 0 1 1 0-16.001A8 8 0 0 1 12 20Z"/></svg>Note</p><div class="starlight-aside__content"><p>Screenshots in this manual were taken from a live gateway named <strong>c3core3</strong> (firmware 15.4.0.4, IP <code dir="auto">192.168.196.165</code>). Device names, IP addresses, sensor values, and files will be different on your unit.</p></div></aside>
+<div class="sl-heading-wrapper level-h2"><h2 id="1-before-you-begin">1. Before you begin</h2><a class="sl-anchor-link" href="#1-before-you-begin"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “1. Before you begin”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>You need</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chetree gateway, powered on</td>
+<td>Runs Chetree-GW OS and hosts the WebUI</td>
+</tr>
+<tr>
+<td>PC, laptop, or phone with a modern browser</td>
+<td>Chrome, Edge, Firefox, or Safari</td>
+</tr>
+<tr>
+<td>Wi-Fi network (2.4 GHz)</td>
+<td>The gateway connects to your router over Wi-Fi</td>
+</tr>
+<tr>
+<td>microSD card (optional)</td>
+<td>Required for CSV logging and the offline telemetry queue</td>
+</tr>
+<tr>
+<td>Server details (optional)</td>
+<td>HTTP URL or MQTT topic from your ThingsBoard / telemetry server</td>
+</tr>
+<tr>
+<td>Modbus sensor details (optional)</td>
+<td>Slave address, function code, and register address</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="2-setup">2. Setup</h2><a class="sl-anchor-link" href="#2-setup"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “2. Setup”</span></a></div>
+<p>Follow these steps in order for a new or newly installed gateway.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="step-1--power-and-connect">Step 1 — Power and connect</h3><a class="sl-anchor-link" href="#step-1--power-and-connect"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Step 1 — Power and connect”</span></a></div>
+<ol>
+<li>Connect the gateway to its power source and wait about 30 seconds for it to start.</li>
+<li>Connect your PC or phone to the <strong>same Wi-Fi network</strong> as the gateway.</li>
+</ol>
+<div class="sl-heading-wrapper level-h3"><h3 id="step-2--open-the-gateway-webui">Step 2 — Open the gateway WebUI</h3><a class="sl-anchor-link" href="#step-2--open-the-gateway-webui"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Step 2 — Open the gateway WebUI”</span></a></div>
+<ol>
+<li>Find the gateway’s IP address from your router’s client list, or use the hostname shown on the <strong>Info</strong> page.</li>
+<li>Open a browser and go to <code dir="auto">http://&lt;gateway-ip&gt;/</code> (for example <code dir="auto">http://192.168.196.165/</code>).</li>
+<li>The <strong>Dashboard</strong> opens. If a Web Admin Password has been set, enter it when prompted.</li>
+</ol>
+<div class="sl-heading-wrapper level-h3"><h3 id="step-3--configure-wi-fi">Step 3 — Configure Wi-Fi</h3><a class="sl-anchor-link" href="#step-3--configure-wi-fi"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Step 3 — Configure Wi-Fi”</span></a></div>
+<p>You can set the Wi-Fi parameters in two ways: from the WebUI when the gateway is already reachable, or in <strong>AP mode</strong> using the GPIO0 push button.</p>
+<div class="sl-heading-wrapper level-h4"><h4 id="option-a--using-ap-mode-gpio0-button">Option A — Using AP mode (GPIO0 button)</h4><a class="sl-anchor-link" href="#option-a--using-ap-mode-gpio0-button"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Option A — Using AP mode (GPIO0 button)”</span></a></div>
+<p>Use this method for first-time setup or when the gateway is not connected to your Wi-Fi network yet.</p>
+<ol>
+<li>Make sure the gateway is powered on.</li>
+<li>Press the <strong>GPIO0 push button 6 times</strong>.</li>
+<li>The gateway enters <strong>AP mode</strong> and broadcasts a Wi-Fi access point named <strong><code dir="auto">chetree_xxx</code></strong> (for example <code dir="auto">chetree_DA98</code>).</li>
+<li>On your phone or laptop, connect to the <strong><code dir="auto">chetree_xxx</code></strong> Wi-Fi network.</li>
+<li>Open the gateway WebUI in your browser (in AP mode the default address is usually <code dir="auto">http://192.168.4.1/</code>).</li>
+<li>Open <strong>Config → WiFi</strong>, enter your Wi-Fi parameters, and click <strong>Save</strong>.</li>
+<li>Reconnect your phone or laptop to your normal Wi-Fi network, then open the gateway at its new IP address.</li>
+</ol>
+<div class="sl-heading-wrapper level-h4"><h4 id="option-b--from-the-webui-gateway-already-on-the-network">Option B — From the WebUI (gateway already on the network)</h4><a class="sl-anchor-link" href="#option-b--from-the-webui-gateway-already-on-the-network"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Option B — From the WebUI (gateway already on the network)”</span></a></div>
+<p>From the sidebar, open <strong>Config</strong>, then click <strong>WiFi</strong>.</p>
+<p><a href="/images/manual/config-wifi.png"><img src="/images/manual/config-wifi.png" alt="Config WiFi page"></a></p>
+<ol>
+<li>Pick your Wi-Fi network from the scanned list, or type its name.</li>
+<li>Enter the <strong>WiFi Password</strong>.</li>
+<li>Optionally enter a <strong>WiFi Network 2</strong> as a backup network.</li>
+<li>Set a <strong>Hostname</strong> (for example <code dir="auto">chetree_%04X</code>) so the device is easy to find on the network.</li>
+<li>Click <strong>Save</strong>. The gateway reconnects to Wi-Fi. If its IP address changes, open the new address in your browser.</li>
+</ol>
+<div class="sl-heading-wrapper level-h3"><h3 id="step-4--set-device-identity-and-security-optional">Step 4 — Set device identity and security (optional)</h3><a class="sl-anchor-link" href="#step-4--set-device-identity-and-security-optional"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Step 4 — Set device identity and security (optional)”</span></a></div>
+<p>Open <strong>Config → Other</strong>.</p>
+<p><a href="/images/manual/config-other.png"><img src="/images/manual/config-other.png" alt="Config Other page"></a></p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Device Name</strong></td>
+<td>Give the gateway a clear name, for example its installation site</td>
+</tr>
+<tr>
+<td><strong>Friendly Name 1</strong></td>
+<td>Friendly label shown in the interface</td>
+</tr>
+<tr>
+<td><strong>Web Admin Password</strong></td>
+<td>Set a password to protect the WebUI</td>
+</tr>
+<tr>
+<td><strong>HTTP API enable</strong></td>
+<td>Turn on only if another system needs to send HTTP commands</td>
+</tr>
+<tr>
+<td><strong>MQTT enable</strong></td>
+<td>Turn on if the gateway publishes to an MQTT broker</td>
+</tr>
+</tbody>
+</table>
+<p>Click <strong>Save</strong> when finished.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="step-5--check-the-dashboard">Step 5 — Check the Dashboard</h3><a class="sl-anchor-link" href="#step-5--check-the-dashboard"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Step 5 — Check the Dashboard”</span></a></div>
+<p>Open <strong>Dashboard</strong>. Make sure the system card shows the expected Wi-Fi network, IP address, telemetry status, and <strong>Gateway: config loaded</strong>. See <a href="#dashboard">Dashboard</a> for details.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="step-6--add-devices-and-channels">Step 6 — Add devices and channels</h3><a class="sl-anchor-link" href="#step-6--add-devices-and-channels"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Step 6 — Add devices and channels”</span></a></div>
+<p>Open <strong>Devices</strong> and confirm your sensor channels are listed with valid <strong>Raw</strong> and <strong>Processed</strong> values. If you use Modbus, add the register first, then set the polling interval and the <strong>CSV</strong> / <strong>Send</strong> options. See <a href="#devices">Devices</a> for details.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="step-7--connect-telemetry-sync">Step 7 — Connect telemetry sync</h3><a class="sl-anchor-link" href="#step-7--connect-telemetry-sync"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Step 7 — Connect telemetry sync”</span></a></div>
+<p>Open <strong>Sync</strong>, enable sync, add your HTTP or MQTT destination, and click <strong>Test</strong> to check the connection. See <a href="#sync">Sync</a> for details.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="step-8--enable-csv-logging-optional">Step 8 — Enable CSV logging (optional)</h3><a class="sl-anchor-link" href="#step-8--enable-csv-logging-optional"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Step 8 — Enable CSV logging (optional)”</span></a></div>
+<p>Insert a microSD card, open <strong>CSV Storage</strong>, enable logging, set the write interval and retention, and click <strong>Save CSV config</strong>. See <a href="#csv-storage">CSV Storage</a> for details.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="step-9--save-a-configuration-backup">Step 9 — Save a configuration backup</h3><a class="sl-anchor-link" href="#step-9--save-a-configuration-backup"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Step 9 — Save a configuration backup”</span></a></div>
+<p>Open <strong>Config → Backup</strong> to download the current configuration file. Keep it in a safe place — you can restore it from <strong>Config → Restore</strong> after a reset or replacement unit.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="3-menu-guide">3. Menu guide</h2><a class="sl-anchor-link" href="#3-menu-guide"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “3. Menu guide”</span></a></div>
+<p>The sidebar is divided into <strong>NAVIGATE</strong> and <strong>SYSTEM</strong>. The table below lists every menu.</p>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Menu</th>
+<th>Page</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Navigate</td>
+<td>Dashboard</td>
+<td><code dir="auto">/</code></td>
+<td>Live overview of devices, system, telemetry, and timers</td>
+</tr>
+<tr>
+<td>Navigate</td>
+<td>Devices</td>
+<td><code dir="auto">/gwt</code></td>
+<td>Channels, Modbus registers, polling interval, CSV/Send flags</td>
+</tr>
+<tr>
+<td>Navigate</td>
+<td>Sync</td>
+<td><code dir="auto">/gws</code></td>
+<td>Telemetry destinations and offline queue status</td>
+</tr>
+<tr>
+<td>Navigate</td>
+<td>Console</td>
+<td><code dir="auto">/cs</code></td>
+<td>Live log and command console</td>
+</tr>
+<tr>
+<td>Navigate</td>
+<td>Info</td>
+<td><code dir="auto">/in</code></td>
+<td>Firmware, network, and memory information</td>
+</tr>
+<tr>
+<td>Navigate</td>
+<td>CSV Storage</td>
+<td><code dir="auto">/csv</code></td>
+<td>SD card, CSV logging settings, and log files</td>
+</tr>
+<tr>
+<td>System</td>
+<td>Config</td>
+<td><code dir="auto">/cn</code></td>
+<td>Wi-Fi, MQTT, module, timers, backup, and reset</td>
+</tr>
+<tr>
+<td>System</td>
+<td>Upgrade</td>
+<td><code dir="auto">/up</code></td>
+<td>Firmware update by URL or file upload</td>
+</tr>
+<tr>
+<td>System</td>
+<td>Tools</td>
+<td><code dir="auto">/mn</code></td>
+<td>Console, Berry, extensions, file manager, GPIO viewer</td>
+</tr>
+<tr>
+<td>System</td>
+<td>Restart</td>
+<td>—</td>
+<td>Reboot the gateway</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h3"><h3 id="dashboard">Dashboard</h3><a class="sl-anchor-link" href="#dashboard"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Dashboard”</span></a></div>
+<p><a href="/images/manual/dashboard.png"><img src="/images/manual/dashboard.png" alt="Dashboard"></a></p>
+<p>The Dashboard is the first page you see after opening the gateway. It has four cards:</p>
+<ul>
+<li><strong>Devices</strong> — channel names, unit, last sent value, and how long ago it was received.</li>
+<li><strong>Actuator</strong> — relay/actuator status. On a gateway without relays it shows <em>No relays configured</em>.</li>
+<li><strong>System</strong> — Wi-Fi signal, IP address, uptime, free heap, telemetry status, server and last send, sync state, CSV log status, and gateway status. Use this card for a quick health check.</li>
+<li><strong>Timer</strong> — active timer rules, with a shortcut to <strong>Configure timers</strong>.</li>
+</ul>
+<div class="sl-heading-wrapper level-h3"><h3 id="devices">Devices</h3><a class="sl-anchor-link" href="#devices"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Devices”</span></a></div>
+<p><a href="/images/manual/devices.png"><img src="/images/manual/devices.png" alt="Devices"></a></p>
+<p>Use <strong>Devices</strong> to manage what the gateway measures and how each value is handled.</p>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Interval (s)</strong> + <strong>Set interval</strong></td>
+<td>Sets how often all devices are polled</td>
+</tr>
+<tr>
+<td><strong>CSV none / Send none</strong></td>
+<td>Quick toggles to clear CSV or Send flags for all channels</td>
+</tr>
+<tr>
+<td><strong>Raw</strong></td>
+<td>Value straight from the sensor (for example analog counts)</td>
+</tr>
+<tr>
+<td><strong>Processed</strong></td>
+<td>Final value after calibration and formula — this is what gets sent and logged</td>
+</tr>
+<tr>
+<td><strong>CSV / Send</strong> checkboxes</td>
+<td>Choose which channels are written to the CSV log and/or telemetry</td>
+</tr>
+<tr>
+<td><strong>Edit</strong></td>
+<td>Opens the channel configuration form</td>
+</tr>
+<tr>
+<td><strong>Remove</strong></td>
+<td>Removes the channel from the device list</td>
+</tr>
+<tr>
+<td><strong>Read now</strong> (Modbus register)</td>
+<td>Reads a Modbus register immediately</td>
+</tr>
+<tr>
+<td><strong>Add Modbus register</strong></td>
+<td>Adds a new Modbus register and channel</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h4"><h4 id="editing-a-channel">Editing a channel</h4><a class="sl-anchor-link" href="#editing-a-channel"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Editing a channel”</span></a></div>
+<p>Click <strong>Edit</strong> on a channel row to open <strong>Channel configuration</strong>.</p>
+<p><a href="/images/manual/devices-edit-channel.png"><img src="/images/manual/devices-edit-channel.png" alt="Channel configuration"></a></p>
+<p>You can change:</p>
+<ul>
+<li><strong>Device name</strong> and <strong>Custom label</strong> (the name used in CSV files and telemetry)</li>
+<li><strong>Unit</strong>, <strong>Decimals</strong>, <strong>Show on dashboard</strong>, <strong>CSV row</strong>, and <strong>Send</strong></li>
+<li><strong>Formula</strong> — optional scaling or conversion, for example <code dir="auto">%value%*2+10</code></li>
+<li><strong>Analog input mode</strong> — <em>Direct voltage</em>, <em>Current 4-20 mA</em>, or <em>Manual</em>; plus the <strong>Shunt resistor (ohm)</strong></li>
+</ul>
+<p>Click <strong>Save</strong> to apply the changes or <strong>Exit</strong> to close the form without saving.</p>
+<div class="sl-heading-wrapper level-h4"><h4 id="adding-a-modbus-register">Adding a Modbus register</h4><a class="sl-anchor-link" href="#adding-a-modbus-register"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Adding a Modbus register”</span></a></div>
+<p>Click <strong>Add Modbus register</strong> to open the <em>Add Modbus register + value</em> form below the table.</p>
+<p><a href="/images/manual/devices-add-modbus.png"><img src="/images/manual/devices-add-modbus.png" alt="Add Modbus register"></a></p>
+<p>Fill in the task (for example <code dir="auto">ANALOG</code> or <code dir="auto">Modbus</code>), <strong>Slave address</strong>, <strong>Function code</strong>, <strong>Register</strong>, <strong>Type</strong> (<code dir="auto">u16</code>, <code dir="auto">s16</code>, <code dir="auto">u32</code>, <code dir="auto">s32</code>, <code dir="auto">float</code>, or <code dir="auto">bit</code>), <strong>Word order</strong>, and optionally the channel <strong>Name</strong>, <strong>Unit</strong>, <strong>Decimals</strong>, and <strong>Formula</strong>. Click <strong>Add register + value</strong> to save. The new register then appears in the <strong>Modbus registers</strong> table.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="sync">Sync</h3><a class="sl-anchor-link" href="#sync"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Sync”</span></a></div>
+<p><a href="/images/manual/sync.png"><img src="/images/manual/sync.png" alt="Sync"></a></p>
+<p>Use <strong>Sync</strong> to send processed values to your telemetry server (for example ThingsBoard) and to monitor the offline queue.</p>
+<p><strong>Sync settings</strong></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Enabled</strong></td>
+<td>Master switch for queue draining</td>
+</tr>
+<tr>
+<td><strong>Probe min (s)</strong> / <strong>Probe max (s)</strong></td>
+<td>Retry interval bounds when the server is unreachable</td>
+</tr>
+<tr>
+<td><strong>Send interval (s, 0 = auto)</strong></td>
+<td>Telemetry send period; <code dir="auto">0</code> uses automatic timing</td>
+</tr>
+<tr>
+<td><strong>Save sync config</strong></td>
+<td>Save the settings above</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Destinations</strong></p>
+<ul>
+<li>Each row shows the destination <strong>Name</strong>, <strong>Transport</strong> (<code dir="auto">HTTP</code> or <code dir="auto">MQTT</code>), enabled state, active queue <strong>File</strong>, position, backoff, and auth mode.</li>
+<li><strong>Edit</strong> changes a destination, <strong>Test</strong> sends a test request, and <strong>Remove</strong> deletes it.</li>
+<li><strong>Only the first enabled destination is active.</strong> Disable or remove earlier destinations if you want a later one to be used.</li>
+<li>Use <strong>Add destination</strong> to create a new one: set <strong>Enabled</strong>, <strong>Name</strong>, <strong>Transport</strong> (<code dir="auto">0=MQTT</code>, <code dir="auto">1=HTTP</code>), <strong>MQTT topic</strong> or <strong>HTTP URL</strong>, then click <strong>Add destination</strong>.</li>
+</ul>
+<p><a href="/images/manual/sync-edit-destination.png"><img src="/images/manual/sync-edit-destination.png" alt="Edit destination"></a></p>
+<p><strong>Queue controls</strong></p>
+<table>
+<thead>
+<tr>
+<th>Button</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Send now</strong></td>
+<td>Starts a send attempt immediately</td>
+</tr>
+<tr>
+<td><strong>Reset offsets</strong></td>
+<td>Resets the delivery position for the queue</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Offline queue</strong></p>
+<p>The bottom of the page shows <strong>SD card</strong> state, <strong>Queued files</strong>, <strong>Pending data</strong>, <strong>Last HTTP result</strong>, and <strong>Files dropped (store full)</strong>. A green <code dir="auto">200</code> last HTTP result means the last request succeeded.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="console">Console</h3><a class="sl-anchor-link" href="#console"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Console”</span></a></div>
+<p><a href="/images/manual/console.png"><img src="/images/manual/console.png" alt="Console"></a></p>
+<p>The Console shows live gateway activity, including telemetry messages sent by the formatter and system messages. Type a command in the <strong>Enter command</strong> field and press Enter to run it. Click <strong>Tools</strong> to open the additional diagnostic tools.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="info">Info</h3><a class="sl-anchor-link" href="#info"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Info”</span></a></div>
+<p><a href="/images/manual/info.png"><img src="/images/manual/info.png" alt="Info"></a></p>
+<p>The <strong>Info</strong> page is a read-only summary of the gateway:</p>
+<ul>
+<li><strong>Program Version</strong>, <strong>Build Date &amp; Time</strong>, <strong>Core/SDK Version</strong>, <strong>Uptime</strong>, <strong>Flash Write Count</strong>, <strong>Boot Count</strong>, <strong>Restart Reason</strong></li>
+<li>Wi-Fi <strong>SSID</strong>, signal strength (<strong>RSSI</strong>), mode, channel, and BSSID</li>
+<li><strong>Hostname</strong>, IPv6 local address, MAC address, IP address, gateway, subnet mask, DNS</li>
+<li><strong>MQTT</strong> settings and topic information</li>
+<li><strong>ESP Chip Id</strong>, flash size, program size, free program space, and free memory</li>
+<li>Partition usage for <code dir="auto">safeboot</code>, <code dir="auto">app0</code>, and <code dir="auto">fs</code></li>
+</ul>
+<p>Use this page when you need the device IP, firmware version, or diagnostic details for support.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="csv-storage">CSV Storage</h3><a class="sl-anchor-link" href="#csv-storage"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “CSV Storage”</span></a></div>
+<p><a href="/images/manual/csv-storage.png"><img src="/images/manual/csv-storage.png" alt="CSV Storage"></a></p>
+<p>Use <strong>CSV Storage</strong> to record channel values to a microSD card.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>SD card</strong></td>
+<td>Current card status (<code dir="auto">ready</code> when mounted)</td>
+</tr>
+<tr>
+<td><strong>Enable CSV logging</strong></td>
+<td>Turns CSV recording on or off</td>
+</tr>
+<tr>
+<td><strong>Write interval (s, 0=every sample)</strong></td>
+<td>How often a CSV row is written</td>
+</tr>
+<tr>
+<td><strong>Keep days (0=unlimited)</strong></td>
+<td>Deletes logs older than this many days</td>
+</tr>
+<tr>
+<td><strong>Max size KB (0=unlimited; per-file for rule 2)</strong></td>
+<td>Storage size limit</td>
+</tr>
+<tr>
+<td><strong>On limit</strong></td>
+<td>What happens when the limit is reached: delete oldest and keep logging, stop logging, or create a new file</td>
+</tr>
+<tr>
+<td><strong>Save CSV config</strong></td>
+<td>Saves the settings above</td>
+</tr>
+</tbody>
+</table>
+<p>Buttons:</p>
+<ul>
+<li><strong>Mount SD card</strong> / <strong>Eject SD card</strong> — mount or safely eject the card.</li>
+<li><strong>Reset sequence</strong> — resets the file sequence numbering.</li>
+<li><strong>CSV files</strong> table — lists each log file with its size, plus <strong>Download</strong> and <strong>Delete</strong> links.</li>
+</ul>
+<div class="sl-heading-wrapper level-h3"><h3 id="config">Config</h3><a class="sl-anchor-link" href="#config"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Config”</span></a></div>
+<p><a href="/images/manual/config.png"><img src="/images/manual/config.png" alt="Config"></a></p>
+<p><strong>Config</strong> is the settings hub. Each button opens a dedicated page:</p>
+<table>
+<thead>
+<tr>
+<th>Menu</th>
+<th>What it configures</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Module</strong></td>
+<td>Module type and GPIO pin mapping</td>
+</tr>
+<tr>
+<td><strong>WiFi</strong></td>
+<td>Network name, password, backup Wi-Fi, and hostname (see <a href="#step-3--configure-wifi">Step 3</a>)</td>
+</tr>
+<tr>
+<td><strong>MQTT</strong></td>
+<td>Broker host, port, client, user, password, and topic</td>
+</tr>
+<tr>
+<td><strong>Timer</strong></td>
+<td>Scheduled on/off timer rules</td>
+</tr>
+<tr>
+<td><strong>Logging</strong></td>
+<td>Serial, web, MQTT, and syslog log levels; telemetry period</td>
+</tr>
+<tr>
+<td><strong>Other</strong></td>
+<td>Device name, friendly name, web admin password, HTTP API, MQTT enable (see <a href="#step-4--set-device-identity-and-security-optional">Step 4</a>)</td>
+</tr>
+<tr>
+<td><strong>Template</strong></td>
+<td>Custom device template definition</td>
+</tr>
+<tr>
+<td><strong>Reset</strong></td>
+<td>Reset all settings to factory defaults — use with care</td>
+</tr>
+<tr>
+<td><strong>Backup</strong></td>
+<td>Download the current configuration file</td>
+</tr>
+<tr>
+<td><strong>Restore</strong></td>
+<td>Upload a saved configuration file</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h3"><h3 id="upgrade">Upgrade</h3><a class="sl-anchor-link" href="#upgrade"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Upgrade”</span></a></div>
+<p><a href="/images/manual/upgrade.png"><img src="/images/manual/upgrade.png" alt="Firmware Upgrade"></a></p>
+<p>Use <strong>Upgrade</strong> to update the gateway firmware. There are two methods:</p>
+<ol>
+<li><strong>Use web server</strong> — enter the firmware address in <strong>OTA Url</strong> and click <strong>Start upgrade</strong>.</li>
+<li><strong>Use file upload</strong> — click <strong>Choose File</strong>, select the firmware file, and click <strong>Start upgrade</strong>.</li>
+</ol>
+<p>The gateway switches to the safeboot partition, downloads and writes the new firmware, then reboots. <strong>Do not power off the gateway during an upgrade.</strong> After the reboot, confirm the new version on the <strong>Info</strong> page.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="tools">Tools</h3><a class="sl-anchor-link" href="#tools"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Tools”</span></a></div>
+<p><a href="/images/manual/tools.png"><img src="/images/manual/tools.png" alt="Tools"></a></p>
+<p>The <strong>Tools</strong> page contains diagnostic utilities:</p>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Console</strong></td>
+<td>Interactive command console (same as the Console menu)</td>
+</tr>
+<tr>
+<td><strong>Berry Scripting console</strong></td>
+<td>Berry script editor and REPL for advanced users</td>
+</tr>
+<tr>
+<td><strong>Extension Manager</strong></td>
+<td>Install and manage Berry extensions</td>
+</tr>
+<tr>
+<td><strong>Manage File system</strong></td>
+<td>Browse and manage files stored on the device</td>
+</tr>
+<tr>
+<td><strong>GPIO Viewer</strong></td>
+<td>Inspect current GPIO pin usage</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h3"><h3 id="restart">Restart</h3><a class="sl-anchor-link" href="#restart"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Restart”</span></a></div>
+<p><strong>Restart</strong> reboots the gateway. A confirmation dialog appears first (<em>Restart the gateway now?</em>). Click <strong>OK</strong> to restart or <strong>Cancel</strong> to keep the current session. Settings are preserved, but the WebUI is unavailable for a short time — refresh the page after about 30 seconds.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="4-troubleshooting">4. Troubleshooting</h2><a class="sl-anchor-link" href="#4-troubleshooting"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “4. Troubleshooting”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>What to check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cannot open the WebUI</td>
+<td>Make sure your device is on the same Wi-Fi network. Confirm the gateway IP on your router or try the hostname from the <strong>Info</strong> page</td>
+</tr>
+<tr>
+<td>Gateway is not on Wi-Fi / need to change network</td>
+<td>Press the <strong>GPIO0 push button 6 times</strong> to enter AP mode, connect to the <strong><code dir="auto">chetree_xxx</code></strong> access point, then open <strong>Config → WiFi</strong> and save your Wi-Fi parameters</td>
+</tr>
+<tr>
+<td>Wi-Fi network not listed</td>
+<td>Click <strong>Scan for all WiFi Networks</strong> on the WiFi page, or type the network name manually. Use a 2.4 GHz network</td>
+</tr>
+<tr>
+<td>No values on the dashboard</td>
+<td>Check sensor wiring and power. On <strong>Devices</strong>, confirm the channel and register exist, click <strong>Read now</strong> for Modbus, and check the polling interval</td>
+</tr>
+<tr>
+<td>Telemetry is not sent</td>
+<td>On <strong>Sync</strong>, confirm <strong>Enabled</strong> is checked and the destination is enabled. Only the first enabled destination is used. Click <strong>Test</strong> and check <strong>Last HTTP result</strong> in <strong>Offline queue</strong></td>
+</tr>
+<tr>
+<td>CSV file is not growing</td>
+<td>Confirm the <strong>CSV</strong> checkbox is checked on the channel, <strong>Enable CSV logging</strong> is on, and the SD card status is <code dir="auto">ready</code></td>
+</tr>
+<tr>
+<td>Forgot the Web Admin Password</td>
+<td>Reset the device from <strong>Config → Reset</strong> (this erases all settings)</td>
+</tr>
+<tr>
+<td>Need the device details for support</td>
+<td>Open <strong>Info</strong> and share the Program Version, ESP Chip Id, and IP address with your Chetree support contact</td>
+</tr>
+</tbody>
+</table>
+<aside aria-label="Caution" class="starlight-aside starlight-aside--caution"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 16a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm10.67 1.47-8.05-14a3 3 0 0 0-5.24 0l-8 14A3 3 0 0 0 3.94 22h16.12a3 3 0 0 0 2.61-4.53Zm-1.73 2a1 1 0 0 1-.88.51H3.94a1 1 0 0 1-.88-.51 1 1 0 0 1 0-1l8-14a1 1 0 0 1 1.78 0l8.05 14a1 1 0 0 1 .05 1.02v-.02ZM12 8a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0V9a1 1 0 0 0-1-1Z"/></svg>Caution</p><div class="starlight-aside__content"><p><strong>Config → Reset</strong> restores factory defaults and removes your Wi-Fi, sync, and channel settings. Download a backup from <strong>Config → Backup</strong> before resetting or upgrading.</p></div></aside>
+<div class="sl-heading-wrapper level-h2"><h2 id="5-support">5. Support</h2><a class="sl-anchor-link" href="#5-support"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “5. Support”</span></a></div>
+<ul>
+<li><strong>Website:</strong> <a href="https://chetree.com/">chetree.com</a></li>
+<li><strong>Email:</strong> <a href="mailto:info@chetree.com">info@chetree.com</a></li>
+<li><strong>WhatsApp / Phone:</strong> <a href="https://wa.me/6281222332260">+62 812-2233-2260</a></li>
+<li><strong>Address:</strong> Jl. Lettu Sugiarno Km. 8, Muntilan, Magelang</li>
+</ul>
+</div><footer class="sl-flex" data-astro-cid-ddtxxk7k><div class="meta sl-flex" data-astro-cid-ddtxxk7k></div><div class="pagination-links print:hidden" dir="ltr" data-astro-cid-b5raizh3></div></footer></div></div></main></div></div></div></div></body></html>

@@ -1,0 +1,590 @@
+<!DOCTYPE html><html lang="id" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar data-astro-cid-g5ptsecz><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Manual Chetree-GW OS | Chetree</title><link rel="canonical" href="https://rjlabs.github.io/id/manual/"/><link rel="alternate" hreflang="en" href="https://rjlabs.github.io/manual/"/><link rel="alternate" hreflang="id" href="https://rjlabs.github.io/id/manual/"/><link rel="alternate" hreflang="x-default" href="https://rjlabs.github.io/manual/"/><link rel="sitemap" href="/sitemap-index.xml"/><link rel="shortcut icon" href="/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.5.3"/><meta name="generator" content="Starlight v0.43.4"/><meta property="og:title" content="Manual Chetree-GW OS"/><meta property="og:url" content="https://rjlabs.github.io/id/manual/"/><meta property="og:locale" content="id"/><meta property="og:description" content="Panduan pengguna Chetree-GW OS — cara menyiapkan gateway dan tur setiap menu lengkap dengan tangkapan layar."/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="Panduan pengguna Chetree-GW OS — cara menyiapkan gateway dan tur setiap menu lengkap dengan tangkapan layar."/><meta property="og:type" content="website"/><meta property="og:site_name" content="Chetree"/><meta name="theme-color" content="#0b3d2e"/><script>
+	(() => {
+		const storedTheme =
+			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+		const theme =
+			storedTheme ||
+			(window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+		document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+	})();
+</script><link rel="stylesheet" href="/_astro/print.C9eyqPGL.css" media="print"><link rel="stylesheet" href="/_astro/common.DpcpH01k.css"><script type="module" src="/_astro/page.Bqi_3Aqh.js"></script></head><body data-astro-cid-g5ptsecz><a class="sl-skip-link" href="#_top" data-astro-cid-qb7clj6f>Lewati ke konten</a><div class="page sl-flex" data-astro-cid-yntsjkba><header class="header" data-astro-cid-yntsjkba><div class="header" data-astro-cid-nen7h5rs><div class="header-inner" data-astro-cid-nen7h5rs><div class="title-wrapper" data-astro-cid-nen7h5rs><a href="/id" class="site-title sl-flex" data-astro-cid-6rvad3va><img alt src="/_astro/logo.C6QNn6tk.svg" width="64" height="64" data-astro-cid-6rvad3va><span translate="no" data-astro-cid-6rvad3va>Chetree</span></a></div><nav class="main-nav" aria-label="Navigasi utama" data-astro-cid-nen7h5rs><a href="https://chetree.com/" target="_blank" rel="noopener noreferrer" data-astro-cid-nen7h5rs>Beranda</a><a href="https://chetree.com/produk/" target="_blank" rel="noopener noreferrer" data-astro-cid-nen7h5rs>Produk</a><a href="https://chetree.com/solusi/" target="_blank" rel="noopener noreferrer" data-astro-cid-nen7h5rs>Solusi</a><a href="https://chetree.com/layanan/" target="_blank" rel="noopener noreferrer" data-astro-cid-nen7h5rs>Layanan</a><a href="https://chetree.com/proyek/" class="optional" target="_blank" rel="noopener noreferrer" data-astro-cid-nen7h5rs>Proyek</a><a href="https://chetree.com/blog/" class="optional" target="_blank" rel="noopener noreferrer" data-astro-cid-nen7h5rs>Blog</a><a href="/id/manual/" class="current" aria-current="page" data-astro-cid-nen7h5rs>Manual</a></nav><div class="search-slot" data-astro-cid-nen7h5rs><site-search data-translations="{&quot;placeholder&quot;:&quot;Pencarian&quot;}" data-astro-cid-b5kgnn7o="true"><button data-open-modal disabled aria-label="Pencarian" aria-keyshortcuts="Control+K" data-astro-cid-b5kgnn7o><svg data-astro-cid-b5kgnn7o="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg><span class="sl-hidden md:sl-block" aria-hidden="true" data-astro-cid-b5kgnn7o>Pencarian</span><kbd class="sl-hidden md:sl-flex" style="display: none" data-astro-cid-b5kgnn7o><kbd data-astro-cid-b5kgnn7o>Ctrl</kbd><kbd data-astro-cid-b5kgnn7o>K</kbd></kbd></button><dialog style="padding: 0" aria-label="Pencarian" data-astro-cid-b5kgnn7o><div class="dialog-frame sl-flex" data-astro-cid-b5kgnn7o><button data-close-modal class="sl-flex md:sl-hidden" data-astro-cid-b5kgnn7o>Batal</button><div class="search-container" data-astro-cid-b5kgnn7o><div id="starlight__search" data-astro-cid-b5kgnn7o></div></div></div></dialog></site-search><script>
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script><script type="module" src="/_astro/Search.astro_astro_type_script_index_0_lang.DHozVTZK.js"></script></div><div class="right-group" data-astro-cid-nen7h5rs><starlight-lang-select><label style="--sl-select-width: 7em" data-astro-cid-2z5xp7gb><span class="sr-only" data-astro-cid-2z5xp7gb>Pilih Bahasa</span><span class="icon label-icon" data-astro-cid-2z5xp7gb><svg data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path fill-rule="evenodd" d="M8.516 3a.94.94 0 0 0-.941.94v1.15H2.94a.94.94 0 1 0 0 1.882h7.362a7.422 7.422 0 0 1-1.787 3.958 7.42 7.42 0 0 1-1.422-2.425.94.94 0 1 0-1.774.627 9.303 9.303 0 0 0 1.785 3.043 7.422 7.422 0 0 1-4.164 1.278.94.94 0 1 0 0 1.881 9.303 9.303 0 0 0 5.575-1.855 9.303 9.303 0 0 0 4.11 1.74l-.763 1.525a.968.968 0 0 0-.016.034l-1.385 2.77a.94.94 0 1 0 1.683.841l1.133-2.267h5.806l1.134 2.267a.94.94 0 0 0 1.683-.841l-1.385-2.769a.95.95 0 0 0-.018-.036l-3.476-6.951a.94.94 0 0 0-1.682 0l-1.82 3.639a7.423 7.423 0 0 1-3.593-1.256 9.303 9.303 0 0 0 2.27-5.203h1.894a.94.94 0 0 0 0-1.881H9.456V3.94A.94.94 0 0 0 8.516 3Zm6.426 11.794a1.068 1.068 0 0 1-.02.039l-.703 1.407h3.924l-1.962-3.924-1.24 2.478Z" clip-rule="evenodd"/></svg></span><select autocomplete="off" data-astro-cid-2z5xp7gb><option value="/manual/" data-astro-cid-2z5xp7gb>English</option><option value="/id/manual/" selected data-astro-cid-2z5xp7gb>Bahasa Indonesia</option></select><svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-lang-select><script type="module">var e=class extends HTMLElement{constructor(){super();let e=this.querySelector(`select`);e&&(e.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=e.currentTarget.value)}),window.addEventListener(`pageshow`,t=>{if(!t.persisted)return;let n=e.querySelector(`option[selected]`)?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}};customElements.define(`starlight-lang-select`,e);</script><starlight-theme-select data-astro-cid-smhvfpqh="true"><label style="--sl-select-width: 6.25em" data-astro-cid-2z5xp7gb><span class="sr-only" data-astro-cid-2z5xp7gb>Pilih tema</span><span class="icon label-icon" data-astro-cid-2z5xp7gb><svg class="sl-theme-icon-dark" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg class="sl-theme-icon-light" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg class="sl-theme-icon-auto" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></span><select autocomplete="off" data-astro-cid-2z5xp7gb><option value="dark" data-astro-cid-2z5xp7gb>Gelap</option><option value="light" data-astro-cid-2z5xp7gb>Terang</option><option value="auto" selected data-astro-cid-2z5xp7gb>Otomatis</option></select><svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script><script type="module">var e=`starlight-theme`,t=e=>e===`auto`||e===`dark`||e===`light`?e:`auto`,n=()=>t(typeof localStorage<`u`&&localStorage.getItem(e)),r=()=>matchMedia(`(prefers-color-scheme: light)`).matches?`light`:`dark`;function i(t){document.querySelectorAll(`starlight-theme-select select`).forEach(e=>{e.value=t}),document.documentElement.dataset.theme=t===`auto`?r():t,function(t){typeof localStorage<`u`&&localStorage.setItem(e,t===`light`||t===`dark`?t:``)}(t)}matchMedia(`(prefers-color-scheme: light)`).addEventListener(`change`,()=>{n()===`auto`&&i(`auto`)});var a=class extends HTMLElement{constructor(){super(),i(n()),this.querySelector(`select`)?.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&i(t(e.currentTarget.value))})}};customElements.define(`starlight-theme-select`,a);</script><a class="header-cta" href="https://wa.me/6281222332260?text=Halo%20Chetree%2C%20saya%20ingin%20konsultasi%20mengenai%20solusi%20IoT%20monitoring." target="_blank" rel="noopener noreferrer" data-astro-cid-nen7h5rs>Konsultasi Gratis</a></div></div></div></header><nav class="sidebar print:hidden" aria-label="Utama" data-astro-cid-yntsjkba><button popovertarget="starlight__sidebar" class="sl-menu-button sl-flex md:sl-hidden print:hidden" data-astro-cid-r2osgdlg><svg class="open-menu" data-astro-cid-r2osgdlg="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg><svg class="close-menu" data-astro-cid-r2osgdlg="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg><span class="sr-only" data-astro-cid-r2osgdlg>Menu</span></button><script type="module">var e=class extends HTMLElement{constructor(){super();let e=matchMedia(`(min-width: 50em)`),t=()=>{this.popover=e.matches?null:`auto`};t(),e.addEventListener(`change`,()=>t()),this.addEventListener(`toggle`,({newState:e})=>this.trapFocus(e===`open`))}trapFocus(e){document.querySelectorAll(`.main-frame, .sl-skip-link`).forEach(t=>{t.toggleAttribute(`inert`,e)})}};customElements.define(`sl-sidebar-pane`,e);</script><sl-sidebar-pane popover id="starlight__sidebar" class="sidebar-pane" data-astro-cid-yntsjkba="true"><div class="sidebar-content sl-flex" data-astro-cid-yntsjkba><div class="docs-switcher" data-astro-cid-wv7whodv><div class="switcher-head" data-astro-cid-wv7whodv><span class="switcher-icon" aria-hidden="true" data-astro-cid-wv7whodv><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-wv7whodv><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z" data-astro-cid-wv7whodv></path><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5Z" data-astro-cid-wv7whodv></path></svg></span><div class="switcher-copy" data-astro-cid-wv7whodv><span class="switcher-kicker" data-astro-cid-wv7whodv>Anda membaca dokumentasi</span><span class="switcher-title" data-astro-cid-wv7whodv>Chetree-GW OS</span></div></div><div class="switcher-tabs" data-astro-cid-wv7whodv><a href="/manual/" data-astro-cid-wv7whodv>English</a><a href="/id/manual/" class="active" aria-current="page" data-astro-cid-wv7whodv>Bahasa Indonesia</a></div></div><sl-sidebar-state-persist data-hash="0uh4b0l" data-astro-cid-ipdry5cl="true"><script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script><ul class="top-level" data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Panduan pengguna</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="0"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/id/manual/" aria-current="page" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Manual Chetree-GW OS</span></a></li></ul></details></li></ul><script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script></sl-sidebar-state-persist><div class="md:sl-hidden" data-astro-cid-wv7whodv><div class="mobile-preferences sl-flex" data-astro-cid-p4azlveh><div class="social-icons" data-astro-cid-p4azlveh></div><starlight-theme-select data-astro-cid-smhvfpqh="true"><label style="--sl-select-width: 6.25em" data-astro-cid-2z5xp7gb><span class="sr-only" data-astro-cid-2z5xp7gb>Pilih tema</span><span class="icon label-icon" data-astro-cid-2z5xp7gb><svg class="sl-theme-icon-dark" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg class="sl-theme-icon-light" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg class="sl-theme-icon-auto" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></span><select autocomplete="off" data-astro-cid-2z5xp7gb><option value="dark" data-astro-cid-2z5xp7gb>Gelap</option><option value="light" data-astro-cid-2z5xp7gb>Terang</option><option value="auto" selected data-astro-cid-2z5xp7gb>Otomatis</option></select><svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script><starlight-lang-select><label style="--sl-select-width: 7em" data-astro-cid-2z5xp7gb><span class="sr-only" data-astro-cid-2z5xp7gb>Pilih Bahasa</span><span class="icon label-icon" data-astro-cid-2z5xp7gb><svg data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path fill-rule="evenodd" d="M8.516 3a.94.94 0 0 0-.941.94v1.15H2.94a.94.94 0 1 0 0 1.882h7.362a7.422 7.422 0 0 1-1.787 3.958 7.42 7.42 0 0 1-1.422-2.425.94.94 0 1 0-1.774.627 9.303 9.303 0 0 0 1.785 3.043 7.422 7.422 0 0 1-4.164 1.278.94.94 0 1 0 0 1.881 9.303 9.303 0 0 0 5.575-1.855 9.303 9.303 0 0 0 4.11 1.74l-.763 1.525a.968.968 0 0 0-.016.034l-1.385 2.77a.94.94 0 1 0 1.683.841l1.133-2.267h5.806l1.134 2.267a.94.94 0 0 0 1.683-.841l-1.385-2.769a.95.95 0 0 0-.018-.036l-3.476-6.951a.94.94 0 0 0-1.682 0l-1.82 3.639a7.423 7.423 0 0 1-3.593-1.256 9.303 9.303 0 0 0 2.27-5.203h1.894a.94.94 0 0 0 0-1.881H9.456V3.94A.94.94 0 0 0 8.516 3Zm6.426 11.794a1.068 1.068 0 0 1-.02.039l-.703 1.407h3.924l-1.962-3.924-1.24 2.478Z" clip-rule="evenodd"/></svg></span><select autocomplete="off" data-astro-cid-2z5xp7gb><option value="/manual/" data-astro-cid-2z5xp7gb>English</option><option value="/id/manual/" selected data-astro-cid-2z5xp7gb>Bahasa Indonesia</option></select><svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-lang-select></div></div></div></sl-sidebar-pane></nav><div class="main-frame" data-astro-cid-yntsjkba><script type="module">var e=document.getElementById(`starlight__sidebar`),t=e?.querySelector(`sl-sidebar-state-persist`),n=`sl-sidebar-state`,r=()=>{let r=[],i=t?.dataset.hash||``;try{let e=sessionStorage.getItem(n),t=JSON.parse(e||`{}`);Array.isArray(t.open)&&t.hash===i&&(r=t.open)}catch{}return{hash:i,open:r,scroll:e?.scrollTop||0}},i=e=>{try{sessionStorage.setItem(n,JSON.stringify(e))}catch{}},a=()=>i(r()),o=(e,t)=>{let n=r();n.open[t]=e,i(n)};t?.addEventListener(`click`,e=>{if(!(e.target instanceof Element))return;let t=e.target.closest(`summary`)?.closest(`details`);if(!t)return;let n=t.querySelector(`sl-sidebar-restore`),r=parseInt(n?.dataset.index||``);isNaN(r)||o(!t.open,r)}),addEventListener(`visibilitychange`,()=>{document.visibilityState===`hidden`&&a()});</script><div class="lg:sl-flex" data-astro-cid-lrzkfocr><aside class="right-sidebar-container print:hidden" data-astro-cid-lrzkfocr><div class="right-sidebar" data-astro-cid-lrzkfocr><div class="lg:sl-hidden" data-astro-cid-qok35upx><mobile-starlight-toc data-min-h="2" data-max-h="3" data-astro-cid-66cqc7ze="true"><nav aria-labelledby="starlight__on-this-page--mobile" data-astro-cid-66cqc7ze><details id="starlight__mobile-toc" data-astro-cid-66cqc7ze><summary id="starlight__on-this-page--mobile" class="sl-flex" data-astro-cid-66cqc7ze><span class="toggle sl-flex" data-astro-cid-66cqc7ze>Di halaman ini<svg class="caret" data-astro-cid-66cqc7ze="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current" data-astro-cid-66cqc7ze></span></summary><div class="dropdown" data-astro-cid-66cqc7ze><ul class="isMobile" style="--depth: 0;" data-astro-cid-jugkfwgx><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#_top" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Ringkasan</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#1-sebelum-memulai" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>1. Sebelum memulai</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#2-penyiapan" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>2. Penyiapan</span></a><ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#langkah-1--nyalakan-dan-hubungkan" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Langkah 1 — Nyalakan dan hubungkan</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#langkah-2--buka-webui-gateway" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Langkah 2 — Buka WebUI gateway</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#langkah-3--atur-wi-fi" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Langkah 3 — Atur Wi-Fi</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#langkah-4--atur-identitas-dan-keamanan-perangkat-opsional" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Langkah 4 — Atur identitas dan keamanan perangkat (opsional)</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#langkah-5--periksa-dashboard" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Langkah 5 — Periksa Dashboard</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#langkah-6--tambahkan-perangkat-dan-channel" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Langkah 6 — Tambahkan perangkat dan channel</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#langkah-7--hubungkan-sinkronisasi-telemetri" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Langkah 7 — Hubungkan sinkronisasi telemetri</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#langkah-8--aktifkan-pencatatan-csv-opsional" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Langkah 8 — Aktifkan pencatatan CSV (opsional)</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#langkah-9--simpan-cadangan-konfigurasi" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Langkah 9 — Simpan cadangan konfigurasi</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#3-panduan-menu" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>3. Panduan menu</span></a><ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#dashboard" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Dashboard</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#devices" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Devices</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#sync" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Sync</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#console" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Console</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#info" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Info</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#csv-storage" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>CSV Storage</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#config" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Config</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#upgrade" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Upgrade</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#tools" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Tools</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#restart" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Restart</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#4-pemecahan-masalah" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>4. Pemecahan masalah</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#5-dukungan" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>5. Dukungan</span></a></li></ul></div></details></nav></mobile-starlight-toc><script type="module" src="/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.Dzdv2VBQ.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block" data-astro-cid-qok35upx><div class="sl-container" data-astro-cid-qok35upx><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">Di halaman ini</h2><ul style="--depth: 0;" data-astro-cid-jugkfwgx><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#_top" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Ringkasan</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#1-sebelum-memulai" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>1. Sebelum memulai</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#2-penyiapan" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>2. Penyiapan</span></a><ul style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#langkah-1--nyalakan-dan-hubungkan" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Langkah 1 — Nyalakan dan hubungkan</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#langkah-2--buka-webui-gateway" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Langkah 2 — Buka WebUI gateway</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#langkah-3--atur-wi-fi" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Langkah 3 — Atur Wi-Fi</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#langkah-4--atur-identitas-dan-keamanan-perangkat-opsional" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Langkah 4 — Atur identitas dan keamanan perangkat (opsional)</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#langkah-5--periksa-dashboard" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Langkah 5 — Periksa Dashboard</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#langkah-6--tambahkan-perangkat-dan-channel" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Langkah 6 — Tambahkan perangkat dan channel</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#langkah-7--hubungkan-sinkronisasi-telemetri" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Langkah 7 — Hubungkan sinkronisasi telemetri</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#langkah-8--aktifkan-pencatatan-csv-opsional" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Langkah 8 — Aktifkan pencatatan CSV (opsional)</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#langkah-9--simpan-cadangan-konfigurasi" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Langkah 9 — Simpan cadangan konfigurasi</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#3-panduan-menu" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>3. Panduan menu</span></a><ul style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#dashboard" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Dashboard</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#devices" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Devices</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#sync" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Sync</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#console" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Console</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#info" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Info</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#csv-storage" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>CSV Storage</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#config" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Config</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#upgrade" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Upgrade</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#tools" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Tools</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#restart" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Restart</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#4-pemecahan-masalah" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>4. Pemecahan masalah</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#5-dukungan" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>5. Dukungan</span></a></li></ul></nav></starlight-toc><script type="module" src="/_astro/TableOfContents.astro_astro_type_script_index_0_lang.BpJaGz7G.js"></script></div></div></div></aside><div class="main-pane" data-astro-cid-lrzkfocr><main data-pagefind-body lang="id" dir="ltr" data-astro-cid-g5ptsecz><div class="content-panel" data-astro-cid-a7po4psb><div class="sl-container" data-astro-cid-a7po4psb><h1 id="_top" data-astro-cid-bebwqqxs>Manual Chetree-GW OS</h1></div></div><div class="content-panel" data-astro-cid-a7po4psb><div class="sl-container" data-astro-cid-a7po4psb><div class="sl-markdown-content"><p><strong>Chetree-GW OS</strong> adalah sistem operasi berbasis web yang berjalan di gateway Chetree Anda. Manual ini ditujukan untuk pengguna akhir dan teknisi lapangan. Isinya menjelaskan cara menyiapkan gateway dan setiap menu pada WebUI perangkat.</p>
+<aside aria-label="Catatan" class="starlight-aside starlight-aside--note"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 11a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0v-4a1 1 0 0 0-1-1Zm.38-3.92a1 1 0 0 0-.76 0 1 1 0 0 0-.33.21 1.15 1.15 0 0 0-.21.33 1 1 0 0 0 .21 1.09c.097.088.209.16.33.21A1 1 0 0 0 13 8a1.05 1.05 0 0 0-.29-.71 1 1 0 0 0-.33-.21ZM12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 18a8 8 0 1 1 0-16.001A8 8 0 0 1 12 20Z"/></svg>Catatan</p><div class="starlight-aside__content"><p>Tangkapan layar dalam manual ini diambil dari gateway aktif bernama <strong>c3core3</strong> (firmware 15.4.0.4, IP <code dir="auto">192.168.196.165</code>). Nama perangkat, alamat IP, nilai sensor, dan file akan berbeda di unit Anda.</p></div></aside>
+<div class="sl-heading-wrapper level-h2"><h2 id="1-sebelum-memulai">1. Sebelum memulai</h2><a class="sl-anchor-link" href="#1-sebelum-memulai"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Bagian berjudul “1. Sebelum memulai”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Yang Anda perlukan</th>
+<th>Kegunaannya</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gateway Chetree, dalam keadaan menyala</td>
+<td>Menjalankan Chetree-GW OS dan menyediakan WebUI</td>
+</tr>
+<tr>
+<td>PC, laptop, atau ponsel dengan browser modern</td>
+<td>Chrome, Edge, Firefox, atau Safari</td>
+</tr>
+<tr>
+<td>Jaringan Wi-Fi (2.4 GHz)</td>
+<td>Gateway terhubung ke router melalui Wi-Fi</td>
+</tr>
+<tr>
+<td>Kartu microSD (opsional)</td>
+<td>Diperlukan untuk pencatatan CSV dan antrean telemetri offline</td>
+</tr>
+<tr>
+<td>Detail server (opsional)</td>
+<td>URL HTTP atau topik MQTT dari server ThingsBoard / telemetri Anda</td>
+</tr>
+<tr>
+<td>Detail sensor Modbus (opsional)</td>
+<td>Alamat slave, function code, dan alamat register</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="2-penyiapan">2. Penyiapan</h2><a class="sl-anchor-link" href="#2-penyiapan"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Bagian berjudul “2. Penyiapan”</span></a></div>
+<p>Ikuti langkah-langkah berikut secara berurutan untuk gateway baru atau yang baru dipasang.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="langkah-1--nyalakan-dan-hubungkan">Langkah 1 — Nyalakan dan hubungkan</h3><a class="sl-anchor-link" href="#langkah-1--nyalakan-dan-hubungkan"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Bagian berjudul “Langkah 1 — Nyalakan dan hubungkan”</span></a></div>
+<ol>
+<li>Hubungkan gateway ke sumber listrik dan tunggu sekitar 30 detik hingga menyala.</li>
+<li>Hubungkan PC atau ponsel Anda ke <strong>jaringan Wi-Fi yang sama</strong> dengan gateway.</li>
+</ol>
+<div class="sl-heading-wrapper level-h3"><h3 id="langkah-2--buka-webui-gateway">Langkah 2 — Buka WebUI gateway</h3><a class="sl-anchor-link" href="#langkah-2--buka-webui-gateway"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Bagian berjudul “Langkah 2 — Buka WebUI gateway”</span></a></div>
+<ol>
+<li>Cari alamat IP gateway di daftar klien router Anda, atau gunakan hostname yang tertera di halaman <strong>Info</strong>.</li>
+<li>Buka browser dan akses <code dir="auto">http://&lt;ip-gateway&gt;/</code> (misalnya <code dir="auto">http://192.168.196.165/</code>).</li>
+<li>Halaman <strong>Dashboard</strong> akan terbuka. Jika Web Admin Password sudah diatur, masukkan kata sandi saat diminta.</li>
+</ol>
+<div class="sl-heading-wrapper level-h3"><h3 id="langkah-3--atur-wi-fi">Langkah 3 — Atur Wi-Fi</h3><a class="sl-anchor-link" href="#langkah-3--atur-wi-fi"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Bagian berjudul “Langkah 3 — Atur Wi-Fi”</span></a></div>
+<p>Ada dua cara untuk mengatur parameter Wi-Fi: melalui WebUI jika gateway sudah dapat diakses, atau melalui <strong>mode AP</strong> menggunakan tombol tekan GPIO0.</p>
+<div class="sl-heading-wrapper level-h4"><h4 id="opsi-a--menggunakan-mode-ap-tombol-gpio0">Opsi A — Menggunakan mode AP (tombol GPIO0)</h4><a class="sl-anchor-link" href="#opsi-a--menggunakan-mode-ap-tombol-gpio0"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Bagian berjudul “Opsi A — Menggunakan mode AP (tombol GPIO0)”</span></a></div>
+<p>Gunakan cara ini untuk penyiapan pertama kali atau jika gateway belum terhubung ke jaringan Wi-Fi Anda.</p>
+<ol>
+<li>Pastikan gateway sudah menyala.</li>
+<li>Tekan <strong>tombol tekan GPIO0 sebanyak 6 kali</strong>.</li>
+<li>Gateway akan masuk ke <strong>mode AP</strong> dan memancarkan jaringan Wi-Fi bernama <strong><code dir="auto">chetree_xxx</code></strong> (misalnya <code dir="auto">chetree_DA98</code>).</li>
+<li>Di ponsel atau laptop, hubungkan ke jaringan Wi-Fi <strong><code dir="auto">chetree_xxx</code></strong>.</li>
+<li>Buka WebUI gateway di browser (pada mode AP alamat bawaannya biasanya <code dir="auto">http://192.168.4.1/</code>).</li>
+<li>Buka <strong>Config → WiFi</strong>, masukkan parameter Wi-Fi Anda, lalu klik <strong>Save</strong>.</li>
+<li>Hubungkan kembali ponsel atau laptop ke jaringan Wi-Fi biasa, lalu buka gateway di alamat IP barunya.</li>
+</ol>
+<div class="sl-heading-wrapper level-h4"><h4 id="opsi-b--dari-webui-gateway-sudah-terhubung-ke-jaringan">Opsi B — Dari WebUI (gateway sudah terhubung ke jaringan)</h4><a class="sl-anchor-link" href="#opsi-b--dari-webui-gateway-sudah-terhubung-ke-jaringan"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Bagian berjudul “Opsi B — Dari WebUI (gateway sudah terhubung ke jaringan)”</span></a></div>
+<p>Dari sidebar, buka <strong>Config</strong>, lalu klik <strong>WiFi</strong>.</p>
+<p><a href="/images/manual/config-wifi.png"><img src="/images/manual/config-wifi.png" alt="Halaman Config WiFi"></a></p>
+<ol>
+<li>Pilih jaringan Wi-Fi Anda dari daftar hasil pemindaian, atau ketik namanya.</li>
+<li>Masukkan <strong>WiFi Password</strong>.</li>
+<li>Opsional, masukkan <strong>WiFi Network 2</strong> sebagai jaringan cadangan.</li>
+<li>Atur <strong>Hostname</strong> (misalnya <code dir="auto">chetree_%04X</code>) agar perangkat mudah ditemukan di jaringan.</li>
+<li>Klik <strong>Save</strong>. Gateway akan terhubung kembali ke Wi-Fi. Jika alamat IP-nya berubah, buka alamat baru di browser.</li>
+</ol>
+<div class="sl-heading-wrapper level-h3"><h3 id="langkah-4--atur-identitas-dan-keamanan-perangkat-opsional">Langkah 4 — Atur identitas dan keamanan perangkat (opsional)</h3><a class="sl-anchor-link" href="#langkah-4--atur-identitas-dan-keamanan-perangkat-opsional"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Bagian berjudul “Langkah 4 — Atur identitas dan keamanan perangkat (opsional)”</span></a></div>
+<p>Buka <strong>Config → Other</strong>.</p>
+<p><a href="/images/manual/config-other.png"><img src="/images/manual/config-other.png" alt="Halaman Config Other"></a></p>
+<table>
+<thead>
+<tr>
+<th>Pengaturan</th>
+<th>Yang perlu dilakukan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Device Name</strong></td>
+<td>Beri nama gateway yang jelas, misalnya sesuai lokasi pemasangan</td>
+</tr>
+<tr>
+<td><strong>Friendly Name 1</strong></td>
+<td>Label yang ditampilkan di antarmuka</td>
+</tr>
+<tr>
+<td><strong>Web Admin Password</strong></td>
+<td>Atur kata sandi untuk melindungi WebUI</td>
+</tr>
+<tr>
+<td><strong>HTTP API enable</strong></td>
+<td>Aktifkan hanya jika sistem lain perlu mengirim perintah HTTP</td>
+</tr>
+<tr>
+<td><strong>MQTT enable</strong></td>
+<td>Aktifkan jika gateway mempublikasikan data ke broker MQTT</td>
+</tr>
+</tbody>
+</table>
+<p>Klik <strong>Save</strong> setelah selesai.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="langkah-5--periksa-dashboard">Langkah 5 — Periksa Dashboard</h3><a class="sl-anchor-link" href="#langkah-5--periksa-dashboard"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Bagian berjudul “Langkah 5 — Periksa Dashboard”</span></a></div>
+<p>Buka <strong>Dashboard</strong>. Pastikan kartu sistem menampilkan jaringan Wi-Fi yang benar, alamat IP, status telemetri, dan <strong>Gateway: config loaded</strong>. Lihat <a href="#dashboard">Dashboard</a> untuk detailnya.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="langkah-6--tambahkan-perangkat-dan-channel">Langkah 6 — Tambahkan perangkat dan channel</h3><a class="sl-anchor-link" href="#langkah-6--tambahkan-perangkat-dan-channel"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Bagian berjudul “Langkah 6 — Tambahkan perangkat dan channel”</span></a></div>
+<p>Buka <strong>Devices</strong> dan pastikan channel sensor Anda muncul dengan nilai <strong>Raw</strong> dan <strong>Processed</strong> yang valid. Jika menggunakan Modbus, tambahkan register terlebih dahulu, lalu atur interval polling serta opsi <strong>CSV</strong> / <strong>Send</strong>. Lihat <a href="#devices">Devices</a> untuk detailnya.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="langkah-7--hubungkan-sinkronisasi-telemetri">Langkah 7 — Hubungkan sinkronisasi telemetri</h3><a class="sl-anchor-link" href="#langkah-7--hubungkan-sinkronisasi-telemetri"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Bagian berjudul “Langkah 7 — Hubungkan sinkronisasi telemetri”</span></a></div>
+<p>Buka <strong>Sync</strong>, aktifkan sinkronisasi, tambahkan tujuan HTTP atau MQTT Anda, lalu klik <strong>Test</strong> untuk memeriksa koneksi. Lihat <a href="#sync">Sync</a> untuk detailnya.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="langkah-8--aktifkan-pencatatan-csv-opsional">Langkah 8 — Aktifkan pencatatan CSV (opsional)</h3><a class="sl-anchor-link" href="#langkah-8--aktifkan-pencatatan-csv-opsional"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Bagian berjudul “Langkah 8 — Aktifkan pencatatan CSV (opsional)”</span></a></div>
+<p>Masukkan kartu microSD, buka <strong>CSV Storage</strong>, aktifkan pencatatan, atur interval tulis dan retensi, lalu klik <strong>Save CSV config</strong>. Lihat <a href="#csv-storage">CSV Storage</a> untuk detailnya.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="langkah-9--simpan-cadangan-konfigurasi">Langkah 9 — Simpan cadangan konfigurasi</h3><a class="sl-anchor-link" href="#langkah-9--simpan-cadangan-konfigurasi"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Bagian berjudul “Langkah 9 — Simpan cadangan konfigurasi”</span></a></div>
+<p>Buka <strong>Config → Backup</strong> untuk mengunduh file konfigurasi saat ini. Simpan di tempat yang aman — Anda dapat memulihkannya dari <strong>Config → Restore</strong> setelah reset atau mengganti unit.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="3-panduan-menu">3. Panduan menu</h2><a class="sl-anchor-link" href="#3-panduan-menu"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Bagian berjudul “3. Panduan menu”</span></a></div>
+<p>Sidebar dibagi menjadi <strong>NAVIGATE</strong> dan <strong>SYSTEM</strong>. Tabel berikut mencantumkan setiap menu.</p>
+<table>
+<thead>
+<tr>
+<th>Grup</th>
+<th>Menu</th>
+<th>Halaman</th>
+<th>Fungsi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Navigate</td>
+<td>Dashboard</td>
+<td><code dir="auto">/</code></td>
+<td>Ringkasan langsung perangkat, sistem, telemetri, dan timer</td>
+</tr>
+<tr>
+<td>Navigate</td>
+<td>Devices</td>
+<td><code dir="auto">/gwt</code></td>
+<td>Channel, register Modbus, interval polling, flag CSV/Send</td>
+</tr>
+<tr>
+<td>Navigate</td>
+<td>Sync</td>
+<td><code dir="auto">/gws</code></td>
+<td>Tujuan telemetri dan status antrean offline</td>
+</tr>
+<tr>
+<td>Navigate</td>
+<td>Console</td>
+<td><code dir="auto">/cs</code></td>
+<td>Log langsung dan konsol perintah</td>
+</tr>
+<tr>
+<td>Navigate</td>
+<td>Info</td>
+<td><code dir="auto">/in</code></td>
+<td>Informasi firmware, jaringan, dan memori</td>
+</tr>
+<tr>
+<td>Navigate</td>
+<td>CSV Storage</td>
+<td><code dir="auto">/csv</code></td>
+<td>Kartu SD, pengaturan pencatatan CSV, dan file log</td>
+</tr>
+<tr>
+<td>System</td>
+<td>Config</td>
+<td><code dir="auto">/cn</code></td>
+<td>Wi-Fi, MQTT, modul, timer, cadangan, dan reset</td>
+</tr>
+<tr>
+<td>System</td>
+<td>Upgrade</td>
+<td><code dir="auto">/up</code></td>
+<td>Pembaruan firmware melalui URL atau unggah file</td>
+</tr>
+<tr>
+<td>System</td>
+<td>Tools</td>
+<td><code dir="auto">/mn</code></td>
+<td>Konsol, Berry, ekstensi, manajer file, penampil GPIO</td>
+</tr>
+<tr>
+<td>System</td>
+<td>Restart</td>
+<td>—</td>
+<td>Memulai ulang gateway</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h3"><h3 id="dashboard">Dashboard</h3><a class="sl-anchor-link" href="#dashboard"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Bagian berjudul “Dashboard”</span></a></div>
+<p><a href="/images/manual/dashboard.png"><img src="/images/manual/dashboard.png" alt="Dashboard"></a></p>
+<p>Dashboard adalah halaman pertama yang muncul setelah Anda membuka gateway. Halaman ini memiliki empat kartu:</p>
+<ul>
+<li><strong>Devices</strong> — nama channel, satuan, nilai terakhir yang dikirim, dan berapa lama sejak diterima.</li>
+<li><strong>Actuator</strong> — status relay/aktuator. Pada gateway tanpa relay, tertulis <em>No relays configured</em>.</li>
+<li><strong>System</strong> — sinyal Wi-Fi, alamat IP, uptime, free heap, status telemetri, server dan pengiriman terakhir, status sinkronisasi, status log CSV, dan status gateway. Gunakan kartu ini untuk pemeriksaan kesehatan singkat.</li>
+<li><strong>Timer</strong> — aturan timer yang aktif, dengan pintasan ke <strong>Configure timers</strong>.</li>
+</ul>
+<div class="sl-heading-wrapper level-h3"><h3 id="devices">Devices</h3><a class="sl-anchor-link" href="#devices"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Bagian berjudul “Devices”</span></a></div>
+<p><a href="/images/manual/devices.png"><img src="/images/manual/devices.png" alt="Devices"></a></p>
+<p>Gunakan <strong>Devices</strong> untuk mengelola apa yang diukur gateway dan bagaimana setiap nilai ditangani.</p>
+<table>
+<thead>
+<tr>
+<th>Kontrol</th>
+<th>Fungsinya</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Interval (s)</strong> + <strong>Set interval</strong></td>
+<td>Mengatur seberapa sering semua perangkat di-polling</td>
+</tr>
+<tr>
+<td><strong>CSV none / Send none</strong></td>
+<td>Tombol cepat untuk menghapus semua flag CSV atau Send pada channel</td>
+</tr>
+<tr>
+<td><strong>Raw</strong></td>
+<td>Nilai langsung dari sensor (misalnya hitungan analog)</td>
+</tr>
+<tr>
+<td><strong>Processed</strong></td>
+<td>Nilai akhir setelah kalibrasi dan formula — inilah yang dikirim dan dicatat</td>
+</tr>
+<tr>
+<td><strong>Kotak centang CSV / Send</strong></td>
+<td>Memilih channel mana yang ditulis ke log CSV dan/atau telemetri</td>
+</tr>
+<tr>
+<td><strong>Edit</strong></td>
+<td>Membuka formulir konfigurasi channel</td>
+</tr>
+<tr>
+<td><strong>Remove</strong></td>
+<td>Menghapus channel dari daftar perangkat</td>
+</tr>
+<tr>
+<td><strong>Read now</strong> (register Modbus)</td>
+<td>Membaca register Modbus secara langsung</td>
+</tr>
+<tr>
+<td><strong>Add Modbus register</strong></td>
+<td>Menambahkan register dan channel Modbus baru</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h4"><h4 id="mengedit-channel">Mengedit channel</h4><a class="sl-anchor-link" href="#mengedit-channel"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Bagian berjudul “Mengedit channel”</span></a></div>
+<p>Klik <strong>Edit</strong> pada baris channel untuk membuka <strong>Channel configuration</strong>.</p>
+<p><a href="/images/manual/devices-edit-channel.png"><img src="/images/manual/devices-edit-channel.png" alt="Konfigurasi channel"></a></p>
+<p>Anda dapat mengubah:</p>
+<ul>
+<li><strong>Device name</strong> dan <strong>Custom label</strong> (nama yang dipakai di file CSV dan telemetri)</li>
+<li><strong>Unit</strong>, <strong>Decimals</strong>, <strong>Show on dashboard</strong>, <strong>CSV row</strong>, dan <strong>Send</strong></li>
+<li><strong>Formula</strong> — penskalaan atau konversi opsional, misalnya <code dir="auto">%value%*2+10</code></li>
+<li><strong>Analog input mode</strong> — <em>Direct voltage</em>, <em>Current 4-20 mA</em>, atau <em>Manual</em>; ditambah <strong>Shunt resistor (ohm)</strong></li>
+</ul>
+<p>Klik <strong>Save</strong> untuk menerapkan perubahan atau <strong>Exit</strong> untuk menutup formulir tanpa menyimpan.</p>
+<div class="sl-heading-wrapper level-h4"><h4 id="menambahkan-register-modbus">Menambahkan register Modbus</h4><a class="sl-anchor-link" href="#menambahkan-register-modbus"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Bagian berjudul “Menambahkan register Modbus”</span></a></div>
+<p>Klik <strong>Add Modbus register</strong> untuk membuka formulir <em>Add Modbus register + value</em> di bawah tabel.</p>
+<p><a href="/images/manual/devices-add-modbus.png"><img src="/images/manual/devices-add-modbus.png" alt="Tambah register Modbus"></a></p>
+<p>Isi task (misalnya <code dir="auto">ANALOG</code> atau <code dir="auto">Modbus</code>), <strong>Slave address</strong>, <strong>Function code</strong>, <strong>Register</strong>, <strong>Type</strong> (<code dir="auto">u16</code>, <code dir="auto">s16</code>, <code dir="auto">u32</code>, <code dir="auto">s32</code>, <code dir="auto">float</code>, atau <code dir="auto">bit</code>), <strong>Word order</strong>, dan opsional <strong>Name</strong>, <strong>Unit</strong>, <strong>Decimals</strong>, serta <strong>Formula</strong> channel. Klik <strong>Add register + value</strong> untuk menyimpan. Register baru akan muncul di tabel <strong>Modbus registers</strong>.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="sync">Sync</h3><a class="sl-anchor-link" href="#sync"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Bagian berjudul “Sync”</span></a></div>
+<p><a href="/images/manual/sync.png"><img src="/images/manual/sync.png" alt="Sync"></a></p>
+<p>Gunakan <strong>Sync</strong> untuk mengirim nilai hasil pemrosesan ke server telemetri (misalnya ThingsBoard) dan memantau antrean offline.</p>
+<p><strong>Pengaturan sync</strong></p>
+<table>
+<thead>
+<tr>
+<th>Kolom</th>
+<th>Artinya</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Enabled</strong></td>
+<td>Sakelar utama untuk pengosongan antrean</td>
+</tr>
+<tr>
+<td><strong>Probe min (s)</strong> / <strong>Probe max (s)</strong></td>
+<td>Batas interval percobaan ulang saat server tidak dapat dijangkau</td>
+</tr>
+<tr>
+<td><strong>Send interval (s, 0 = auto)</strong></td>
+<td>Periode pengiriman telemetri; <code dir="auto">0</code> menggunakan waktu otomatis</td>
+</tr>
+<tr>
+<td><strong>Save sync config</strong></td>
+<td>Menyimpan pengaturan di atas</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Destinations</strong></p>
+<ul>
+<li>Setiap baris menampilkan <strong>Name</strong> tujuan, <strong>Transport</strong> (<code dir="auto">HTTP</code> atau <code dir="auto">MQTT</code>), status aktif, <strong>File</strong> antrean aktif, posisi, backoff, dan mode auth.</li>
+<li><strong>Edit</strong> mengubah tujuan, <strong>Test</strong> mengirim permintaan uji, dan <strong>Remove</strong> menghapusnya.</li>
+<li><strong>Hanya tujuan aktif pertama yang digunakan.</strong> Nonaktifkan atau hapus tujuan sebelumnya jika Anda ingin memakai tujuan berikutnya.</li>
+<li>Gunakan <strong>Add destination</strong> untuk membuat tujuan baru: atur <strong>Enabled</strong>, <strong>Name</strong>, <strong>Transport</strong> (<code dir="auto">0=MQTT</code>, <code dir="auto">1=HTTP</code>), <strong>MQTT topic</strong> atau <strong>HTTP URL</strong>, lalu klik <strong>Add destination</strong>.</li>
+</ul>
+<p><a href="/images/manual/sync-edit-destination.png"><img src="/images/manual/sync-edit-destination.png" alt="Edit tujuan"></a></p>
+<p><strong>Kontrol antrean</strong></p>
+<table>
+<thead>
+<tr>
+<th>Tombol</th>
+<th>Fungsinya</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Send now</strong></td>
+<td>Memulai upaya pengiriman segera</td>
+</tr>
+<tr>
+<td><strong>Reset offsets</strong></td>
+<td>Mereset posisi pengiriman untuk antrean</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Offline queue</strong></p>
+<p>Bagian bawah halaman menampilkan status <strong>SD card</strong>, <strong>Queued files</strong>, <strong>Pending data</strong>, <strong>Last HTTP result</strong>, dan <strong>Files dropped (store full)</strong>. Hasil <code dir="auto">200</code> berwarna hijau pada <strong>Last HTTP result</strong> berarti permintaan terakhir berhasil.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="console">Console</h3><a class="sl-anchor-link" href="#console"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Bagian berjudul “Console”</span></a></div>
+<p><a href="/images/manual/console.png"><img src="/images/manual/console.png" alt="Console"></a></p>
+<p>Console menampilkan aktivitas gateway secara langsung, termasuk pesan telemetri yang dikirim oleh formatter serta pesan sistem. Ketik perintah di kolom <strong>Enter command</strong> lalu tekan Enter untuk menjalankannya. Klik <strong>Tools</strong> untuk membuka alat diagnostik tambahan.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="info">Info</h3><a class="sl-anchor-link" href="#info"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Bagian berjudul “Info”</span></a></div>
+<p><a href="/images/manual/info.png"><img src="/images/manual/info.png" alt="Info"></a></p>
+<p>Halaman <strong>Info</strong> adalah ringkasan gateway yang hanya bisa dibaca:</p>
+<ul>
+<li><strong>Program Version</strong>, <strong>Build Date &amp; Time</strong>, <strong>Core/SDK Version</strong>, <strong>Uptime</strong>, <strong>Flash Write Count</strong>, <strong>Boot Count</strong>, <strong>Restart Reason</strong></li>
+<li><strong>SSID</strong> Wi-Fi, kekuatan sinyal (<strong>RSSI</strong>), mode, channel, dan BSSID</li>
+<li><strong>Hostname</strong>, alamat IPv6 lokal, MAC address, alamat IP, gateway, subnet mask, DNS</li>
+<li>Pengaturan <strong>MQTT</strong> dan informasi topik</li>
+<li><strong>ESP Chip Id</strong>, ukuran flash, ukuran program, ruang program kosong, dan memori kosong</li>
+<li>Penggunaan partisi untuk <code dir="auto">safeboot</code>, <code dir="auto">app0</code>, dan <code dir="auto">fs</code></li>
+</ul>
+<p>Gunakan halaman ini saat Anda membutuhkan IP perangkat, versi firmware, atau detail diagnostik untuk dukungan teknis.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="csv-storage">CSV Storage</h3><a class="sl-anchor-link" href="#csv-storage"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Bagian berjudul “CSV Storage”</span></a></div>
+<p><a href="/images/manual/csv-storage.png"><img src="/images/manual/csv-storage.png" alt="CSV Storage"></a></p>
+<p>Gunakan <strong>CSV Storage</strong> untuk mencatat nilai channel ke kartu microSD.</p>
+<table>
+<thead>
+<tr>
+<th>Pengaturan</th>
+<th>Deskripsi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>SD card</strong></td>
+<td>Status kartu saat ini (<code dir="auto">ready</code> jika sudah terpasang)</td>
+</tr>
+<tr>
+<td><strong>Enable CSV logging</strong></td>
+<td>Menyalakan atau mematikan pencatatan CSV</td>
+</tr>
+<tr>
+<td><strong>Write interval (s, 0=every sample)</strong></td>
+<td>Seberapa sering baris CSV ditulis</td>
+</tr>
+<tr>
+<td><strong>Keep days (0=unlimited)</strong></td>
+<td>Menghapus log yang lebih lama dari jumlah hari ini</td>
+</tr>
+<tr>
+<td><strong>Max size KB (0=unlimited; per-file for rule 2)</strong></td>
+<td>Batas ukuran penyimpanan</td>
+</tr>
+<tr>
+<td><strong>On limit</strong></td>
+<td>Tindakan saat batas tercapai: hapus yang tertua dan lanjut mencatat, berhenti mencatat, atau buat file baru</td>
+</tr>
+<tr>
+<td><strong>Save CSV config</strong></td>
+<td>Menyimpan pengaturan di atas</td>
+</tr>
+</tbody>
+</table>
+<p>Tombol:</p>
+<ul>
+<li><strong>Mount SD card</strong> / <strong>Eject SD card</strong> — memasang atau mengeluarkan kartu dengan aman.</li>
+<li><strong>Reset sequence</strong> — mereset penomoran urutan file.</li>
+<li>Tabel <strong>CSV files</strong> — menampilkan setiap file log beserta ukurannya, plus tautan <strong>Download</strong> dan <strong>Delete</strong>.</li>
+</ul>
+<div class="sl-heading-wrapper level-h3"><h3 id="config">Config</h3><a class="sl-anchor-link" href="#config"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Bagian berjudul “Config”</span></a></div>
+<p><a href="/images/manual/config.png"><img src="/images/manual/config.png" alt="Config"></a></p>
+<p><strong>Config</strong> adalah pusat pengaturan. Setiap tombol membuka halaman tersendiri:</p>
+<table>
+<thead>
+<tr>
+<th>Menu</th>
+<th>Yang diatur</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Module</strong></td>
+<td>Tipe modul dan pemetaan pin GPIO</td>
+</tr>
+<tr>
+<td><strong>WiFi</strong></td>
+<td>Nama jaringan, kata sandi, Wi-Fi cadangan, dan hostname (lihat Langkah 3 di bagian Penyiapan)</td>
+</tr>
+<tr>
+<td><strong>MQTT</strong></td>
+<td>Host, port, klien, pengguna, kata sandi, dan topik broker</td>
+</tr>
+<tr>
+<td><strong>Timer</strong></td>
+<td>Aturan timer on/off terjadwal</td>
+</tr>
+<tr>
+<td><strong>Logging</strong></td>
+<td>Level log serial, web, MQTT, dan syslog; periode telemetri</td>
+</tr>
+<tr>
+<td><strong>Other</strong></td>
+<td>Nama perangkat, friendly name, kata sandi admin web, HTTP API, MQTT enable (lihat Langkah 4 di bagian Penyiapan)</td>
+</tr>
+<tr>
+<td><strong>Template</strong></td>
+<td>Definisi template perangkat kustom</td>
+</tr>
+<tr>
+<td><strong>Reset</strong></td>
+<td>Reset semua pengaturan ke bawaan pabrik — gunakan dengan hati-hati</td>
+</tr>
+<tr>
+<td><strong>Backup</strong></td>
+<td>Mengunduh file konfigurasi saat ini</td>
+</tr>
+<tr>
+<td><strong>Restore</strong></td>
+<td>Mengunggah file konfigurasi yang sudah disimpan</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h3"><h3 id="upgrade">Upgrade</h3><a class="sl-anchor-link" href="#upgrade"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Bagian berjudul “Upgrade”</span></a></div>
+<p><a href="/images/manual/upgrade.png"><img src="/images/manual/upgrade.png" alt="Firmware Upgrade"></a></p>
+<p>Gunakan <strong>Upgrade</strong> untuk memperbarui firmware gateway. Ada dua metode:</p>
+<ol>
+<li><strong>Use web server</strong> — masukkan alamat firmware di <strong>OTA Url</strong> lalu klik <strong>Start upgrade</strong>.</li>
+<li><strong>Use file upload</strong> — klik <strong>Choose File</strong>, pilih file firmware, lalu klik <strong>Start upgrade</strong>.</li>
+</ol>
+<p>Gateway akan beralih ke partisi safeboot, mengunduh dan menulis firmware baru, lalu reboot. <strong>Jangan matikan gateway selama proses upgrade.</strong> Setelah reboot, periksa versi baru di halaman <strong>Info</strong>.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="tools">Tools</h3><a class="sl-anchor-link" href="#tools"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Bagian berjudul “Tools”</span></a></div>
+<p><a href="/images/manual/tools.png"><img src="/images/manual/tools.png" alt="Tools"></a></p>
+<p>Halaman <strong>Tools</strong> berisi utilitas diagnostik:</p>
+<table>
+<thead>
+<tr>
+<th>Alat</th>
+<th>Fungsinya</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Console</strong></td>
+<td>Konsol perintah interaktif (sama dengan menu Console)</td>
+</tr>
+<tr>
+<td><strong>Berry Scripting console</strong></td>
+<td>Editor skrip Berry dan REPL untuk pengguna mahir</td>
+</tr>
+<tr>
+<td><strong>Extension Manager</strong></td>
+<td>Memasang dan mengelola ekstensi Berry</td>
+</tr>
+<tr>
+<td><strong>Manage File system</strong></td>
+<td>Menelusuri dan mengelola file yang tersimpan di perangkat</td>
+</tr>
+<tr>
+<td><strong>GPIO Viewer</strong></td>
+<td>Melihat penggunaan pin GPIO saat ini</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h3"><h3 id="restart">Restart</h3><a class="sl-anchor-link" href="#restart"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Bagian berjudul “Restart”</span></a></div>
+<p><strong>Restart</strong> akan memulai ulang gateway. Dialog konfirmasi akan muncul lebih dulu (<em>Restart the gateway now?</em>). Klik <strong>OK</strong> untuk memulai ulang atau <strong>Cancel</strong> untuk tetap di sesi saat ini. Pengaturan tidak berubah, tetapi WebUI tidak dapat diakses untuk sementara — muat ulang halaman setelah sekitar 30 detik.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="4-pemecahan-masalah">4. Pemecahan masalah</h2><a class="sl-anchor-link" href="#4-pemecahan-masalah"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Bagian berjudul “4. Pemecahan masalah”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Masalah</th>
+<th>Yang perlu diperiksa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tidak dapat membuka WebUI</td>
+<td>Pastikan perangkat Anda berada di jaringan Wi-Fi yang sama. Konfirmasi IP gateway di router atau coba hostname dari halaman <strong>Info</strong></td>
+</tr>
+<tr>
+<td>Gateway belum terhubung ke Wi-Fi / perlu mengganti jaringan</td>
+<td>Tekan <strong>tombol tekan GPIO0 sebanyak 6 kali</strong> untuk masuk mode AP, hubungkan ke titik akses <strong><code dir="auto">chetree_xxx</code></strong>, lalu buka <strong>Config → WiFi</strong> dan simpan parameter Wi-Fi</td>
+</tr>
+<tr>
+<td>Jaringan Wi-Fi tidak muncul di daftar</td>
+<td>Klik <strong>Scan for all WiFi Networks</strong> di halaman WiFi, atau ketik nama jaringan secara manual. Gunakan jaringan 2.4 GHz</td>
+</tr>
+<tr>
+<td>Tidak ada nilai di dashboard</td>
+<td>Periksa kabel dan daya sensor. Di <strong>Devices</strong>, pastikan channel dan register ada, klik <strong>Read now</strong> untuk Modbus, dan periksa interval polling</td>
+</tr>
+<tr>
+<td>Telemetri tidak terkirim</td>
+<td>Di <strong>Sync</strong>, pastikan <strong>Enabled</strong> tercentang dan tujuan aktif. Hanya tujuan aktif pertama yang dipakai. Klik <strong>Test</strong> dan periksa <strong>Last HTTP result</strong> di <strong>Offline queue</strong></td>
+</tr>
+<tr>
+<td>File CSV tidak bertambah</td>
+<td>Pastikan kotak centang <strong>CSV</strong> tercentang pada channel, <strong>Enable CSV logging</strong> aktif, dan status kartu SD <code dir="auto">ready</code></td>
+</tr>
+<tr>
+<td>Lupa Web Admin Password</td>
+<td>Reset perangkat dari <strong>Config → Reset</strong> (semua pengaturan akan dihapus)</td>
+</tr>
+<tr>
+<td>Butuh detail perangkat untuk dukungan teknis</td>
+<td>Buka <strong>Info</strong> dan bagikan Program Version, ESP Chip Id, dan alamat IP kepada kontak dukungan Chetree</td>
+</tr>
+</tbody>
+</table>
+<aside aria-label="Perhatian" class="starlight-aside starlight-aside--caution"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 16a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm10.67 1.47-8.05-14a3 3 0 0 0-5.24 0l-8 14A3 3 0 0 0 3.94 22h16.12a3 3 0 0 0 2.61-4.53Zm-1.73 2a1 1 0 0 1-.88.51H3.94a1 1 0 0 1-.88-.51 1 1 0 0 1 0-1l8-14a1 1 0 0 1 1.78 0l8.05 14a1 1 0 0 1 .05 1.02v-.02ZM12 8a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0V9a1 1 0 0 0-1-1Z"/></svg>Perhatian</p><div class="starlight-aside__content"><p><strong>Config → Reset</strong> mengembalikan pengaturan ke bawaan pabrik dan menghapus pengaturan Wi-Fi, sync, serta channel Anda. Unduh cadangan dari <strong>Config → Backup</strong> sebelum reset atau upgrade.</p></div></aside>
+<div class="sl-heading-wrapper level-h2"><h2 id="5-dukungan">5. Dukungan</h2><a class="sl-anchor-link" href="#5-dukungan"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Bagian berjudul “5. Dukungan”</span></a></div>
+<ul>
+<li><strong>Situs web:</strong> <a href="https://chetree.com/">chetree.com</a></li>
+<li><strong>Email:</strong> <a href="mailto:info@chetree.com">info@chetree.com</a></li>
+<li><strong>WhatsApp / Telepon:</strong> <a href="https://wa.me/6281222332260">+62 812-2233-2260</a></li>
+<li><strong>Alamat:</strong> Jl. Lettu Sugiarno Km. 8, Muntilan, Magelang</li>
+</ul>
+</div><footer class="sl-flex" data-astro-cid-ddtxxk7k><div class="meta sl-flex" data-astro-cid-ddtxxk7k></div><div class="pagination-links print:hidden" dir="ltr" data-astro-cid-b5raizh3></div></footer></div></div></main></div></div></div></div></body></html>
