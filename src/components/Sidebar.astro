@@ -1,0 +1,120 @@
+---
+import MobileMenuFooter from '@astrojs/starlight/components/MobileMenuFooter.astro';
+import SidebarPersister from '@astrojs/starlight/components/SidebarPersister.astro';
+import SidebarSublist from '@astrojs/starlight/components/SidebarSublist.astro';
+
+const { sidebar, locale } = Astro.locals.starlightRoute;
+const isId = locale === 'id';
+
+const text = isId
+  ? { kicker: 'Anda membaca dokumentasi', title: 'Chetree-GW OS' }
+  : { kicker: "You're reading docs for", title: 'Chetree-GW OS' };
+---
+
+<div class="docs-switcher">
+  <div class="switcher-head">
+    <span class="switcher-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z"/>
+        <path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5Z"/>
+      </svg>
+    </span>
+    <div class="switcher-copy">
+      <span class="switcher-kicker">{text.kicker}</span>
+      <span class="switcher-title">{text.title}</span>
+    </div>
+  </div>
+  <div class="switcher-tabs">
+    <a href="/manual/" class:list={{ active: !isId }} aria-current={!isId ? 'page' : undefined}>English</a>
+    <a href="/id/manual/" class:list={{ active: isId }} aria-current={isId ? 'page' : undefined}>Bahasa Indonesia</a>
+  </div>
+</div>
+
+<SidebarPersister><SidebarSublist sublist={sidebar} /></SidebarPersister>
+
+<div class="md:sl-hidden"><MobileMenuFooter /></div>
+
+<style>
+  .docs-switcher {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    padding: 0.8rem 0.8rem 0.75rem;
+    border: 1px solid var(--ch-border);
+    border-radius: 0.8rem;
+    background: var(--ch-card-bg-solid);
+    box-shadow: 0 10px 30px -24px rgba(0, 0, 0, 0.4);
+  }
+
+  .switcher-head {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    min-width: 0;
+  }
+
+  .switcher-icon {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.3rem;
+    height: 2.3rem;
+    border-radius: 0.55rem;
+    color: var(--ch-eyebrow);
+    background: var(--ch-chip-bg);
+    border: 1px solid var(--ch-border);
+  }
+
+  .switcher-copy {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.25;
+  }
+
+  .switcher-kicker {
+    font-size: 0.68rem;
+    font-weight: 500;
+    color: var(--ch-muted);
+  }
+
+  .switcher-title {
+    font-family: var(--ch-display);
+    font-size: 0.98rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--ch-heading);
+  }
+
+  .switcher-tabs {
+    display: flex;
+    gap: 0.15rem;
+    padding: 0.2rem;
+    border: 1px solid var(--ch-border);
+    border-radius: 0.55rem;
+    background: var(--sl-color-bg);
+  }
+
+  .switcher-tabs a {
+    flex: 1 1 0;
+    padding: 0.34rem 0.35rem;
+    border-radius: 0.4rem;
+    text-align: center;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--ch-muted);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .switcher-tabs a:hover {
+    color: var(--ch-heading);
+  }
+
+  .switcher-tabs a.active {
+    color: var(--ch-eyebrow) !important;
+    background: var(--ch-chip-bg);
+    box-shadow: inset 0 0 0 1px var(--ch-border-strong);
+  }
+</style>

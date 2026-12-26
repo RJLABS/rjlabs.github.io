@@ -55,6 +55,12 @@ Requires Node.js 24 (see `.nvmrc`).
   or change an entry to use `autogenerate` if you prefer file-based ordering.
 - **Theme**: edit `src/styles/custom.css`. Brand colors are the `--sl-color-accent-*` and
   `--ch-*` variables. Logo and hero art are plain SVGs in `src/assets/`.
+- **Docs layout** is styled after [thingsboard.io/docs](https://thingsboard.io/docs/):
+  `src/components/Header.astro` adds the top navigation + search + language/theme selectors +
+  "Konsultasi Gratis" CTA; `src/components/Sidebar.astro` adds the docs/language switcher card;
+  `custom.css` provides the gradient/grid backgrounds, pastel cards, tinted callouts, table
+  styling, and the card-style table of contents. Component overrides are registered under
+  `starlight({ components })` in `astro.config.mjs`.
 - **Site URL / project pages**: `site: 'https://rjlabs.github.io'` is set in
   `astro.config.mjs`. This repo must be named **`rjlabs.github.io`** to be served at the
   domain root. If you move to a project repo (e.g. `chetree-docs`), set `site` to

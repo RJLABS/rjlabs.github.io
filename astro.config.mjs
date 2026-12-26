@@ -28,6 +28,10 @@ export default defineConfig({
         '@fontsource-variable/inter',
         '@fontsource-variable/space-grotesk',
       ],
+      components: {
+        Header: './src/components/Header.astro',
+        Sidebar: './src/components/Sidebar.astro',
+      },
       head: [
         {
           tag: 'meta',
