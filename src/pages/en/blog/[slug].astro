@@ -1,0 +1,19 @@
+---
+import { getCollection } from 'astro:content';
+import BlogPost from '@/components/marketing/BlogPost.astro';
+import type { MarketingLocale } from '@utils/locale';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts
+    .filter((post) => !post.data.draft && post.id.split('/')[0] === 'en')
+    .map((post) => ({
+      params: { slug: post.id.split('/').slice(1).join('/') },
+      props: { locale: 'en' as MarketingLocale, post },
+    }));
+}
+
+const { locale, post } = Astro.props;
+---
+
+<BlogPost locale={locale} post={post} />

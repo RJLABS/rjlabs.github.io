@@ -1,0 +1,127 @@
+---
+import { getCollection } from 'astro:content';
+import MarketingLayout from '@/layouts/MarketingLayout.astro';
+import CtaBand from './CtaBand.astro';
+import Icon from './Icon.astro';
+import { getCopy } from '@/copy';
+import { waGeneralLink } from '@/lib/whatsapp';
+import { localePath, type MarketingLocale } from '@utils/locale';
+
+interface Props {
+  locale: MarketingLocale;
+  solution: any;
+}
+
+const { locale, solution } = Astro.props;
+const t = getCopy(locale);
+const L = (path: string) => localePath(locale, path);
+const s = solution.data;
+const slug = solution.id.replace(/-(id|en)$/, '');
+const tints = ['mk-tint-teal', 'mk-tint-blue', 'mk-tint-amber', 'mk-tint-rose'];
+
+const products = (await getCollection('products')).filter((p) => p.data.locale === locale);
+const relatedProducts = s.relatedProducts
+  .map((productSlug: string) => products.find((p) => p.id.replace(/-(id|en)$/, '') === productSlug))
+  .filter(Boolean);
+---
+
+<MarketingLayout
+  title={s.title}
+  description={s.summary}
+  section={t.nav.labels.solusi}
+  breadcrumbs={[
+    { name: t.nav.labels.home, path: L('/') },
+    { name: t.nav.labels.solusi, path: L('/solusi') },
+    { name: s.title, path: L(`/solusi/${slug}/`) },
+  ]}
+>
+  <section class="mk-page-hero">
+    <div class="mk-container">
+      <a class="mk-back" href={L('/solusi')}><Icon name="arrow-left" size={16} /> {t.nav.labels.solusi}</a>
+      <p class="mk-eyebrow">{t.nav.labels.solusi}</p>
+      <h1 class="mk-title mk-title-sm">{s.title}</h1>
+      <p class="mk-lead">{s.summary}</p>
+      <div class="mk-actions">
+        <a class="mk-btn mk-btn-primary" href={waGeneralLink(locale)} target="_blank" rel="noopener noreferrer">
+          {t.nav.primaryCta} <Icon name="arrow" size={17} />
+        </a>
+        <a class="mk-btn mk-btn-ghost" href={L('/kontak')}>{t.nav.labels.kontak}</a>
+      </div>
+    </div>
+  </section>
+
+  {s.overview.length > 0 && (
+    <section class="mk-section">
+      <div class="mk-container mk-container-narrow">
+        <div class="mk-prose">
+          {s.overview.map((para: string) => <p>{para}</p>)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {(s.features.length > 0 || s.useCases.length > 0) && (
+    <section class="mk-section">
+      <div class="mk-container mk-split">
+        {s.features.length > 0 && (
+          <div>
+            <p class="mk-eyebrow">{t.productDetail.features}</p>
+            <h2 class="mk-h2">{t.productDetail.features}</h2>
+            <ul class="mk-check-list">
+              {s.features.map((feature: string) => (
+                <li><Icon name="check" size={17} /> <span>{feature}</span></li>
+              ))}
+            </ul>
+          </div>
+        )}
+        {s.useCases.length > 0 && (
+          <div>
+            <p class="mk-eyebrow">{t.productDetail.useCases}</p>
+            <h2 class="mk-h2">{t.productDetail.useCases}</h2>
+            <div class="mk-grid mk-grid-2 mk-gap-top">
+              {s.useCases.map((uc: any, i: number) => (
+                <div class:list={['mk-card', tints[i % tints.length]]}>
+                  <h3 class="mk-h3">{uc.title}</h3>
+                  <p>{uc.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+    </section>
+  )}
+
+  {relatedProducts.length > 0 && (
+    <section class="mk-section">
+      <div class="mk-container">
+        <div class="mk-section-head">
+          <p class="mk-eyebrow">{t.productDetail.related}</p>
+          <h2 class="mk-h2">{t.productDetail.related}</h2>
+        </div>
+        <div class="mk-grid mk-grid-4">
+          {relatedProducts.map((product: any, i: number) => (
+            <a
+              class:list={['mk-card mk-card-link', tints[i % tints.length]]}
+              href={L(`/produk/${product.id.replace(/-(id|en)$/, '')}/`)}
+            >
+              <h3 class="mk-h3">{product.data.title}</h3>
+              <p>{product.data.summary}</p>
+              <span class="mk-more">{t.productDetail.requestQuote} <Icon name="arrow" size={15} /></span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <CtaBand
+    title={t.homeCta.title}
+    body={t.homeCta.desc}
+    primaryLabel={t.nav.primaryCta}
+    primaryHref={waGeneralLink(locale)}
+    primaryExternal
+    secondaryLabel={t.nav.labels.kontak}
+    secondaryHref={L('/kontak')}
+  />
+</MarketingLayout>

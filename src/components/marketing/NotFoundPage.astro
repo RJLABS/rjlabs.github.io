@@ -1,0 +1,29 @@
+---
+import MarketingLayout from '@/layouts/MarketingLayout.astro';
+import Icon from './Icon.astro';
+import { getCopy } from '@/copy';
+import { localePath, type MarketingLocale } from '@utils/locale';
+
+interface Props {
+  locale: MarketingLocale;
+}
+
+const { locale } = Astro.props;
+const t = getCopy(locale);
+const L = (path: string) => localePath(locale, path);
+---
+
+<MarketingLayout title={t.notFound.title} description={t.notFound.subTitle} noindex>
+  <section class="mk-page-hero">
+    <div class="mk-container mk-container-narrow">
+      <p class="mk-eyebrow">404</p>
+      <h1 class="mk-title mk-title-sm">{t.notFound.title}</h1>
+      <p class="mk-lead">{t.notFound.subTitle}</p>
+      <p class="mk-lead">{t.notFound.content}</p>
+      <div class="mk-actions">
+        <a class="mk-btn mk-btn-primary" href={L('/')}>{t.notFound.goHome} <Icon name="arrow" size={17} /></a>
+        <a class="mk-btn mk-btn-ghost" href={L('/kontak')}>{t.nav.labels.kontak}</a>
+      </div>
+    </div>
+  </section>
+</MarketingLayout>

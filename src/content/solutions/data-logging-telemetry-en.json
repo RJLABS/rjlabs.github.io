@@ -1,0 +1,36 @@
+{
+  "title": "Data Logging & Telemetry",
+  "locale": "en",
+  "summary": "Record sensor data on schedule and send it to the server without staff on site.",
+  "overview": [
+    "The data logger is the starting point of the Chetree data flow. The device records sensor readings on schedule and stores them as a backup before sending them to the server.",
+    "With telemetry, data from remote sites still reaches the dashboard. Your team sees current conditions and measurement history without opening panels or taking manual notes.",
+    "Input channels, logging intervals, and connectivity are configured for each project."
+  ],
+  "features": [
+    "Adjustable logging intervals",
+    "On-device data storage",
+    "Server delivery",
+    "Sensor flexibility"
+  ],
+  "useCases": [
+    {
+      "title": "Pumping tests",
+      "desc": "Record water level changes during pump testing so results are documented."
+    },
+    {
+      "title": "Asset monitoring",
+      "desc": "Collect sensor data from indoor or outdoor equipment that is hard to reach."
+    },
+    {
+      "title": "Long-term records",
+      "desc": "Build a tidy measurement history for analysis and reporting."
+    }
+  ],
+  "relatedProducts": [
+    "data-logger",
+    "gateway",
+    "device-management-online-dashboard"
+  ],
+  "order": 2
+}

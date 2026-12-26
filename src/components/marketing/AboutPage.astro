@@ -1,0 +1,128 @@
+---
+import MarketingLayout from '@/layouts/MarketingLayout.astro';
+import CtaBand from './CtaBand.astro';
+import Icon from './Icon.astro';
+import { getCopy } from '@/copy';
+import { BRAND, CONTACT } from '@/lib/site';
+import { waGeneralLink } from '@/lib/whatsapp';
+import { localePath, type MarketingLocale } from '@utils/locale';
+
+interface Props {
+  locale: MarketingLocale;
+}
+
+const { locale } = Astro.props;
+const t = getCopy(locale);
+const L = (path: string) => localePath(locale, path);
+const tints = ['mk-tint-teal', 'mk-tint-blue', 'mk-tint-amber', 'mk-tint-rose'];
+const stats = [t.stats.mainStat, ...t.stats.items];
+---
+
+<MarketingLayout
+  title={t.pages.tentang.title}
+  description={t.pages.tentang.description}
+  section={t.nav.labels.tentang}
+  breadcrumbs={[
+    { name: t.nav.labels.home, path: L('/') },
+    { name: t.nav.labels.tentang, path: L('/tentang') },
+  ]}
+>
+  <section class="mk-page-hero">
+    <div class="mk-container">
+      <p class="mk-eyebrow">{t.nav.labels.tentang}</p>
+      <h1 class="mk-title mk-title-sm">{t.about.title}</h1>
+      <p class="mk-lead">{t.about.body[0]}</p>
+    </div>
+  </section>
+
+  <section class="mk-section">
+    <div class="mk-container mk-split">
+      <div class="mk-prose">
+        {t.about.body.map((para: string) => <p>{para}</p>)}
+        <p><strong>{BRAND.legalName}</strong> · {BRAND.tagline}<br />{CONTACT.address.formatted}</p>
+      </div>
+      <div class="mk-card mk-tint-teal">
+        <span class="mk-icon mk-icon-inline"><Icon name="pin" size={19} /></span>
+        <h2 class="mk-h3 mk-gap-sm">{t.contact.info.title}</h2>
+        <ul class="mk-check-list">
+          <li><Icon name="mail" size={17} /> <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
+          <li><Icon name="phone" size={17} /> <a href={`tel:+${CONTACT.whatsappDigits}`}>{CONTACT.whatsappNumber}</a></li>
+          <li><Icon name="pin" size={17} /> <span>{CONTACT.address.formatted}</span></li>
+        </ul>
+        <div class="mk-actions">
+          <a class="mk-btn mk-btn-primary mk-btn-sm" href={L('/kontak')}>{t.nav.labels.kontak}</a>
+          <a class="mk-btn mk-btn-ghost mk-btn-sm" href={CONTACT.mapsUrl} target="_blank" rel="noopener noreferrer">
+            {t.contact.info.maps}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mk-section">
+    <div class="mk-container">
+      <div class="mk-section-head mk-center">
+        <p class="mk-eyebrow">{t.stats.title}</p>
+        <h2 class="mk-h2">{t.stats.title}</h2>
+        <p class="mk-lead mk-lead-center">{t.stats.sub}</p>
+      </div>
+      <div class="mk-stats">
+        {stats.map((s) => (
+          <div class="mk-stat">
+            <strong>{s.stat}</strong>
+            <span>{s.description}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="mk-section">
+    <div class="mk-container">
+      <div class="mk-section-head">
+        <p class="mk-eyebrow">{t.why.title}</p>
+        <h2 class="mk-h2">{t.why.title}</h2>
+      </div>
+      <div class="mk-grid mk-grid-4">
+        {t.why.items.map((item, i) => (
+          <div class:list={['mk-card', tints[i % tints.length]]}>
+            <span class="mk-icon"><Icon name="check" /></span>
+            <h3 class="mk-h3">{item.title}</h3>
+            <p>{item.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="mk-section">
+    <div class="mk-container">
+      <div class="mk-section-head mk-center">
+        <p class="mk-eyebrow">{t.testimonials.title}</p>
+        <h2 class="mk-h2">{t.testimonials.title}</h2>
+        <p class="mk-lead mk-lead-center">{t.testimonials.sub}</p>
+      </div>
+      <div class="mk-grid mk-grid-3">
+        {t.testimonials.items.map((item, i) => (
+          <div class:list={['mk-card', tints[i % tints.length]]}>
+            <h3 class="mk-h3">{item.title}</h3>
+            <p>{item.desc}</p>
+          </div>
+        ))}
+      </div>
+      <div class="mk-hero-strip mk-strip-center">
+        {t.clients.items.map((item) => <span class="mk-pill">{item}</span>)}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    title={t.homeCta.title}
+    body={t.homeCta.desc}
+    primaryLabel={t.nav.primaryCta}
+    primaryHref={waGeneralLink(locale)}
+    primaryExternal
+    secondaryLabel={t.nav.labels.kontak}
+    secondaryHref={L('/kontak')}
+  />
+</MarketingLayout>

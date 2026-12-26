@@ -1,0 +1,36 @@
+{
+  "title": "Data Logging & Telemetri",
+  "locale": "id",
+  "summary": "Rekam data sensor secara berkala dan kirimkan ke server tanpa kehadiran petugas di lokasi.",
+  "overview": [
+    "Data logger adalah titik awal alur data Chetree. Perangkat merekam pembacaan sensor sesuai jadwal dan menyimpannya sebagai cadangan sebelum dikirim ke server.",
+    "Dengan telemetri, data dari lokasi terpencil tetap masuk ke dashboard. Tim Anda melihat kondisi terkini dan riwayat pengukuran tanpa harus membuka panel atau mencatat manual.",
+    "Konfigurasi saluran masukan, interval pencatatan, dan skema konektivitas disesuaikan dengan kebutuhan proyek."
+  ],
+  "features": [
+    "Pencatatan interval yang dapat diatur",
+    "Penyimpanan data di perangkat",
+    "Pengiriman ke server",
+    "Penyesuaian jenis sensor"
+  ],
+  "useCases": [
+    {
+      "title": "Pumping test",
+      "desc": "Mencatat perubahan level air selama pengujian pompa agar hasilnya terdokumentasi."
+    },
+    {
+      "title": "Pemantauan aset",
+      "desc": "Mengumpulkan data sensor dari peralatan indoor maupun outdoor yang sulit dijangkau."
+    },
+    {
+      "title": "Pencatatan jangka panjang",
+      "desc": "Menyusun riwayat pengukuran yang rapi untuk analisis dan pelaporan."
+    }
+  ],
+  "relatedProducts": [
+    "data-logger",
+    "gateway",
+    "device-management-online-dashboard"
+  ],
+  "order": 2
+}

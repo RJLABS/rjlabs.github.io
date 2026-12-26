@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none" role="img" aria-label="Chetree — Integrated Smart Solution">
+  <rect width="1200" height="630" rx="32" fill="#F5F7F6"/>
+  <circle cx="1050" cy="90" r="250" fill="#19B394" opacity="0.1"/>
+  <circle cx="110" cy="590" r="230" fill="#0F7A5A" opacity="0.08"/>
+  <g transform="translate(110 178)">
+    <rect x="18" y="18" width="72" height="64" rx="16" fill="#0F7A5A" opacity="0.2"/>
+    <rect width="108" height="16" rx="8" fill="#19B394"/>
+    <circle cx="54" cy="50" r="36" fill="none" stroke="#0F7A5A" stroke-width="12"/>
+    <text x="150" y="70" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="88" font-weight="700" fill="#0F1A17">Chetree</text>
+  </g>
+  <text x="116" y="340" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="34" font-weight="600" letter-spacing="5" fill="#0F7A5A">INTEGRATED SMART SOLUTION</text>
+  <path d="M116 410H1084" stroke="#E2E8E5" stroke-width="3"/>
+  <g font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="600" fill="#55645F">
+    <text x="116" y="474">Data Logger</text>
+    <text x="360" y="474">AWLR IoT Telemetry</text>
+    <text x="700" y="474">Gateway</text>
+    <text x="884" y="474">Dashboard</text>
+  </g>
+</svg>

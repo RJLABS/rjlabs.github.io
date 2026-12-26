@@ -1,13 +1,24 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import mdx from '@astrojs/mdx';
 
 // https://starlight.astro.build/reference/configuration/
+// Unified site:
+//   - chetree.com marketing site content (default Indonesian at /, English at /en/)
+//   - Chetree-GW OS end-user manual (Starlight docs: /manual/ Indonesian, /en/manual/ English)
 export default defineConfig({
-  // User site: https://rjlabs.github.io
-  // If you ever move this to a project repo (e.g. /chetree-docs), update `site`
-  // and add `base: '/chetree-docs'` so asset URLs keep resolving.
   site: 'https://rjlabs.github.io',
+  output: 'static',
+  prefetch: {
+    prefetchAll: true,
+    defaultStrategy: 'hover',
+  },
+  redirects: {
+    // Old docs locale URL (when Indonesian docs lived under /id/manual/)
+    '/id': '/',
+    '/id/manual': '/manual/',
+  },
   integrations: [
     starlight({
       title: 'Chetree',
@@ -15,8 +26,8 @@ export default defineConfig({
         'Chetree — solusi IoT & telemetri terintegrasi: AWLR, data logger, gateway, dan dashboard IoT untuk monitoring sungai, sumur pantau, serta aset indoor dan outdoor.',
       defaultLocale: 'root',
       locales: {
-        root: { label: 'English', lang: 'en' },
-        id: { label: 'Bahasa Indonesia', lang: 'id' },
+        root: { label: 'Bahasa Indonesia', lang: 'id' },
+        en: { label: 'English', lang: 'en' },
       },
       logo: {
         src: './src/assets/logo.svg',
@@ -48,17 +59,18 @@ export default defineConfig({
       ],
       sidebar: [
         {
-          label: 'End-user manual',
-          translations: { id: 'Panduan pengguna' },
+          label: 'Panduan pengguna',
+          translations: { en: 'End-user manual' },
           items: [
             {
-              label: 'Chetree-GW OS Manual',
-              translations: { id: 'Manual Chetree-GW OS' },
+              label: 'Manual Chetree-GW OS',
+              translations: { en: 'Chetree-GW OS Manual' },
               slug: 'manual',
             },
           ],
         },
       ],
     }),
+    mdx(),
   ],
 });

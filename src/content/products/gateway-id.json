@@ -1,0 +1,52 @@
+{
+  "title": "Gateway",
+  "locale": "id",
+  "summary": "Penghubung perangkat di lokasi ke jaringan dan server, menjadi jembatan data yang andal.",
+  "overview": [
+    "Gateway menghubungkan perangkat di lokasi dengan jaringan dan server. Ia menerima data dari data logger, lalu meneruskannya ke server sehingga dashboard selalu mendapat data terbaru.",
+    "Pada banyak proyek, titik monitoring berada jauh dari jaringan yang stabil. Gateway menjadi jalur keluar dari lokasi menuju cloud Chetree, sehingga beberapa perangkat dapat berbagi satu koneksi dan alur data tetap rapi.",
+    "Jenis konektivitas dan konfigurasi gateway disesuaikan dengan kondisi lapangan, misalnya ketersediaan jaringan seluler, jarak antarperangkat, dan kebutuhan pengiriman data."
+  ],
+  "features": [
+    "Menghubungkan data logger di lokasi dengan server.",
+    "Meneruskan data secara berkala ke cloud Chetree.",
+    "Memusatkan jalur data dari perangkat menuju satu titik koneksi.",
+    "Konfigurasi konektivitas disesuaikan dengan kondisi lokasi."
+  ],
+  "useCases": [
+    {
+      "title": "Lokasi terpencil",
+      "desc": "Menjadi jalur data dari titik ukur yang jauh dari jaringan kantor."
+    },
+    {
+      "title": "Banyak titik ukur",
+      "desc": "Menyatukan data dari beberapa perangkat dalam satu alur menuju server."
+    },
+    {
+      "title": "Integrasi perangkat",
+      "desc": "Menghubungkan perangkat lapangan dengan sistem yang sudah berjalan."
+    }
+  ],
+  "howItWorks": [
+    "Data logger menyerahkan hasil pembacaan kepada gateway.",
+    "Gateway meneruskan data melalui jaringan menuju server.",
+    "Server menyimpan data dan dashboard menampilkannya untuk pemantauan."
+  ],
+  "specs": [],
+  "faq": [
+    {
+      "question": "Apa bedanya gateway dan data logger?",
+      "answer": "Data logger merekam dan menyimpan hasil pembacaan sensor, sedangkan gateway bertugas meneruskan data tersebut dari lokasi ke server melalui jaringan. Keduanya bekerja bersama dalam satu alur data."
+    },
+    {
+      "question": "Jaringan apa yang didukung gateway?",
+      "answer": "Jenis konektivitas disesuaikan dengan ketersediaan jaringan di lokasi. Kami memeriksa kondisi tersebut saat survei dan membahas opsi yang paling sesuai."
+    },
+    {
+      "question": "Apakah gateway selalu diperlukan?",
+      "answer": "Gateway dipakai ketika data perlu diteruskan dari lokasi ke server. Susunan sistem final ditentukan setelah kami memahami kondisi lapangan dan kebutuhan monitoring Anda."
+    }
+  ],
+  "images": [],
+  "order": 3
+}

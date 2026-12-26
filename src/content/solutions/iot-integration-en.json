@@ -1,0 +1,36 @@
+{
+  "title": "IoT System Integration",
+  "locale": "en",
+  "summary": "Connect Chetree devices, telemetry, and dashboards with systems already in place.",
+  "overview": [
+    "Not every project starts from scratch. Chetree helps connect new devices and data flows with existing systems, sensors, or protocols on site.",
+    "We review the devices, protocols, and data flows in use to assess integration feasibility. The result is designed so monitoring data enters one flow you can observe.",
+    "Integration scope, installation, and technical support are tailored to your project."
+  ],
+  "features": [
+    "Device and protocol assessment",
+    "Data flow integration",
+    "Installation support",
+    "Maintenance and improvement"
+  ],
+  "useCases": [
+    {
+      "title": "Legacy systems",
+      "desc": "Add monitoring to a running system without starting over."
+    },
+    {
+      "title": "Existing sensors",
+      "desc": "Assess whether existing sensors, signals, and protocols can be integrated."
+    },
+    {
+      "title": "Specific needs",
+      "desc": "Adjust features and data flows to operational requirements."
+    }
+  ],
+  "relatedProducts": [
+    "data-logger",
+    "gateway",
+    "device-management-online-dashboard"
+  ],
+  "order": 5
+}

@@ -1,0 +1,123 @@
+---
+import { getCollection } from 'astro:content';
+import MarketingLayout from '@/layouts/MarketingLayout.astro';
+import CtaBand from './CtaBand.astro';
+import Icon from './Icon.astro';
+import { getCopy } from '@/copy';
+import { PRODUCT_SLUGS } from '@/lib/site';
+import { waGeneralLink } from '@/lib/whatsapp';
+import { localePath, type MarketingLocale } from '@utils/locale';
+import imgMain from '@images/hero/mainDashboard.png';
+import imgMonitor from '@images/hero/MonitorDasboard.png';
+import imgPump from '@images/hero/pumping test.jpeg';
+
+interface Props {
+  locale: MarketingLocale;
+  project: any;
+}
+
+const { locale, project } = Astro.props;
+const t = getCopy(locale);
+const L = (path: string) => localePath(locale, path);
+const p = project.data;
+const slug = project.id.replace(/-(id|en)$/, '');
+
+const imageMap: Record<string, ImageMetadata> = {
+  'mainDashboard.png': imgMain,
+  'MonitorDasboard.png': imgMonitor,
+  'pumping test.jpeg': imgPump,
+};
+const gallery: ImageMetadata[] = (p.images ?? [])
+  .map((name: string) => imageMap[name])
+  .filter((img: ImageMetadata | undefined): img is ImageMetadata => Boolean(img));
+
+const products = (await getCollection('products')).filter((item) => item.data.locale === locale);
+const relatedProducts = (p.products ?? [])
+  .map((name: string) => {
+    const productSlug = PRODUCT_SLUGS[name];
+    return productSlug ? products.find((item) => item.id.replace(/-(id|en)$/, '') === productSlug) : undefined;
+  })
+  .filter(Boolean);
+
+const cards = [
+  { label: t.projectDetail.challenge, text: p.challenge, tint: 'mk-tint-amber' },
+  { label: t.projectDetail.solution, text: p.solution, tint: 'mk-tint-blue' },
+  { label: t.projectDetail.result, text: p.result, tint: 'mk-tint-teal' },
+];
+---
+
+<MarketingLayout
+  title={p.title}
+  description={p.result}
+  section={t.nav.labels.proyek}
+  breadcrumbs={[
+    { name: t.nav.labels.home, path: L('/') },
+    { name: t.nav.labels.proyek, path: L('/proyek') },
+    { name: p.title, path: L(`/proyek/${slug}/`) },
+  ]}
+>
+  <section class="mk-page-hero">
+    <div class="mk-container">
+      <a class="mk-back" href={L('/proyek')}><Icon name="arrow-left" size={16} /> {t.projectDetail.back}</a>
+      <p class="mk-eyebrow">{p.category}</p>
+      <h1 class="mk-title mk-title-sm">{p.title}</h1>
+      {p.location && <p class="mk-lead">{p.location}{p.year ? ` · ${p.year}` : ''}</p>}
+      {!p.location && p.year > 0 && <p class="mk-lead">{p.year}</p>}
+    </div>
+  </section>
+
+  <section class="mk-section">
+    <div class="mk-container">
+      <div class="mk-grid mk-grid-3">
+        {cards.map((card) => (
+          <div class:list={['mk-card', card.tint]}>
+            <p class="mk-eyebrow">{card.label}</p>
+            <h2 class="mk-h3">{card.label}</h2>
+            <p>{card.text}</p>
+          </div>
+        ))}
+      </div>
+
+      {gallery.length > 0 && (
+        <div class="mk-gallery">
+          {gallery.map((img) => (
+            <img src={img.src} alt={`${p.title} — ${t.featuresGeneral.imageAlt}`} width={img.width} height={img.height} loading="lazy" />
+          ))}
+        </div>
+      )}
+    </div>
+  </section>
+
+  {relatedProducts.length > 0 && (
+    <section class="mk-section">
+      <div class="mk-container">
+        <div class="mk-section-head">
+          <p class="mk-eyebrow">{t.projectDetail.relatedProducts}</p>
+          <h2 class="mk-h2">{t.projectDetail.relatedProducts}</h2>
+        </div>
+        <div class="mk-grid mk-grid-2">
+          {relatedProducts.map((product: any) => (
+            <a
+              class="mk-card mk-card-link mk-tint-teal"
+              href={L(`/produk/${product.id.replace(/-(id|en)$/, '')}/`)}
+            >
+              <h3 class="mk-h3">{product.data.title}</h3>
+              <p>{product.data.summary}</p>
+              <span class="mk-more">{t.productDetail.requestQuote} <Icon name="arrow" size={15} /></span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <CtaBand
+    title={t.homeCta.title}
+    body={t.homeCta.desc}
+    primaryLabel={t.nav.primaryCta}
+    primaryHref={waGeneralLink(locale)}
+    primaryExternal
+    secondaryLabel={t.nav.labels.kontak}
+    secondaryHref={L('/kontak')}
+  />
+</MarketingLayout>

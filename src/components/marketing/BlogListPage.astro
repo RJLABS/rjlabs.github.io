@@ -1,0 +1,67 @@
+---
+import { getCollection } from 'astro:content';
+import MarketingLayout from '@/layouts/MarketingLayout.astro';
+import Icon from './Icon.astro';
+import { getCopy } from '@/copy';
+import { LOCALE_INFO, localePath, type MarketingLocale } from '@utils/locale';
+
+interface Props {
+  locale: MarketingLocale;
+}
+
+const { locale } = Astro.props;
+const t = getCopy(locale);
+const L = (path: string) => localePath(locale, path);
+const tints = ['mk-tint-teal', 'mk-tint-blue', 'mk-tint-amber', 'mk-tint-rose'];
+const dateFmt = new Intl.DateTimeFormat(LOCALE_INFO[locale].intl, {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+});
+
+const posts = (await getCollection('blog'))
+  .filter((p) => !p.data.draft && p.id.split('/')[0] === locale)
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+
+<MarketingLayout
+  title={t.pages.blog.title}
+  description={t.pages.blog.description}
+  section={t.nav.labels.blog}
+  breadcrumbs={[
+    { name: t.nav.labels.home, path: L('/') },
+    { name: t.nav.labels.blog, path: L('/blog') },
+  ]}
+>
+  <section class="mk-page-hero">
+    <div class="mk-container">
+      <p class="mk-eyebrow">{t.nav.labels.blog}</p>
+      <h1 class="mk-title mk-title-sm">{t.pages.blog.title}</h1>
+      <p class="mk-lead">{t.pages.blog.description}</p>
+    </div>
+  </section>
+
+  <section class="mk-section">
+    <div class="mk-container">
+      {posts.length === 0 ? (
+        <p class="mk-lead">{t.blog.empty}</p>
+      ) : (
+        <div class="mk-grid mk-grid-3">
+          {posts.map((post, i) => {
+            const slug = post.id.split('/').slice(1).join('/');
+            return (
+              <a class:list={['mk-card mk-card-link', tints[i % tints.length]]} href={L(`/blog/${slug}/`)}>
+                <span class="mk-pill mk-pill-static">
+                  {post.data.category ?? t.nav.labels.blog} · {dateFmt.format(post.data.pubDate)}
+                </span>
+                <h2 class="mk-h3">{post.data.title}</h2>
+                <p>{post.data.description}</p>
+                <span class="mk-more">{t.blog.readMore} <Icon name="arrow" size={15} /></span>
+              </a>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  </section>
+</MarketingLayout>

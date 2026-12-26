@@ -1,0 +1,52 @@
+{
+  "title": "Device Management & Online Dashboard",
+  "locale": "en",
+  "summary": "Monitor device status, manage configuration, and view real-time and historical data in your browser.",
+  "overview": [
+    "The online dashboard is where all data and devices are monitored. Through a browser, your team can see device status, current readings, and measurement history in one view.",
+    "Because no dedicated app is needed, access works from an office computer or a phone. Data from multiple sites is collected in one place, so evaluation no longer depends on scattered notes.",
+    "The dashboard also serves as a device management tool: configuration can be reviewed and adjusted, while per-device status helps the team confirm the system is running as expected."
+  ],
+  "features": [
+    "Device and connectivity status in a single view.",
+    "Current readings and measurement history.",
+    "Device configuration management from the dashboard.",
+    "Browser access without installing an app."
+  ],
+  "useCases": [
+    {
+      "title": "Multi-site monitoring",
+      "desc": "See data from several measuring points in one dashboard."
+    },
+    {
+      "title": "Daily operations",
+      "desc": "Check current conditions and device status before taking action."
+    },
+    {
+      "title": "Evaluation and reporting",
+      "desc": "Review measurement history for analysis and documentation."
+    }
+  ],
+  "howItWorks": [
+    "Field devices send data to the server.",
+    "The server stores data and the status of each device.",
+    "The dashboard displays current readings, history, and device configuration."
+  ],
+  "specs": [],
+  "faq": [
+    {
+      "question": "Do we need to install an app to access the dashboard?",
+      "answer": "No. The dashboard opens in a browser, so it can be accessed from a computer or phone without installing additional software."
+    },
+    {
+      "question": "Can the data be accessed from a phone?",
+      "answer": "Yes. The dashboard layout adapts to screen size, so current readings and history remain readable on a phone."
+    },
+    {
+      "question": "How are user accounts and access rights managed?",
+      "answer": "Accounts and access rights are set up during implementation, tailored to your team structure and organisational needs."
+    }
+  ],
+  "images": [],
+  "order": 4
+}

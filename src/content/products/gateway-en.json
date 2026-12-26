@@ -1,0 +1,52 @@
+{
+  "title": "Gateway",
+  "locale": "en",
+  "summary": "Connects on-site devices to the network and server as a reliable data bridge.",
+  "overview": [
+    "The gateway connects on-site devices to the network and the server. It receives data from the data logger and passes it on to the server, so the dashboard always gets the latest readings.",
+    "In many projects, monitoring points sit far from a stable network. The gateway provides the outbound path from the site to the Chetree cloud, letting several devices share one connection while keeping the data flow organised.",
+    "Connectivity type and gateway configuration are tailored to field conditions, such as cellular network availability, distance between devices, and data delivery requirements."
+  ],
+  "features": [
+    "Connects on-site data loggers to the server.",
+    "Forwards data to the Chetree cloud on a regular schedule.",
+    "Centralises the data path from devices to a single connection point.",
+    "Connectivity configuration adjusted to site conditions."
+  ],
+  "useCases": [
+    {
+      "title": "Remote sites",
+      "desc": "Provides the data path from measuring points far from office networks."
+    },
+    {
+      "title": "Multiple measuring points",
+      "desc": "Brings data from several devices into one flow toward the server."
+    },
+    {
+      "title": "Device integration",
+      "desc": "Links field devices with systems that are already running."
+    }
+  ],
+  "howItWorks": [
+    "The data logger hands its readings to the gateway.",
+    "The gateway forwards the data over the network to the server.",
+    "The server stores the data and the dashboard displays it for monitoring."
+  ],
+  "specs": [],
+  "faq": [
+    {
+      "question": "What is the difference between a gateway and a data logger?",
+      "answer": "A data logger records and stores sensor readings, while a gateway forwards that data from the site to the server over a network. Both work together in a single data flow."
+    },
+    {
+      "question": "Which networks does the gateway support?",
+      "answer": "Connectivity depends on what is available at the site. We check conditions during the survey and discuss the most suitable options."
+    },
+    {
+      "question": "Is a gateway always required?",
+      "answer": "A gateway is used when data must be forwarded from the site to the server. The final system layout is decided after we understand the field conditions and your monitoring needs."
+    }
+  ],
+  "images": [],
+  "order": 3
+}

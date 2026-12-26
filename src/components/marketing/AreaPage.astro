@@ -1,0 +1,115 @@
+---
+import MarketingLayout from '@/layouts/MarketingLayout.astro';
+import CtaBand from './CtaBand.astro';
+import Icon from './Icon.astro';
+import { getCopy } from '@/copy';
+import { waGeneralLink } from '@/lib/whatsapp';
+import { localePath, type MarketingLocale } from '@utils/locale';
+
+interface Props {
+  locale: MarketingLocale;
+}
+
+const { locale } = Astro.props;
+const t = getCopy(locale);
+const L = (path: string) => localePath(locale, path);
+const a = t.serviceArea;
+const tints = ['mk-tint-teal', 'mk-tint-blue', 'mk-tint-amber', 'mk-tint-rose'];
+---
+
+<MarketingLayout
+  title={a.metaTitle}
+  description={a.metaDescription}
+  section={a.title}
+  kind={{
+    type: 'Service',
+    areaServed: [
+      { name: 'Indonesia', type: 'Country' },
+      { name: 'Jakarta', type: 'City' },
+      { name: 'Yogyakarta', type: 'City' },
+      { name: 'Surabaya', type: 'City' },
+    ],
+    serviceType: a.serviceType,
+  }}
+  faq={a.faq}
+  breadcrumbs={[
+    { name: t.nav.labels.home, path: L('/') },
+    { name: a.title, path: L('/area-layanan') },
+  ]}
+>
+  <section class="mk-page-hero">
+    <div class="mk-container">
+      <p class="mk-eyebrow">{a.eyebrow}</p>
+      <h1 class="mk-title mk-title-sm">{a.heading}</h1>
+      <p class="mk-lead">{a.intro}</p>
+    </div>
+  </section>
+
+  <section class="mk-section">
+    <div class="mk-container mk-split">
+      <div>
+        <p class="mk-eyebrow">{a.title}</p>
+        <h2 class="mk-h2">{a.servicesTitle}</h2>
+        <ul class="mk-check-list">
+          {a.services.map((service) => (
+            <li><Icon name="check" size={17} /> <span>{service}</span></li>
+          ))}
+        </ul>
+      </div>
+      <div class="mk-card mk-tint-teal">
+        <p class="mk-eyebrow">{a.coverageTitle}</p>
+        <h2 class="mk-h3">{a.coverageTitle}</h2>
+        <div class="mk-hero-strip">
+          {a.areas.map((area) => <span class="mk-pill">{area}</span>)}
+        </div>
+        <div class="mk-hero-strip">
+          {a.cities.slice(0, 16).map((city) => <span class="mk-pill">{city}</span>)}
+        </div>
+        <p class="mk-form-note">+ {a.cities.slice(16).join(' · ')}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="mk-section">
+    <div class="mk-container">
+      <div class="mk-section-head">
+        <p class="mk-eyebrow">{a.title}</p>
+        <h2 class="mk-h2">{a.coverageTitle}</h2>
+      </div>
+      <div class="mk-grid mk-grid-2">
+        {a.regions.map((region, i) => (
+          <div class:list={['mk-card', tints[i % tints.length]]}>
+            <span class="mk-icon"><Icon name="pin" /></span>
+            <h3 class="mk-h3">{region.title}</h3>
+            <p>{region.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="mk-section">
+    <div class="mk-container mk-container-narrow">
+      <p class="mk-eyebrow">FAQ</p>
+      <h2 class="mk-h2">{a.faqTitle}</h2>
+      <div class="mk-faq mk-gap-top">
+        {a.faq.map((item) => (
+          <details>
+            <summary>{item.question}</summary>
+            <div class="mk-faq-body"><p>{item.answer}</p></div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    title={a.ctaTitle}
+    body={a.ctaBody}
+    primaryLabel={a.cta}
+    primaryHref={waGeneralLink(locale)}
+    primaryExternal
+    secondaryLabel={t.nav.labels.kontak}
+    secondaryHref={L('/kontak')}
+  />
+</MarketingLayout>

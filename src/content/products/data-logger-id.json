@@ -1,0 +1,52 @@
+{
+  "title": "Data Logger",
+  "locale": "id",
+  "summary": "Merekam data sensor secara berkala dan menyimpannya dengan aman, siap dikirim ke server.",
+  "overview": [
+    "Data logger adalah perangkat yang merekam data dari sensor secara berkala dan menyimpannya, sehingga pengukuran tetap berjalan tanpa kehadiran petugas di lokasi. Dalam sistem Chetree, data logger menjadi titik awal alur data sebelum diteruskan melalui gateway menuju server.",
+    "Karena pencatatan dilakukan otomatis dan terjadwal, riwayat pengukuran tersusun rapi dan siap dianalisis. Data yang sama dapat dipantau melalui dashboard online, sehingga tim Anda melihat kondisi terkini tanpa harus membuka panel atau mencatat manual.",
+    "Data logger dipakai pada proyek pemantauan air, sumur pantau, pumping test, maupun aset peralatan yang perlu dipantau dari jarak jauh. Susunan sensor dan saluran masukannya disesuaikan dengan kebutuhan pengukuran di lapangan."
+  ],
+  "features": [
+    "Pencatatan berkala dengan interval yang dapat diatur.",
+    "Penyimpanan data di perangkat sebagai cadangan sebelum dikirim ke server.",
+    "Pengiriman data ke server untuk dipantau melalui dashboard online.",
+    "Penyesuaian jenis sensor dan saluran masukan sesuai kebutuhan proyek."
+  ],
+  "useCases": [
+    {
+      "title": "Sumur pantau",
+      "desc": "Merekam muka air tanah secara berkala untuk pemantauan jangka panjang."
+    },
+    {
+      "title": "Pumping test",
+      "desc": "Mencatat perubahan level air selama pengujian pompa agar hasilnya terdokumentasi."
+    },
+    {
+      "title": "Pemantauan aset",
+      "desc": "Mengumpulkan data sensor dari peralatan indoor maupun outdoor yang sulit dijangkau."
+    }
+  ],
+  "howItWorks": [
+    "Sensor mengukur parameter di lokasi dan mengirimkan sinyal ke data logger.",
+    "Data logger merekam pembacaan sesuai jadwal dan menyimpannya di perangkat.",
+    "Data diteruskan melalui gateway ke server, lalu ditampilkan di dashboard online."
+  ],
+  "specs": [],
+  "faq": [
+    {
+      "question": "Bagaimana jika koneksi internet di lokasi tidak stabil?",
+      "answer": "Data logger merekam dan menyimpan pembacaan di perangkat. Pengiriman ke server berjalan melalui gateway saat koneksi tersedia, sehingga data tidak hilang hanya karena jaringan terputus sementara. Skema konektivitas final dibahas saat konsultasi."
+    },
+    {
+      "question": "Apakah data logger bisa memakai sensor yang sudah terpasang?",
+      "answer": "Kami memeriksa jenis sensor, sinyal, dan protokol yang sudah ada untuk menilai kelayakan integrasi. Sampaikan detail perangkat Anda saat konsultasi agar kami dapat menyesuaikan solusinya."
+    },
+    {
+      "question": "Bagaimana cara melihat data yang sudah terekam?",
+      "answer": "Data yang terkirim ke server dapat dibuka melalui dashboard online, baik untuk melihat pembacaan terbaru maupun riwayat pengukuran."
+    }
+  ],
+  "images": [],
+  "order": 1
+}

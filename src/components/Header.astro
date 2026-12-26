@@ -8,31 +8,40 @@ const WA_LINK =
   'https://wa.me/6281222332260?text=Halo%20Chetree%2C%20saya%20ingin%20konsultasi%20mengenai%20solusi%20IoT%20monitoring.';
 
 const pathname = Astro.url.pathname;
-const isManual = pathname === '/manual' || pathname.startsWith('/manual/') || pathname === '/id/manual' || pathname.startsWith('/id/manual/');
+const isEn = pathname === '/en' || pathname.startsWith('/en/');
+const isManual = pathname === '/manual' || pathname.startsWith('/manual/') || pathname.startsWith('/en/manual');
 
-const navLinks = [
-  { label: 'Beranda', href: 'https://chetree.com/', external: true },
-  { label: 'Produk', href: 'https://chetree.com/produk/', external: true },
-  { label: 'Solusi', href: 'https://chetree.com/solusi/', external: true },
-  { label: 'Layanan', href: 'https://chetree.com/layanan/', external: true },
-  { label: 'Proyek', href: 'https://chetree.com/proyek/', external: true, optional: true },
-  { label: 'Blog', href: 'https://chetree.com/blog/', external: true, optional: true },
-  { label: 'Manual', href: pathname.startsWith('/id/') ? '/id/manual/' : '/manual/', external: false, manual: true },
-];
+const navLinks = isEn
+  ? [
+      { label: 'Home', href: '/en/' },
+      { label: 'Products', href: '/en/produk/' },
+      { label: 'Solutions', href: '/en/solusi/' },
+      { label: 'Services', href: '/en/layanan/' },
+      { label: 'Projects', href: '/en/proyek/', optional: true },
+      { label: 'Blog', href: '/en/blog/', optional: true },
+      { label: 'Manual', href: '/en/manual/', manual: true },
+    ]
+  : [
+      { label: 'Beranda', href: '/' },
+      { label: 'Produk', href: '/produk/' },
+      { label: 'Solusi', href: '/solusi/' },
+      { label: 'Layanan', href: '/layanan/' },
+      { label: 'Proyek', href: '/proyek/', optional: true },
+      { label: 'Blog', href: '/blog/', optional: true },
+      { label: 'Manual', href: '/manual/', manual: true },
+    ];
 ---
 
 <div class="header">
   <div class="header-inner">
     <div class="title-wrapper"><SiteTitle /></div>
 
-    <nav class="main-nav" aria-label="Navigasi utama">
+    <nav class="main-nav" aria-label={isEn ? 'Main navigation' : 'Navigasi utama'}>
       {navLinks.map((link) => (
         <a
           href={link.href}
           class:list={[{ optional: link.optional, current: link.manual && isManual }]}
           aria-current={link.manual && isManual ? 'page' : undefined}
-          target={link.external ? '_blank' : undefined}
-          rel={link.external ? 'noopener noreferrer' : undefined}
         >
           {link.label}
         </a>
@@ -47,7 +56,7 @@ const navLinks = [
       <LanguageSelect />
       <ThemeSelect />
       <a class="header-cta" href={WA_LINK} target="_blank" rel="noopener noreferrer">
-        Konsultasi Gratis
+        {isEn ? 'Free Consultation' : 'Konsultasi Gratis'}
       </a>
     </div>
   </div>

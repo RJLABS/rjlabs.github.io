@@ -1,0 +1,50 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  title: string;
+  body: string;
+  primaryLabel: string;
+  primaryHref: string;
+  primaryExternal?: boolean;
+  secondaryLabel?: string;
+  secondaryHref?: string;
+  eyebrow?: string;
+}
+
+const {
+  title,
+  body,
+  primaryLabel,
+  primaryHref,
+  primaryExternal = false,
+  secondaryLabel,
+  secondaryHref,
+  eyebrow,
+} = Astro.props;
+---
+
+<section class="mk-section">
+  <div class="mk-container">
+    <div class="mk-cta-band">
+      <div>
+        {eyebrow && <p class="mk-eyebrow">{eyebrow}</p>}
+        <h2 class="mk-h2">{title}</h2>
+        <p>{body}</p>
+      </div>
+      <div class="mk-actions">
+        <a
+          class="mk-btn mk-btn-primary"
+          href={primaryHref}
+          target={primaryExternal ? '_blank' : undefined}
+          rel={primaryExternal ? 'noopener noreferrer' : undefined}
+        >
+          {primaryLabel} <Icon name="arrow" size={17} />
+        </a>
+        {secondaryLabel && secondaryHref && (
+          <a class="mk-btn mk-btn-ghost" href={secondaryHref}>{secondaryLabel}</a>
+        )}
+      </div>
+    </div>
+  </div>
+</section>

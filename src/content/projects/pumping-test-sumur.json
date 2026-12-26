@@ -1,0 +1,14 @@
+{
+  "title": "Pumping Test Sumur",
+  "location": "",
+  "year": 0,
+  "category": "Pumping Test",
+  "challenge": "Pengujian pompa sumur membutuhkan pencatatan data uji yang terdokumentasi.",
+  "solution": "Instalasi perangkat monitoring, pencatatan data uji, dan pengiriman data ke dashboard.",
+  "result": "Data uji tersimpan dan dapat dianalisis.",
+  "images": [
+    "pumping test.jpeg"
+  ],
+  "products": [],
+  "draft": false
+}

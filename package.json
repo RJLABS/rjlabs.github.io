@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Chetree product landing page and developer documentation (Astro Starlight)",
+  "description": "Chetree company website content + Chetree-GW OS end-user manual (Astro + Starlight)",
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
@@ -12,6 +12,8 @@
     "check": "astro check"
   },
   "dependencies": {
+    "@astrojs/mdx": "^8.1.1",
+    "@astrojs/rss": "^4.0.19",
     "@astrojs/starlight": "^0.43.4",
     "@fontsource-variable/inter": "^5.2.8",
     "@fontsource-variable/space-grotesk": "^5.2.10",

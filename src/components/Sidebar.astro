@@ -4,11 +4,11 @@ import SidebarPersister from '@astrojs/starlight/components/SidebarPersister.ast
 import SidebarSublist from '@astrojs/starlight/components/SidebarSublist.astro';
 
 const { sidebar, locale } = Astro.locals.starlightRoute;
-const isId = locale === 'id';
+const isEn = locale === 'en';
 
-const text = isId
-  ? { kicker: 'Anda membaca dokumentasi', title: 'Chetree-GW OS' }
-  : { kicker: "You're reading docs for", title: 'Chetree-GW OS' };
+const text = isEn
+  ? { kicker: "You're reading docs for", title: 'Chetree-GW OS' }
+  : { kicker: 'Anda membaca dokumentasi', title: 'Chetree-GW OS' };
 ---
 
 <div class="docs-switcher">
@@ -25,8 +25,8 @@ const text = isId
     </div>
   </div>
   <div class="switcher-tabs">
-    <a href="/manual/" class:list={{ active: !isId }} aria-current={!isId ? 'page' : undefined}>English</a>
-    <a href="/id/manual/" class:list={{ active: isId }} aria-current={isId ? 'page' : undefined}>Bahasa Indonesia</a>
+    <a href="/manual/" class:list={{ active: !isEn }} aria-current={!isEn ? 'page' : undefined}>Bahasa Indonesia</a>
+    <a href="/en/manual/" class:list={{ active: isEn }} aria-current={isEn ? 'page' : undefined}>English</a>
   </div>
 </div>
 

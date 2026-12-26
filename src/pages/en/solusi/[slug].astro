@@ -1,0 +1,19 @@
+---
+import { getCollection } from 'astro:content';
+import SolutionDetail from '@/components/marketing/SolutionDetail.astro';
+import type { MarketingLocale } from '@utils/locale';
+
+export async function getStaticPaths() {
+  const solutions = await getCollection('solutions');
+  return solutions
+    .filter((solution) => solution.data.locale === 'en')
+    .map((solution) => ({
+      params: { slug: solution.id.replace(/-(id|en)$/, '') },
+      props: { locale: 'en' as MarketingLocale, solution },
+    }));
+}
+
+const { locale, solution } = Astro.props;
+---
+
+<SolutionDetail locale={locale} solution={solution} />

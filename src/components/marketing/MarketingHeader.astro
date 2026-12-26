@@ -1,0 +1,113 @@
+---
+import logo from '../../assets/logo.svg';
+import { getCopy } from '@/copy';
+import { CONTACT } from '@/lib/site';
+import { waGeneralLink } from '@/lib/whatsapp';
+import { alternatePaths, localePath, type MarketingLocale } from '@utils/locale';
+import Icon from './Icon.astro';
+
+const locale = (Astro.locals.locale ?? 'id') as MarketingLocale;
+const t = Astro.locals.copy ?? getCopy(locale);
+const pathname = Astro.url.pathname;
+
+const home = localePath(locale);
+const L = (path: string) => localePath(locale, path);
+const manualHref = locale === 'en' ? '/en/manual/' : '/manual/';
+const alts = alternatePaths(pathname);
+
+const nav = [
+  { href: home, label: t.nav.labels.home, exact: true },
+  { href: L('/produk'), label: t.nav.labels.produk },
+  { href: L('/solusi'), label: t.nav.labels.solusi },
+  { href: L('/layanan'), label: t.nav.labels.layanan },
+  { href: L('/proyek'), label: t.nav.labels.proyek, optional: true },
+  { href: L('/blog'), label: t.nav.labels.blog, optional: true },
+  { href: L('/tentang'), label: t.nav.labels.tentang, optional: true },
+  { href: L('/kontak'), label: t.nav.labels.kontak },
+  { href: manualHref, label: 'Manual' },
+];
+
+const isActive = (item: { href: string; exact?: boolean }) =>
+  item.exact
+    ? pathname === item.href
+    : pathname === item.href || pathname.startsWith(item.href);
+---
+
+<header class="mk-header">
+  <div class="mk-header-inner">
+    <a class="mk-brand" href={home} aria-label="Chetree">
+      <img src={logo.src} alt="" width="34" height="34" />
+      <span>Chetree</span>
+    </a>
+
+    <nav class="mk-nav" aria-label={t.layout.mainNavigation}>
+      {nav.map((item) => (
+        <a
+          href={item.href}
+          class:list={[{ optional: item.optional, current: isActive(item) }]}
+          aria-current={isActive(item) ? 'page' : undefined}
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="mk-header-right">
+      <div class="mk-lang" aria-label={t.layout.changeLanguage}>
+        <a href={alts.id} class:list={{ active: locale === 'id' }} hreflang="id" lang="id">ID</a>
+        <span aria-hidden="true">/</span>
+        <a href={alts.en} class:list={{ active: locale === 'en' }} hreflang="en" lang="en">EN</a>
+      </div>
+
+      <button class="mk-theme-btn" type="button" data-theme-toggle aria-label={t.layout.toggleTheme}>
+        <span class="mk-theme-dark"><Icon name="sun" size={17} /></span>
+        <span class="mk-theme-light"><Icon name="moon" size={17} /></span>
+      </button>
+
+      <a class="mk-cta" href={waGeneralLink(locale)} target="_blank" rel="noopener noreferrer">
+        {t.nav.primaryCta}
+      </a>
+
+      <details class="mk-mobile-menu">
+        <summary aria-label={t.layout.toggleNavigation}>
+          <Icon name="menu" size={22} />
+        </summary>
+        <div class="mk-mobile-panel">
+          {nav.map((item) => (
+            <a
+              href={item.href}
+              class:list={{ current: isActive(item) }}
+              aria-current={isActive(item) ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          ))}
+          <div class="mk-mobile-meta">
+            <a href={alts.id} hreflang="id" lang="id">Bahasa Indonesia</a>
+            <a href={alts.en} hreflang="en" lang="en">English</a>
+          </div>
+          <a class="mk-btn mk-btn-primary" href={waGeneralLink(locale)} target="_blank" rel="noopener noreferrer">
+            {t.nav.primaryCta}
+          </a>
+          <div class="mk-mobile-contact">
+            <a href={`tel:+${CONTACT.whatsappDigits}`}>{CONTACT.whatsappNumber}</a>
+            <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const root = document.documentElement;
+      const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+      root.dataset.theme = next;
+      try {
+        localStorage.setItem('chetree-theme', next);
+      } catch {}
+    });
+  });
+</script>

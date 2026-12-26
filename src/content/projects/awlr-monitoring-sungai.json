@@ -1,0 +1,17 @@
+{
+  "title": "Monitoring AWLR Sungai",
+  "location": "",
+  "year": 0,
+  "category": "AWLR Monitoring",
+  "challenge": "Pemantauan tinggi muka air sungai membutuhkan pencatatan otomatis dan akses jarak jauh.",
+  "solution": "Survei lokasi, pemasangan sensor AWLR, data logger, dan gateway, lalu integrasi ke dashboard online.",
+  "result": "Data tinggi muka air tersedia secara berkala untuk pemantauan.",
+  "images": [
+    "mainDashboard.png",
+    "MonitorDasboard.png"
+  ],
+  "products": [
+    "AWLR IoT Telemetry"
+  ],
+  "draft": false
+}

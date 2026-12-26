@@ -1,0 +1,36 @@
+{
+  "title": "Centralized Monitoring & Dashboard",
+  "locale": "en",
+  "summary": "Track device status, current readings, and measurement history from one online dashboard.",
+  "overview": [
+    "The Chetree dashboard brings devices and data from multiple locations together. Device status, the latest readings, and measurement history open in a browser on desktop or mobile.",
+    "Device management helps you see installed devices and manage their configuration from one place.",
+    "Dashboard views and features follow project needs; module details are discussed during consultation."
+  ],
+  "features": [
+    "Current readings and history",
+    "Device management",
+    "Browser access",
+    "One view for many locations"
+  ],
+  "useCases": [
+    {
+      "title": "Operations teams",
+      "desc": "See current conditions without opening panels on site."
+    },
+    {
+      "title": "Analysis and reporting",
+      "desc": "Trace measurement history for evaluation work."
+    },
+    {
+      "title": "Multiple sites",
+      "desc": "Monitor devices from several locations in one dashboard."
+    }
+  ],
+  "relatedProducts": [
+    "device-management-online-dashboard",
+    "data-logger",
+    "gateway"
+  ],
+  "order": 4
+}

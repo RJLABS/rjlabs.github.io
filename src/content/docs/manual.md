@@ -1,319 +1,319 @@
 ---
-title: Chetree-GW OS Manual
-description: End-user manual for Chetree-GW OS — how to set up the gateway and a guided tour of every menu with screenshots.
+title: Manual Chetree-GW OS
+description: Panduan pengguna Chetree-GW OS — cara menyiapkan gateway dan tur setiap menu lengkap dengan tangkapan layar.
 ---
 
-**Chetree-GW OS** is the web-based operating system that runs on your Chetree gateway. This manual is written for end users and field technicians. It shows how to set up the gateway and explains every menu on the device WebUI.
+**Chetree-GW OS** adalah sistem operasi berbasis web yang berjalan di gateway Chetree Anda. Manual ini ditujukan untuk pengguna akhir dan teknisi lapangan. Isinya menjelaskan cara menyiapkan gateway dan setiap menu pada WebUI perangkat.
 
 :::note
-Screenshots in this manual were taken from a live gateway named **c3core3** (firmware 15.4.0.4, IP `192.168.196.165`). Device names, IP addresses, sensor values, and files will be different on your unit.
+Tangkapan layar dalam manual ini diambil dari gateway aktif bernama **c3core3** (firmware 15.4.0.4, IP `192.168.196.165`). Nama perangkat, alamat IP, nilai sensor, dan file akan berbeda di unit Anda.
 :::
 
-## 1. Before you begin
+## 1. Sebelum memulai
 
-| You need | Why |
+| Yang Anda perlukan | Kegunaannya |
 | --- | --- |
-| Chetree gateway, powered on | Runs Chetree-GW OS and hosts the WebUI |
-| PC, laptop, or phone with a modern browser | Chrome, Edge, Firefox, or Safari |
-| Wi-Fi network (2.4 GHz) | The gateway connects to your router over Wi-Fi |
-| microSD card (optional) | Required for CSV logging and the offline telemetry queue |
-| Server details (optional) | HTTP URL or MQTT topic from your ThingsBoard / telemetry server |
-| Modbus sensor details (optional) | Slave address, function code, and register address |
+| Gateway Chetree, dalam keadaan menyala | Menjalankan Chetree-GW OS dan menyediakan WebUI |
+| PC, laptop, atau ponsel dengan browser modern | Chrome, Edge, Firefox, atau Safari |
+| Jaringan Wi-Fi (2.4 GHz) | Gateway terhubung ke router melalui Wi-Fi |
+| Kartu microSD (opsional) | Diperlukan untuk pencatatan CSV dan antrean telemetri offline |
+| Detail server (opsional) | URL HTTP atau topik MQTT dari server ThingsBoard / telemetri Anda |
+| Detail sensor Modbus (opsional) | Alamat slave, function code, dan alamat register |
 
-## 2. Setup
+## 2. Penyiapan
 
-Follow these steps in order for a new or newly installed gateway.
+Ikuti langkah-langkah berikut secara berurutan untuk gateway baru atau yang baru dipasang.
 
-### Step 1 — Power and connect
+### Langkah 1 — Nyalakan dan hubungkan
 
-1. Connect the gateway to its power source and wait about 30 seconds for it to start.
-2. Connect your PC or phone to the **same Wi-Fi network** as the gateway.
+1. Hubungkan gateway ke sumber listrik dan tunggu sekitar 30 detik hingga menyala.
+2. Hubungkan PC atau ponsel Anda ke **jaringan Wi-Fi yang sama** dengan gateway.
 
-### Step 2 — Open the gateway WebUI
+### Langkah 2 — Buka WebUI gateway
 
-1. Find the gateway's IP address from your router's client list, or use the hostname shown on the **Info** page.
-2. Open a browser and go to `http://<gateway-ip>/` (for example `http://192.168.196.165/`).
-3. The **Dashboard** opens. If a Web Admin Password has been set, enter it when prompted.
+1. Cari alamat IP gateway di daftar klien router Anda, atau gunakan hostname yang tertera di halaman **Info**.
+2. Buka browser dan akses `http://<ip-gateway>/` (misalnya `http://192.168.196.165/`).
+3. Halaman **Dashboard** akan terbuka. Jika Web Admin Password sudah diatur, masukkan kata sandi saat diminta.
 
-### Step 3 — Configure Wi-Fi
+### Langkah 3 — Atur Wi-Fi
 
-You can set the Wi-Fi parameters in two ways: from the WebUI when the gateway is already reachable, or in **AP mode** using the GPIO0 push button.
+Ada dua cara untuk mengatur parameter Wi-Fi: melalui WebUI jika gateway sudah dapat diakses, atau melalui **mode AP** menggunakan tombol tekan GPIO0.
 
-#### Option A — Using AP mode (GPIO0 button)
+#### Opsi A — Menggunakan mode AP (tombol GPIO0)
 
-Use this method for first-time setup or when the gateway is not connected to your Wi-Fi network yet.
+Gunakan cara ini untuk penyiapan pertama kali atau jika gateway belum terhubung ke jaringan Wi-Fi Anda.
 
-1. Make sure the gateway is powered on.
-2. Press the **GPIO0 push button 6 times**.
-3. The gateway enters **AP mode** and broadcasts a Wi-Fi access point named **`chetree_xxx`** (for example `chetree_DA98`).
-4. On your phone or laptop, connect to the **`chetree_xxx`** Wi-Fi network.
-5. Open the gateway WebUI in your browser (in AP mode the default address is usually `http://192.168.4.1/`).
-6. Open **Config → WiFi**, enter your Wi-Fi parameters, and click **Save**.
-7. Reconnect your phone or laptop to your normal Wi-Fi network, then open the gateway at its new IP address.
+1. Pastikan gateway sudah menyala.
+2. Tekan **tombol tekan GPIO0 sebanyak 6 kali**.
+3. Gateway akan masuk ke **mode AP** dan memancarkan jaringan Wi-Fi bernama **`chetree_xxx`** (misalnya `chetree_DA98`).
+4. Di ponsel atau laptop, hubungkan ke jaringan Wi-Fi **`chetree_xxx`**.
+5. Buka WebUI gateway di browser (pada mode AP alamat bawaannya biasanya `http://192.168.4.1/`).
+6. Buka **Config → WiFi**, masukkan parameter Wi-Fi Anda, lalu klik **Save**.
+7. Hubungkan kembali ponsel atau laptop ke jaringan Wi-Fi biasa, lalu buka gateway di alamat IP barunya.
 
-#### Option B — From the WebUI (gateway already on the network)
+#### Opsi B — Dari WebUI (gateway sudah terhubung ke jaringan)
 
-From the sidebar, open **Config**, then click **WiFi**.
+Dari sidebar, buka **Config**, lalu klik **WiFi**.
 
-[![Config WiFi page](/images/manual/config-wifi.png)](/images/manual/config-wifi.png)
+[![Halaman Config WiFi](/images/manual/config-wifi.png)](/images/manual/config-wifi.png)
 
-1. Pick your Wi-Fi network from the scanned list, or type its name.
-2. Enter the **WiFi Password**.
-3. Optionally enter a **WiFi Network 2** as a backup network.
-4. Set a **Hostname** (for example `chetree_%04X`) so the device is easy to find on the network.
-5. Click **Save**. The gateway reconnects to Wi-Fi. If its IP address changes, open the new address in your browser.
+1. Pilih jaringan Wi-Fi Anda dari daftar hasil pemindaian, atau ketik namanya.
+2. Masukkan **WiFi Password**.
+3. Opsional, masukkan **WiFi Network 2** sebagai jaringan cadangan.
+4. Atur **Hostname** (misalnya `chetree_%04X`) agar perangkat mudah ditemukan di jaringan.
+5. Klik **Save**. Gateway akan terhubung kembali ke Wi-Fi. Jika alamat IP-nya berubah, buka alamat baru di browser.
 
-### Step 4 — Set device identity and security (optional)
+### Langkah 4 — Atur identitas dan keamanan perangkat (opsional)
 
-Open **Config → Other**.
+Buka **Config → Other**.
 
-[![Config Other page](/images/manual/config-other.png)](/images/manual/config-other.png)
+[![Halaman Config Other](/images/manual/config-other.png)](/images/manual/config-other.png)
 
-| Setting | What to do |
+| Pengaturan | Yang perlu dilakukan |
 | --- | --- |
-| **Device Name** | Give the gateway a clear name, for example its installation site |
-| **Friendly Name 1** | Friendly label shown in the interface |
-| **Web Admin Password** | Set a password to protect the WebUI |
-| **HTTP API enable** | Turn on only if another system needs to send HTTP commands |
-| **MQTT enable** | Turn on if the gateway publishes to an MQTT broker |
+| **Device Name** | Beri nama gateway yang jelas, misalnya sesuai lokasi pemasangan |
+| **Friendly Name 1** | Label yang ditampilkan di antarmuka |
+| **Web Admin Password** | Atur kata sandi untuk melindungi WebUI |
+| **HTTP API enable** | Aktifkan hanya jika sistem lain perlu mengirim perintah HTTP |
+| **MQTT enable** | Aktifkan jika gateway mempublikasikan data ke broker MQTT |
 
-Click **Save** when finished.
+Klik **Save** setelah selesai.
 
-### Step 5 — Check the Dashboard
+### Langkah 5 — Periksa Dashboard
 
-Open **Dashboard**. Make sure the system card shows the expected Wi-Fi network, IP address, telemetry status, and **Gateway: config loaded**. See [Dashboard](#dashboard) for details.
+Buka **Dashboard**. Pastikan kartu sistem menampilkan jaringan Wi-Fi yang benar, alamat IP, status telemetri, dan **Gateway: config loaded**. Lihat [Dashboard](#dashboard) untuk detailnya.
 
-### Step 6 — Add devices and channels
+### Langkah 6 — Tambahkan perangkat dan channel
 
-Open **Devices** and confirm your sensor channels are listed with valid **Raw** and **Processed** values. If you use Modbus, add the register first, then set the polling interval and the **CSV** / **Send** options. See [Devices](#devices) for details.
+Buka **Devices** dan pastikan channel sensor Anda muncul dengan nilai **Raw** dan **Processed** yang valid. Jika menggunakan Modbus, tambahkan register terlebih dahulu, lalu atur interval polling serta opsi **CSV** / **Send**. Lihat [Devices](#devices) untuk detailnya.
 
-### Step 7 — Connect telemetry sync
+### Langkah 7 — Hubungkan sinkronisasi telemetri
 
-Open **Sync**, enable sync, add your HTTP or MQTT destination, and click **Test** to check the connection. See [Sync](#sync) for details.
+Buka **Sync**, aktifkan sinkronisasi, tambahkan tujuan HTTP atau MQTT Anda, lalu klik **Test** untuk memeriksa koneksi. Lihat [Sync](#sync) untuk detailnya.
 
-### Step 8 — Enable CSV logging (optional)
+### Langkah 8 — Aktifkan pencatatan CSV (opsional)
 
-Insert a microSD card, open **CSV Storage**, enable logging, set the write interval and retention, and click **Save CSV config**. See [CSV Storage](#csv-storage) for details.
+Masukkan kartu microSD, buka **CSV Storage**, aktifkan pencatatan, atur interval tulis dan retensi, lalu klik **Save CSV config**. Lihat [CSV Storage](#csv-storage) untuk detailnya.
 
-### Step 9 — Save a configuration backup
+### Langkah 9 — Simpan cadangan konfigurasi
 
-Open **Config → Backup** to download the current configuration file. Keep it in a safe place — you can restore it from **Config → Restore** after a reset or replacement unit.
+Buka **Config → Backup** untuk mengunduh file konfigurasi saat ini. Simpan di tempat yang aman — Anda dapat memulihkannya dari **Config → Restore** setelah reset atau mengganti unit.
 
-## 3. Menu guide
+## 3. Panduan menu
 
-The sidebar is divided into **NAVIGATE** and **SYSTEM**. The table below lists every menu.
+Sidebar dibagi menjadi **NAVIGATE** dan **SYSTEM**. Tabel berikut mencantumkan setiap menu.
 
-| Group | Menu | Page | Purpose |
+| Grup | Menu | Halaman | Fungsi |
 | --- | --- | --- | --- |
-| Navigate | Dashboard | `/` | Live overview of devices, system, telemetry, and timers |
-| Navigate | Devices | `/gwt` | Channels, Modbus registers, polling interval, CSV/Send flags |
-| Navigate | Sync | `/gws` | Telemetry destinations and offline queue status |
-| Navigate | Console | `/cs` | Live log and command console |
-| Navigate | Info | `/in` | Firmware, network, and memory information |
-| Navigate | CSV Storage | `/csv` | SD card, CSV logging settings, and log files |
-| System | Config | `/cn` | Wi-Fi, MQTT, module, timers, backup, and reset |
-| System | Upgrade | `/up` | Firmware update by URL or file upload |
-| System | Tools | `/mn` | Console, Berry, extensions, file manager, GPIO viewer |
-| System | Restart | — | Reboot the gateway |
+| Navigate | Dashboard | `/` | Ringkasan langsung perangkat, sistem, telemetri, dan timer |
+| Navigate | Devices | `/gwt` | Channel, register Modbus, interval polling, flag CSV/Send |
+| Navigate | Sync | `/gws` | Tujuan telemetri dan status antrean offline |
+| Navigate | Console | `/cs` | Log langsung dan konsol perintah |
+| Navigate | Info | `/in` | Informasi firmware, jaringan, dan memori |
+| Navigate | CSV Storage | `/csv` | Kartu SD, pengaturan pencatatan CSV, dan file log |
+| System | Config | `/cn` | Wi-Fi, MQTT, modul, timer, cadangan, dan reset |
+| System | Upgrade | `/up` | Pembaruan firmware melalui URL atau unggah file |
+| System | Tools | `/mn` | Konsol, Berry, ekstensi, manajer file, penampil GPIO |
+| System | Restart | — | Memulai ulang gateway |
 
 ### Dashboard
 
 [![Dashboard](/images/manual/dashboard.png)](/images/manual/dashboard.png)
 
-The Dashboard is the first page you see after opening the gateway. It has four cards:
+Dashboard adalah halaman pertama yang muncul setelah Anda membuka gateway. Halaman ini memiliki empat kartu:
 
-- **Devices** — channel names, unit, last sent value, and how long ago it was received.
-- **Actuator** — relay/actuator status. On a gateway without relays it shows *No relays configured*.
-- **System** — Wi-Fi signal, IP address, uptime, free heap, telemetry status, server and last send, sync state, CSV log status, and gateway status. Use this card for a quick health check.
-- **Timer** — active timer rules, with a shortcut to **Configure timers**.
+- **Devices** — nama channel, satuan, nilai terakhir yang dikirim, dan berapa lama sejak diterima.
+- **Actuator** — status relay/aktuator. Pada gateway tanpa relay, tertulis *No relays configured*.
+- **System** — sinyal Wi-Fi, alamat IP, uptime, free heap, status telemetri, server dan pengiriman terakhir, status sinkronisasi, status log CSV, dan status gateway. Gunakan kartu ini untuk pemeriksaan kesehatan singkat.
+- **Timer** — aturan timer yang aktif, dengan pintasan ke **Configure timers**.
 
 ### Devices
 
 [![Devices](/images/manual/devices.png)](/images/manual/devices.png)
 
-Use **Devices** to manage what the gateway measures and how each value is handled.
+Gunakan **Devices** untuk mengelola apa yang diukur gateway dan bagaimana setiap nilai ditangani.
 
-| Control | What it does |
+| Kontrol | Fungsinya |
 | --- | --- |
-| **Interval (s)** + **Set interval** | Sets how often all devices are polled |
-| **CSV none / Send none** | Quick toggles to clear CSV or Send flags for all channels |
-| **Raw** | Value straight from the sensor (for example analog counts) |
-| **Processed** | Final value after calibration and formula — this is what gets sent and logged |
-| **CSV / Send** checkboxes | Choose which channels are written to the CSV log and/or telemetry |
-| **Edit** | Opens the channel configuration form |
-| **Remove** | Removes the channel from the device list |
-| **Read now** (Modbus register) | Reads a Modbus register immediately |
-| **Add Modbus register** | Adds a new Modbus register and channel |
+| **Interval (s)** + **Set interval** | Mengatur seberapa sering semua perangkat di-polling |
+| **CSV none / Send none** | Tombol cepat untuk menghapus semua flag CSV atau Send pada channel |
+| **Raw** | Nilai langsung dari sensor (misalnya hitungan analog) |
+| **Processed** | Nilai akhir setelah kalibrasi dan formula — inilah yang dikirim dan dicatat |
+| **Kotak centang CSV / Send** | Memilih channel mana yang ditulis ke log CSV dan/atau telemetri |
+| **Edit** | Membuka formulir konfigurasi channel |
+| **Remove** | Menghapus channel dari daftar perangkat |
+| **Read now** (register Modbus) | Membaca register Modbus secara langsung |
+| **Add Modbus register** | Menambahkan register dan channel Modbus baru |
 
-#### Editing a channel
+#### Mengedit channel
 
-Click **Edit** on a channel row to open **Channel configuration**.
+Klik **Edit** pada baris channel untuk membuka **Channel configuration**.
 
-[![Channel configuration](/images/manual/devices-edit-channel.png)](/images/manual/devices-edit-channel.png)
+[![Konfigurasi channel](/images/manual/devices-edit-channel.png)](/images/manual/devices-edit-channel.png)
 
-You can change:
+Anda dapat mengubah:
 
-- **Device name** and **Custom label** (the name used in CSV files and telemetry)
-- **Unit**, **Decimals**, **Show on dashboard**, **CSV row**, and **Send**
-- **Formula** — optional scaling or conversion, for example `%value%*2+10`
-- **Analog input mode** — *Direct voltage*, *Current 4-20 mA*, or *Manual*; plus the **Shunt resistor (ohm)**
+- **Device name** dan **Custom label** (nama yang dipakai di file CSV dan telemetri)
+- **Unit**, **Decimals**, **Show on dashboard**, **CSV row**, dan **Send**
+- **Formula** — penskalaan atau konversi opsional, misalnya `%value%*2+10`
+- **Analog input mode** — *Direct voltage*, *Current 4-20 mA*, atau *Manual*; ditambah **Shunt resistor (ohm)**
 
-Click **Save** to apply the changes or **Exit** to close the form without saving.
+Klik **Save** untuk menerapkan perubahan atau **Exit** untuk menutup formulir tanpa menyimpan.
 
-#### Adding a Modbus register
+#### Menambahkan register Modbus
 
-Click **Add Modbus register** to open the *Add Modbus register + value* form below the table.
+Klik **Add Modbus register** untuk membuka formulir *Add Modbus register + value* di bawah tabel.
 
-[![Add Modbus register](/images/manual/devices-add-modbus.png)](/images/manual/devices-add-modbus.png)
+[![Tambah register Modbus](/images/manual/devices-add-modbus.png)](/images/manual/devices-add-modbus.png)
 
-Fill in the task (for example `ANALOG` or `Modbus`), **Slave address**, **Function code**, **Register**, **Type** (`u16`, `s16`, `u32`, `s32`, `float`, or `bit`), **Word order**, and optionally the channel **Name**, **Unit**, **Decimals**, and **Formula**. Click **Add register + value** to save. The new register then appears in the **Modbus registers** table.
+Isi task (misalnya `ANALOG` atau `Modbus`), **Slave address**, **Function code**, **Register**, **Type** (`u16`, `s16`, `u32`, `s32`, `float`, atau `bit`), **Word order**, dan opsional **Name**, **Unit**, **Decimals**, serta **Formula** channel. Klik **Add register + value** untuk menyimpan. Register baru akan muncul di tabel **Modbus registers**.
 
 ### Sync
 
 [![Sync](/images/manual/sync.png)](/images/manual/sync.png)
 
-Use **Sync** to send processed values to your telemetry server (for example ThingsBoard) and to monitor the offline queue.
+Gunakan **Sync** untuk mengirim nilai hasil pemrosesan ke server telemetri (misalnya ThingsBoard) dan memantau antrean offline.
 
-**Sync settings**
+**Pengaturan sync**
 
-| Field | What it means |
+| Kolom | Artinya |
 | --- | --- |
-| **Enabled** | Master switch for queue draining |
-| **Probe min (s)** / **Probe max (s)** | Retry interval bounds when the server is unreachable |
-| **Send interval (s, 0 = auto)** | Telemetry send period; `0` uses automatic timing |
-| **Save sync config** | Save the settings above |
+| **Enabled** | Sakelar utama untuk pengosongan antrean |
+| **Probe min (s)** / **Probe max (s)** | Batas interval percobaan ulang saat server tidak dapat dijangkau |
+| **Send interval (s, 0 = auto)** | Periode pengiriman telemetri; `0` menggunakan waktu otomatis |
+| **Save sync config** | Menyimpan pengaturan di atas |
 
 **Destinations**
 
-- Each row shows the destination **Name**, **Transport** (`HTTP` or `MQTT`), enabled state, active queue **File**, position, backoff, and auth mode.
-- **Edit** changes a destination, **Test** sends a test request, and **Remove** deletes it.
-- **Only the first enabled destination is active.** Disable or remove earlier destinations if you want a later one to be used.
-- Use **Add destination** to create a new one: set **Enabled**, **Name**, **Transport** (`0=MQTT`, `1=HTTP`), **MQTT topic** or **HTTP URL**, then click **Add destination**.
+- Setiap baris menampilkan **Name** tujuan, **Transport** (`HTTP` atau `MQTT`), status aktif, **File** antrean aktif, posisi, backoff, dan mode auth.
+- **Edit** mengubah tujuan, **Test** mengirim permintaan uji, dan **Remove** menghapusnya.
+- **Hanya tujuan aktif pertama yang digunakan.** Nonaktifkan atau hapus tujuan sebelumnya jika Anda ingin memakai tujuan berikutnya.
+- Gunakan **Add destination** untuk membuat tujuan baru: atur **Enabled**, **Name**, **Transport** (`0=MQTT`, `1=HTTP`), **MQTT topic** atau **HTTP URL**, lalu klik **Add destination**.
 
-[![Edit destination](/images/manual/sync-edit-destination.png)](/images/manual/sync-edit-destination.png)
+[![Edit tujuan](/images/manual/sync-edit-destination.png)](/images/manual/sync-edit-destination.png)
 
-**Queue controls**
+**Kontrol antrean**
 
-| Button | What it does |
+| Tombol | Fungsinya |
 | --- | --- |
-| **Send now** | Starts a send attempt immediately |
-| **Reset offsets** | Resets the delivery position for the queue |
+| **Send now** | Memulai upaya pengiriman segera |
+| **Reset offsets** | Mereset posisi pengiriman untuk antrean |
 
 **Offline queue**
 
-The bottom of the page shows **SD card** state, **Queued files**, **Pending data**, **Last HTTP result**, and **Files dropped (store full)**. A green `200` last HTTP result means the last request succeeded.
+Bagian bawah halaman menampilkan status **SD card**, **Queued files**, **Pending data**, **Last HTTP result**, dan **Files dropped (store full)**. Hasil `200` berwarna hijau pada **Last HTTP result** berarti permintaan terakhir berhasil.
 
 ### Console
 
 [![Console](/images/manual/console.png)](/images/manual/console.png)
 
-The Console shows live gateway activity, including telemetry messages sent by the formatter and system messages. Type a command in the **Enter command** field and press Enter to run it. Click **Tools** to open the additional diagnostic tools.
+Console menampilkan aktivitas gateway secara langsung, termasuk pesan telemetri yang dikirim oleh formatter serta pesan sistem. Ketik perintah di kolom **Enter command** lalu tekan Enter untuk menjalankannya. Klik **Tools** untuk membuka alat diagnostik tambahan.
 
 ### Info
 
 [![Info](/images/manual/info.png)](/images/manual/info.png)
 
-The **Info** page is a read-only summary of the gateway:
+Halaman **Info** adalah ringkasan gateway yang hanya bisa dibaca:
 
 - **Program Version**, **Build Date & Time**, **Core/SDK Version**, **Uptime**, **Flash Write Count**, **Boot Count**, **Restart Reason**
-- Wi-Fi **SSID**, signal strength (**RSSI**), mode, channel, and BSSID
-- **Hostname**, IPv6 local address, MAC address, IP address, gateway, subnet mask, DNS
-- **MQTT** settings and topic information
-- **ESP Chip Id**, flash size, program size, free program space, and free memory
-- Partition usage for `safeboot`, `app0`, and `fs`
+- **SSID** Wi-Fi, kekuatan sinyal (**RSSI**), mode, channel, dan BSSID
+- **Hostname**, alamat IPv6 lokal, MAC address, alamat IP, gateway, subnet mask, DNS
+- Pengaturan **MQTT** dan informasi topik
+- **ESP Chip Id**, ukuran flash, ukuran program, ruang program kosong, dan memori kosong
+- Penggunaan partisi untuk `safeboot`, `app0`, dan `fs`
 
-Use this page when you need the device IP, firmware version, or diagnostic details for support.
+Gunakan halaman ini saat Anda membutuhkan IP perangkat, versi firmware, atau detail diagnostik untuk dukungan teknis.
 
 ### CSV Storage
 
 [![CSV Storage](/images/manual/csv-storage.png)](/images/manual/csv-storage.png)
 
-Use **CSV Storage** to record channel values to a microSD card.
+Gunakan **CSV Storage** untuk mencatat nilai channel ke kartu microSD.
 
-| Setting | Description |
+| Pengaturan | Deskripsi |
 | --- | --- |
-| **SD card** | Current card status (`ready` when mounted) |
-| **Enable CSV logging** | Turns CSV recording on or off |
-| **Write interval (s, 0=every sample)** | How often a CSV row is written |
-| **Keep days (0=unlimited)** | Deletes logs older than this many days |
-| **Max size KB (0=unlimited; per-file for rule 2)** | Storage size limit |
-| **On limit** | What happens when the limit is reached: delete oldest and keep logging, stop logging, or create a new file |
-| **Save CSV config** | Saves the settings above |
+| **SD card** | Status kartu saat ini (`ready` jika sudah terpasang) |
+| **Enable CSV logging** | Menyalakan atau mematikan pencatatan CSV |
+| **Write interval (s, 0=every sample)** | Seberapa sering baris CSV ditulis |
+| **Keep days (0=unlimited)** | Menghapus log yang lebih lama dari jumlah hari ini |
+| **Max size KB (0=unlimited; per-file for rule 2)** | Batas ukuran penyimpanan |
+| **On limit** | Tindakan saat batas tercapai: hapus yang tertua dan lanjut mencatat, berhenti mencatat, atau buat file baru |
+| **Save CSV config** | Menyimpan pengaturan di atas |
 
-Buttons:
+Tombol:
 
-- **Mount SD card** / **Eject SD card** — mount or safely eject the card.
-- **Reset sequence** — resets the file sequence numbering.
-- **CSV files** table — lists each log file with its size, plus **Download** and **Delete** links.
+- **Mount SD card** / **Eject SD card** — memasang atau mengeluarkan kartu dengan aman.
+- **Reset sequence** — mereset penomoran urutan file.
+- Tabel **CSV files** — menampilkan setiap file log beserta ukurannya, plus tautan **Download** dan **Delete**.
 
 ### Config
 
 [![Config](/images/manual/config.png)](/images/manual/config.png)
 
-**Config** is the settings hub. Each button opens a dedicated page:
+**Config** adalah pusat pengaturan. Setiap tombol membuka halaman tersendiri:
 
-| Menu | What it configures |
+| Menu | Yang diatur |
 | --- | --- |
-| **Module** | Module type and GPIO pin mapping |
-| **WiFi** | Network name, password, backup Wi-Fi, and hostname (see [Step 3](#step-3--configure-wifi)) |
-| **MQTT** | Broker host, port, client, user, password, and topic |
-| **Timer** | Scheduled on/off timer rules |
-| **Logging** | Serial, web, MQTT, and syslog log levels; telemetry period |
-| **Other** | Device name, friendly name, web admin password, HTTP API, MQTT enable (see [Step 4](#step-4--set-device-identity-and-security-optional)) |
-| **Template** | Custom device template definition |
-| **Reset** | Reset all settings to factory defaults — use with care |
-| **Backup** | Download the current configuration file |
-| **Restore** | Upload a saved configuration file |
+| **Module** | Tipe modul dan pemetaan pin GPIO |
+| **WiFi** | Nama jaringan, kata sandi, Wi-Fi cadangan, dan hostname (lihat Langkah 3 di bagian Penyiapan) |
+| **MQTT** | Host, port, klien, pengguna, kata sandi, dan topik broker |
+| **Timer** | Aturan timer on/off terjadwal |
+| **Logging** | Level log serial, web, MQTT, dan syslog; periode telemetri |
+| **Other** | Nama perangkat, friendly name, kata sandi admin web, HTTP API, MQTT enable (lihat Langkah 4 di bagian Penyiapan) |
+| **Template** | Definisi template perangkat kustom |
+| **Reset** | Reset semua pengaturan ke bawaan pabrik — gunakan dengan hati-hati |
+| **Backup** | Mengunduh file konfigurasi saat ini |
+| **Restore** | Mengunggah file konfigurasi yang sudah disimpan |
 
 ### Upgrade
 
 [![Firmware Upgrade](/images/manual/upgrade.png)](/images/manual/upgrade.png)
 
-Use **Upgrade** to update the gateway firmware. There are two methods:
+Gunakan **Upgrade** untuk memperbarui firmware gateway. Ada dua metode:
 
-1. **Use web server** — enter the firmware address in **OTA Url** and click **Start upgrade**.
-2. **Use file upload** — click **Choose File**, select the firmware file, and click **Start upgrade**.
+1. **Use web server** — masukkan alamat firmware di **OTA Url** lalu klik **Start upgrade**.
+2. **Use file upload** — klik **Choose File**, pilih file firmware, lalu klik **Start upgrade**.
 
-The gateway switches to the safeboot partition, downloads and writes the new firmware, then reboots. **Do not power off the gateway during an upgrade.** After the reboot, confirm the new version on the **Info** page.
+Gateway akan beralih ke partisi safeboot, mengunduh dan menulis firmware baru, lalu reboot. **Jangan matikan gateway selama proses upgrade.** Setelah reboot, periksa versi baru di halaman **Info**.
 
 ### Tools
 
 [![Tools](/images/manual/tools.png)](/images/manual/tools.png)
 
-The **Tools** page contains diagnostic utilities:
+Halaman **Tools** berisi utilitas diagnostik:
 
-| Tool | Purpose |
+| Alat | Fungsinya |
 | --- | --- |
-| **Console** | Interactive command console (same as the Console menu) |
-| **Berry Scripting console** | Berry script editor and REPL for advanced users |
-| **Extension Manager** | Install and manage Berry extensions |
-| **Manage File system** | Browse and manage files stored on the device |
-| **GPIO Viewer** | Inspect current GPIO pin usage |
+| **Console** | Konsol perintah interaktif (sama dengan menu Console) |
+| **Berry Scripting console** | Editor skrip Berry dan REPL untuk pengguna mahir |
+| **Extension Manager** | Memasang dan mengelola ekstensi Berry |
+| **Manage File system** | Menelusuri dan mengelola file yang tersimpan di perangkat |
+| **GPIO Viewer** | Melihat penggunaan pin GPIO saat ini |
 
 ### Restart
 
-**Restart** reboots the gateway. A confirmation dialog appears first (*Restart the gateway now?*). Click **OK** to restart or **Cancel** to keep the current session. Settings are preserved, but the WebUI is unavailable for a short time — refresh the page after about 30 seconds.
+**Restart** akan memulai ulang gateway. Dialog konfirmasi akan muncul lebih dulu (*Restart the gateway now?*). Klik **OK** untuk memulai ulang atau **Cancel** untuk tetap di sesi saat ini. Pengaturan tidak berubah, tetapi WebUI tidak dapat diakses untuk sementara — muat ulang halaman setelah sekitar 30 detik.
 
-## 4. Troubleshooting
+## 4. Pemecahan masalah
 
-| Problem | What to check |
+| Masalah | Yang perlu diperiksa |
 | --- | --- |
-| Cannot open the WebUI | Make sure your device is on the same Wi-Fi network. Confirm the gateway IP on your router or try the hostname from the **Info** page |
-| Gateway is not on Wi-Fi / need to change network | Press the **GPIO0 push button 6 times** to enter AP mode, connect to the **`chetree_xxx`** access point, then open **Config → WiFi** and save your Wi-Fi parameters |
-| Wi-Fi network not listed | Click **Scan for all WiFi Networks** on the WiFi page, or type the network name manually. Use a 2.4 GHz network |
-| No values on the dashboard | Check sensor wiring and power. On **Devices**, confirm the channel and register exist, click **Read now** for Modbus, and check the polling interval |
-| Telemetry is not sent | On **Sync**, confirm **Enabled** is checked and the destination is enabled. Only the first enabled destination is used. Click **Test** and check **Last HTTP result** in **Offline queue** |
-| CSV file is not growing | Confirm the **CSV** checkbox is checked on the channel, **Enable CSV logging** is on, and the SD card status is `ready` |
-| Forgot the Web Admin Password | Reset the device from **Config → Reset** (this erases all settings) |
-| Need the device details for support | Open **Info** and share the Program Version, ESP Chip Id, and IP address with your Chetree support contact |
+| Tidak dapat membuka WebUI | Pastikan perangkat Anda berada di jaringan Wi-Fi yang sama. Konfirmasi IP gateway di router atau coba hostname dari halaman **Info** |
+| Gateway belum terhubung ke Wi-Fi / perlu mengganti jaringan | Tekan **tombol tekan GPIO0 sebanyak 6 kali** untuk masuk mode AP, hubungkan ke titik akses **`chetree_xxx`**, lalu buka **Config → WiFi** dan simpan parameter Wi-Fi |
+| Jaringan Wi-Fi tidak muncul di daftar | Klik **Scan for all WiFi Networks** di halaman WiFi, atau ketik nama jaringan secara manual. Gunakan jaringan 2.4 GHz |
+| Tidak ada nilai di dashboard | Periksa kabel dan daya sensor. Di **Devices**, pastikan channel dan register ada, klik **Read now** untuk Modbus, dan periksa interval polling |
+| Telemetri tidak terkirim | Di **Sync**, pastikan **Enabled** tercentang dan tujuan aktif. Hanya tujuan aktif pertama yang dipakai. Klik **Test** dan periksa **Last HTTP result** di **Offline queue** |
+| File CSV tidak bertambah | Pastikan kotak centang **CSV** tercentang pada channel, **Enable CSV logging** aktif, dan status kartu SD `ready` |
+| Lupa Web Admin Password | Reset perangkat dari **Config → Reset** (semua pengaturan akan dihapus) |
+| Butuh detail perangkat untuk dukungan teknis | Buka **Info** dan bagikan Program Version, ESP Chip Id, dan alamat IP kepada kontak dukungan Chetree |
 
 :::caution
-**Config → Reset** restores factory defaults and removes your Wi-Fi, sync, and channel settings. Download a backup from **Config → Backup** before resetting or upgrading.
+**Config → Reset** mengembalikan pengaturan ke bawaan pabrik dan menghapus pengaturan Wi-Fi, sync, serta channel Anda. Unduh cadangan dari **Config → Backup** sebelum reset atau upgrade.
 :::
 
-## 5. Support
+## 5. Dukungan
 
-- **Website:** [chetree.com](https://chetree.com/)
+- **Situs web:** [chetree.com](https://chetree.com/)
 - **Email:** [info@chetree.com](mailto:info@chetree.com)
-- **WhatsApp / Phone:** [+62 812-2233-2260](https://wa.me/6281222332260)
-- **Address:** Jl. Lettu Sugiarno Km. 8, Muntilan, Magelang
+- **WhatsApp / Telepon:** [+62 812-2233-2260](https://wa.me/6281222332260)
+- **Alamat:** Jl. Lettu Sugiarno Km. 8, Muntilan, Magelang

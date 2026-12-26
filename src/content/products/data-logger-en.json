@@ -1,0 +1,52 @@
+{
+  "title": "Data Logger",
+  "locale": "en",
+  "summary": "Records sensor data at set intervals and stores it securely, ready to sync to the server.",
+  "overview": [
+    "A data logger records sensor readings at set intervals and stores them, so measurements keep running without staff visiting the site. In the Chetree system, the data logger is the starting point of the data flow before readings are passed through the gateway to the server.",
+    "Because recording is automatic and scheduled, measurement history stays organised and ready for analysis. The same data can be viewed in the online dashboard, so your team sees current conditions without opening a panel or writing values down by hand.",
+    "Data loggers are used in water monitoring, monitoring wells, pumping tests, and equipment assets that need to be observed remotely. Sensor setup and input channels are tailored to the measurements required on site."
+  ],
+  "features": [
+    "Scheduled recording with a configurable interval.",
+    "On-device data storage as a buffer before syncing to the server.",
+    "Data delivery to the server for viewing in the online dashboard.",
+    "Sensor types and input channels adjusted to the project requirements."
+  ],
+  "useCases": [
+    {
+      "title": "Monitoring wells",
+      "desc": "Records groundwater levels at set intervals for long-term observation."
+    },
+    {
+      "title": "Pumping tests",
+      "desc": "Captures water level changes during pump testing so results are documented."
+    },
+    {
+      "title": "Asset monitoring",
+      "desc": "Collects sensor data from indoor or outdoor equipment that is hard to reach."
+    }
+  ],
+  "howItWorks": [
+    "Sensors measure parameters on site and send signals to the data logger.",
+    "The data logger records readings on schedule and stores them on the device.",
+    "Data is passed through the gateway to the server, then shown in the online dashboard."
+  ],
+  "specs": [],
+  "faq": [
+    {
+      "question": "What happens if the internet connection on site is unstable?",
+      "answer": "The data logger records and stores readings on the device. Data is delivered to the server through the gateway whenever connectivity is available, so readings are not lost just because the network drops temporarily. The final connectivity design is discussed during consultation."
+    },
+    {
+      "question": "Can the data logger work with sensors that are already installed?",
+      "answer": "We review the existing sensor types, signals, and protocols to assess integration. Share your equipment details during consultation so we can tailor the solution."
+    },
+    {
+      "question": "How do we view the recorded data?",
+      "answer": "Data delivered to the server is available in the online dashboard, both for the latest readings and for measurement history."
+    }
+  ],
+  "images": [],
+  "order": 1
+}

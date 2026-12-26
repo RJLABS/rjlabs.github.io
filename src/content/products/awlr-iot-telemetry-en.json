@@ -1,0 +1,52 @@
+{
+  "title": "AWLR IoT Telemetry",
+  "locale": "en",
+  "summary": "Automatic water level monitoring with remote data transmission, ideal for rivers, weirs, and irrigation channels.",
+  "overview": [
+    "AWLR (Automatic Water Level Recorder) is a device that records water levels automatically. With telemetry, readings are transmitted remotely to the server so conditions in rivers, weirs, or channels can be monitored without routine site visits.",
+    "Chetree builds AWLR into an integrated system: sensors read the water level, the data logger records it, the gateway transmits data, and the dashboard shows current conditions alongside history. This setup helps water management teams spot changes sooner, especially when weather conditions shift.",
+    "Sensor selection and installation approach are tailored to each site, including channel width, water level range, and access to the measuring point. These technical details are discussed with the Chetree team before installation."
+  ],
+  "features": [
+    "Automatic, scheduled water level measurement.",
+    "Remote data transmission from the site to the server.",
+    "Current readings and history in a single online dashboard.",
+    "Integrated with the Chetree data logger, gateway, and dashboard."
+  ],
+  "useCases": [
+    {
+      "title": "Rivers and weirs",
+      "desc": "Monitors water level fluctuations at points that matter to operators."
+    },
+    {
+      "title": "Irrigation channels",
+      "desc": "Helps track water availability without routine manual measurement."
+    },
+    {
+      "title": "Reservoirs and retention basins",
+      "desc": "Shows water level changes so storage conditions are easier to follow."
+    }
+  ],
+  "howItWorks": [
+    "A sensor reads the water level at the measuring point.",
+    "The data logger records and stores the readings.",
+    "The gateway sends data to the server, and the dashboard displays it for monitoring."
+  ],
+  "specs": [],
+  "faq": [
+    {
+      "question": "What is AWLR?",
+      "answer": "AWLR (Automatic Water Level Recorder) is a device that automatically records water levels. With telemetry, data is transmitted remotely to the dashboard at set intervals, so monitoring does not depend on manual readings."
+    },
+    {
+      "question": "Can water levels be monitored from another city?",
+      "answer": "Yes. Data from the site is sent to the server and can be opened in the online dashboard, so your team does not need to be on site to see current conditions."
+    },
+    {
+      "question": "Can AWLR integrate with an existing system?",
+      "answer": "Chetree provides IoT system integration. We discuss integration needs after reviewing the devices, protocols, and data flow already running at your site."
+    }
+  ],
+  "images": [],
+  "order": 2
+}

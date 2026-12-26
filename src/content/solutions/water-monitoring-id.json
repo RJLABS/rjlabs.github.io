@@ -1,0 +1,37 @@
+{
+  "title": "Pemantauan Air & Muka Air",
+  "locale": "id",
+  "summary": "Pantau tinggi muka air, sumur, dan saluran secara otomatis lewat sensor, data logger, dan dashboard.",
+  "overview": [
+    "Pemantauan air manual membuat kondisi di lokasi baru diketahui setelah petugas datang dan mencatat. Untuk sungai, bendung, saluran irigasi, dan sumur pantau, jeda itu bisa membuat keputusan terlambat.",
+    "Solusi Chetree merangkai sensor, data logger, gateway, dan dashboard menjadi satu alur: pengukuran berjalan terjadwal, data tersimpan, lalu dikirim ke server untuk dipantau dari mana saja.",
+    "Jenis sensor, cara pemasangan, dan interval pencatatan disesuaikan dengan karakter lokasi. Rincian teknis dibahas bersama tim Chetree sebelum instalasi."
+  ],
+  "features": [
+    "Pengukuran otomatis dan terjadwal",
+    "Riwayat data tersimpan",
+    "Akses lewat dashboard online",
+    "Konfigurasi mengikuti lokasi"
+  ],
+  "useCases": [
+    {
+      "title": "Sungai dan bendung",
+      "desc": "Memantau perubahan tinggi muka air pada titik yang menjadi perhatian pengelola."
+    },
+    {
+      "title": "Sumur pantau",
+      "desc": "Merekam muka air tanah secara berkala untuk pemantauan jangka panjang."
+    },
+    {
+      "title": "Saluran irigasi",
+      "desc": "Melihat ketersediaan air di saluran tanpa pengukuran manual rutin."
+    }
+  ],
+  "relatedProducts": [
+    "awlr-iot-telemetry",
+    "data-logger",
+    "gateway",
+    "device-management-online-dashboard"
+  ],
+  "order": 1
+}

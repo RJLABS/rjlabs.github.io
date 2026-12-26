@@ -1,0 +1,36 @@
+{
+  "title": "Integrasi Sistem IoT",
+  "locale": "id",
+  "summary": "Hubungkan perangkat, telemetri, dan dashboard Chetree dengan sistem yang sudah berjalan.",
+  "overview": [
+    "Tidak semua proyek dimulai dari nol. Chetree membantu menghubungkan perangkat dan alur data baru dengan sistem, sensor, atau protokol yang sudah ada di lokasi.",
+    "Kami memeriksa perangkat, protokol, dan alur data yang berjalan untuk menilai kelayakan integrasi. Hasilnya dirancang agar data monitoring masuk ke satu alur yang bisa dipantau.",
+    "Lingkup integrasi, instalasi, dan dukungan teknis disesuaikan dengan kebutuhan proyek Anda."
+  ],
+  "features": [
+    "Penilaian perangkat dan protokol",
+    "Integrasi alur data",
+    "Dukungan instalasi",
+    "Maintenance dan improvement"
+  ],
+  "useCases": [
+    {
+      "title": "Sistem lama",
+      "desc": "Menambahkan monitoring pada sistem yang sudah berjalan tanpa memulai ulang."
+    },
+    {
+      "title": "Sensor yang sudah terpasang",
+      "desc": "Menilai kelayakan integrasi sensor, sinyal, dan protokol yang ada."
+    },
+    {
+      "title": "Kebutuhan khusus",
+      "desc": "Penyesuaian fitur dan alur data sesuai kebutuhan operasional."
+    }
+  ],
+  "relatedProducts": [
+    "data-logger",
+    "gateway",
+    "device-management-online-dashboard"
+  ],
+  "order": 5
+}

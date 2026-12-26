@@ -1,0 +1,36 @@
+{
+  "title": "Konektivitas & Gateway",
+  "locale": "id",
+  "summary": "Hubungkan perangkat di lokasi ke jaringan dan server melalui gateway yang andal.",
+  "overview": [
+    "Gateway menjadi jembatan antara perangkat di lokasi dan server Chetree. Perangkat mengumpulkan data, gateway mengirimkannya, lalu dashboard menampilkannya.",
+    "Pemilihan skema konektivitas mempertimbangkan kondisi jaringan di lokasi, jumlah perangkat, dan kebutuhan pengiriman data. Detail teknis dibahas saat konsultasi.",
+    "Dengan alur yang jelas, data tetap tercatat di perangkat ketika koneksi terganggu sementara, lalu dikirim saat jaringan tersedia."
+  ],
+  "features": [
+    "Jembatan data perangkat ke server",
+    "Pengiriman berkala",
+    "Penyesuaian skema konektivitas",
+    "Mendukung alur data terpusat"
+  ],
+  "useCases": [
+    {
+      "title": "Lokasi dengan jaringan terbatas",
+      "desc": "Data disimpan lebih dulu, lalu dikirim ketika koneksi tersedia."
+    },
+    {
+      "title": "Banyak titik ukur",
+      "desc": "Beberapa perangkat di satu lokasi dapat diarahkan ke satu alur data."
+    },
+    {
+      "title": "Integrasi ke server",
+      "desc": "Data dari lokasi diteruskan ke server dan dashboard untuk dipantau."
+    }
+  ],
+  "relatedProducts": [
+    "gateway",
+    "data-logger",
+    "device-management-online-dashboard"
+  ],
+  "order": 3
+}

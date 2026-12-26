@@ -1,0 +1,52 @@
+{
+  "title": "AWLR IoT Telemetry",
+  "locale": "id",
+  "summary": "Pemantauan tinggi muka air otomatis dengan pengiriman data jarak jauh, cocok untuk sungai, bendung, dan saluran irigasi.",
+  "overview": [
+    "AWLR (Automatic Water Level Recorder) adalah perangkat pencatat tinggi muka air otomatis. Dengan telemetri, hasil pengukuran dikirim jarak jauh ke server sehingga kondisi sungai, bendung, atau saluran dapat dipantau tanpa kunjungan rutin ke lokasi.",
+    "Chetree merangkai AWLR sebagai bagian dari sistem terintegrasi: sensor membaca tinggi muka air, data logger merekam, gateway mengirimkan data, dan dashboard menampilkan kondisi terkini beserta riwayatnya. Rangkaian ini membantu tim pengelola air melihat perubahan lebih cepat, terutama saat kondisi cuaca berubah.",
+    "Pemilihan sensor dan cara pemasangan disesuaikan dengan karakter lokasi, seperti lebar saluran, jangkauan muka air, dan akses menuju titik ukur. Detail teknis tersebut dibahas bersama tim Chetree sebelum instalasi."
+  ],
+  "features": [
+    "Pengukuran tinggi muka air secara otomatis dan terjadwal.",
+    "Pengiriman data jarak jauh dari lokasi ke server.",
+    "Data terkini dan riwayat dalam satu dashboard online.",
+    "Terintegrasi dengan data logger, gateway, dan dashboard Chetree."
+  ],
+  "useCases": [
+    {
+      "title": "Sungai dan bendung",
+      "desc": "Memantau fluktuasi muka air pada titik yang menjadi perhatian pengelola."
+    },
+    {
+      "title": "Saluran irigasi",
+      "desc": "Membantu melihat ketersediaan air di saluran tanpa pengukuran manual rutin."
+    },
+    {
+      "title": "Embung dan tampungan air",
+      "desc": "Menampilkan perubahan muka air agar kondisi tampungan lebih mudah dipantau."
+    }
+  ],
+  "howItWorks": [
+    "Sensor membaca tinggi muka air pada titik ukur.",
+    "Data logger merekam dan menyimpan hasil pembacaan.",
+    "Gateway mengirim data ke server, lalu dashboard menampilkannya untuk pemantauan."
+  ],
+  "specs": [],
+  "faq": [
+    {
+      "question": "Apa itu AWLR?",
+      "answer": "AWLR (Automatic Water Level Recorder) adalah perangkat pencatat tinggi muka air otomatis. Dengan telemetri, data dikirim jarak jauh ke dashboard secara berkala sehingga pemantauan tidak bergantung pada pencatatan manual."
+    },
+    {
+      "question": "Apakah tinggi muka air bisa dipantau dari luar kota?",
+      "answer": "Ya. Data dari lokasi dikirim ke server dan dapat dibuka melalui dashboard online, sehingga tim Anda tidak perlu berada di lokasi untuk melihat kondisi terkini."
+    },
+    {
+      "question": "Apakah AWLR bisa diintegrasikan dengan sistem yang sudah ada?",
+      "answer": "Chetree melayani integrasi sistem IoT. Kebutuhan integrasi dibahas setelah kami memahami perangkat, protokol, dan alur data yang sudah berjalan di lokasi Anda."
+    }
+  ],
+  "images": [],
+  "order": 2
+}

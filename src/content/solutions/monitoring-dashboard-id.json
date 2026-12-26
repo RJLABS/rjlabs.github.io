@@ -1,0 +1,36 @@
+{
+  "title": "Monitoring & Dashboard Terpusat",
+  "locale": "id",
+  "summary": "Pantau status perangkat, data terkini, dan riwayat pengukuran dari satu dashboard online.",
+  "overview": [
+    "Dashboard Chetree menyatukan perangkat dan data dari berbagai lokasi. Status perangkat, pembacaan terbaru, dan riwayat pengukuran dapat dibuka lewat browser di komputer maupun ponsel.",
+    "Manajemen perangkat membantu Anda melihat perangkat yang terpasang dan mengelola konfigurasinya dari satu tempat.",
+    "Tampilan dan fitur dashboard mengikuti kebutuhan proyek; rincian modul dibahas saat konsultasi."
+  ],
+  "features": [
+    "Data terkini dan riwayat",
+    "Manajemen perangkat",
+    "Akses lewat browser",
+    "Satu tampilan untuk banyak lokasi"
+  ],
+  "useCases": [
+    {
+      "title": "Tim operasional",
+      "desc": "Melihat kondisi terkini tanpa membuka panel di lokasi."
+    },
+    {
+      "title": "Analisis dan pelaporan",
+      "desc": "Menelusuri riwayat pengukuran untuk kebutuhan evaluasi."
+    },
+    {
+      "title": "Banyak lokasi",
+      "desc": "Memantau perangkat dari beberapa titik dalam satu dashboard."
+    }
+  ],
+  "relatedProducts": [
+    "device-management-online-dashboard",
+    "data-logger",
+    "gateway"
+  ],
+  "order": 4
+}

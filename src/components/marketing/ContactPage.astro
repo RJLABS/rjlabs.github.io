@@ -1,0 +1,165 @@
+---
+import MarketingLayout from '@/layouts/MarketingLayout.astro';
+import Icon from './Icon.astro';
+import { getCopy } from '@/copy';
+import { CONTACT } from '@/lib/site';
+import { waGeneralLink } from '@/lib/whatsapp';
+import { localePath, type MarketingLocale } from '@utils/locale';
+
+interface Props {
+  locale: MarketingLocale;
+}
+
+const { locale } = Astro.props;
+const t = getCopy(locale);
+const L = (path: string) => localePath(locale, path);
+const c = t.contact;
+const f = c.form;
+
+const mailto = `mailto:${CONTACT.email}?subject=${encodeURIComponent(c.emailSubject)}`;
+const statusOpen =
+  locale === 'en'
+    ? 'WhatsApp opened in a new tab. Press send to deliver your message.'
+    : 'WhatsApp dibuka di tab baru. Tekan kirim untuk mengirim pesan Anda.';
+const formNote =
+  locale === 'en'
+    ? 'This form opens WhatsApp with your message pre-filled — no data is stored on this site.'
+    : 'Form ini akan membuka WhatsApp dengan pesan yang sudah terisi — tidak ada data yang disimpan di situs ini.';
+const interestEntries = Object.entries(c.interests);
+---
+
+<MarketingLayout
+  title={t.pages.kontak.title}
+  description={t.pages.kontak.description}
+  section={t.nav.labels.kontak}
+  faq={undefined}
+  breadcrumbs={[
+    { name: t.nav.labels.home, path: L('/') },
+    { name: t.nav.labels.kontak, path: L('/kontak') },
+  ]}
+>
+  <section class="mk-page-hero">
+    <div class="mk-container">
+      <p class="mk-eyebrow">{t.nav.labels.kontak}</p>
+      <h1 class="mk-title mk-title-sm">{c.title}</h1>
+      <p class="mk-lead">{c.sub}</p>
+      <div class="mk-actions">
+        <a class="mk-btn mk-btn-primary" href={waGeneralLink(locale)} target="_blank" rel="noopener noreferrer">
+          {c.waBtn} <Icon name="arrow" size={17} />
+        </a>
+        <a class="mk-btn mk-btn-ghost" href={mailto}>{c.emailBtn}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="mk-section">
+    <div class="mk-container mk-contact-grid">
+      <div class="mk-contact-card">
+        <h2 class="mk-h3">{c.info.title}</h2>
+        <div class="mk-contact-item">
+          <span class="mk-icon mk-icon-inline"><Icon name="mail" size={18} /></span>
+          <div>
+            <strong>{c.info.email}</strong>
+            <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+          </div>
+        </div>
+        <div class="mk-contact-item">
+          <span class="mk-icon mk-icon-inline"><Icon name="phone" size={18} /></span>
+          <div>
+            <strong>{c.info.whatsapp}</strong>
+            <a href={`tel:+${CONTACT.whatsappDigits}`}>{CONTACT.whatsappNumber}</a>
+          </div>
+        </div>
+        <div class="mk-contact-item">
+          <span class="mk-icon mk-icon-inline"><Icon name="pin" size={18} /></span>
+          <div>
+            <strong>{c.info.address}</strong>
+            <span>{CONTACT.address.formatted}</span>
+            <br />
+            <a href={CONTACT.mapsUrl} target="_blank" rel="noopener noreferrer">{c.info.maps} ↗</a>
+          </div>
+        </div>
+        <p class="mk-form-note">{c.info.visitNote}</p>
+      </div>
+
+      <div class="mk-form-card">
+        <h2 class="mk-h3">{c.formTitle}</h2>
+        <form
+          class="mk-form mk-gap-top"
+          data-contact-form
+          data-wa={CONTACT.whatsappDigits}
+          data-status-open={statusOpen}
+          data-label-name={f.name}
+          data-label-email={f.email}
+          data-label-whatsapp={f.whatsapp}
+          data-label-company={f.company}
+          data-label-interest={f.interest}
+          data-label-message={f.message}
+        >
+          <div class="mk-field">
+            <label for="contact-name">{f.name}</label>
+            <input id="contact-name" name="name" type="text" required minlength="2" placeholder={f.namePlaceholder} autocomplete="name" />
+          </div>
+          <div class="mk-field">
+            <label for="contact-email">{f.email}</label>
+            <input id="contact-email" name="email" type="email" required placeholder={f.emailPlaceholder} autocomplete="email" />
+          </div>
+          <div class="mk-field">
+            <label for="contact-whatsapp">{f.whatsapp} <small>({f.whatsappOptional})</small></label>
+            <input id="contact-whatsapp" name="whatsapp" type="tel" placeholder={f.whatsappPlaceholder} autocomplete="tel" />
+          </div>
+          <div class="mk-field">
+            <label for="contact-company">{f.company} <small>({f.companyOptional})</small></label>
+            <input id="contact-company" name="company" type="text" placeholder={f.companyPlaceholder} autocomplete="organization" />
+          </div>
+          <div class="mk-field full">
+            <label for="contact-interest">{f.interest} <small>({f.interestOptional})</small></label>
+            <select id="contact-interest" name="interest">
+              <option value="">{f.interestPlaceholder}</option>
+              {interestEntries.map(([, label]) => <option value={label}>{label}</option>)}
+            </select>
+          </div>
+          <div class="mk-field full">
+            <label for="contact-message">{f.message}</label>
+            <textarea id="contact-message" name="message" required placeholder={f.messagePlaceholder}></textarea>
+          </div>
+          <div class="mk-field full">
+            <button class="mk-btn mk-btn-primary" type="submit">{f.send}</button>
+            <p class="mk-form-note">{formNote}</p>
+            <p class="mk-form-status" data-contact-status hidden role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</MarketingLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+  if (form) {
+    const status = form.querySelector<HTMLElement>('[data-contact-status]');
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      const fd = new FormData(form);
+      const val = (key: string) => String(fd.get(key) ?? '').trim();
+      const ds = form.dataset;
+      const lines = [
+        `${ds.labelName}: ${val('name')}`,
+        `${ds.labelEmail}: ${val('email')}`,
+        val('whatsapp') ? `${ds.labelWhatsapp}: ${val('whatsapp')}` : '',
+        val('company') ? `${ds.labelCompany}: ${val('company')}` : '',
+        val('interest') ? `${ds.labelInterest}: ${val('interest')}` : '',
+        '',
+        `${ds.labelMessage}:`,
+        val('message'),
+      ].filter((line) => line !== '');
+      const url = `https://wa.me/${ds.wa}?text=${encodeURIComponent(lines.join('\n'))}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+      if (status) {
+        status.hidden = false;
+        status.textContent = ds.statusOpen ?? '';
+      }
+    });
+  }
+</script>

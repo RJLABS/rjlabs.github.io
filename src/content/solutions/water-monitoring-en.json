@@ -1,0 +1,37 @@
+{
+  "title": "Water & Level Monitoring",
+  "locale": "en",
+  "summary": "Track water levels, wells, and channels automatically through sensors, a data logger, and a dashboard.",
+  "overview": [
+    "Manual water monitoring means site conditions are only known after someone visits and takes a reading. For rivers, weirs, irrigation channels, and monitoring wells, that delay can make decisions late.",
+    "The Chetree solution connects sensors, a data logger, a gateway, and a dashboard into one flow: measurements run on schedule, data is stored, then sent to the server to be monitored from anywhere.",
+    "Sensor types, mounting, and logging intervals are tailored to each site. Technical details are discussed with the Chetree team before installation."
+  ],
+  "features": [
+    "Automatic scheduled measurement",
+    "Stored measurement history",
+    "Access through an online dashboard",
+    "Configuration matched to the site"
+  ],
+  "useCases": [
+    {
+      "title": "Rivers and weirs",
+      "desc": "Monitor water level changes at the points operators care about."
+    },
+    {
+      "title": "Monitoring wells",
+      "desc": "Record groundwater levels periodically for long-term observation."
+    },
+    {
+      "title": "Irrigation channels",
+      "desc": "See water availability in channels without routine manual readings."
+    }
+  ],
+  "relatedProducts": [
+    "awlr-iot-telemetry",
+    "data-logger",
+    "gateway",
+    "device-management-online-dashboard"
+  ],
+  "order": 1
+}

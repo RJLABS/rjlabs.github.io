@@ -1,0 +1,75 @@
+---
+import { getCollection } from 'astro:content';
+import { getCopy } from '@/copy';
+import { BRAND, CONTACT, SOCIAL } from '@/lib/site';
+import { waGeneralLink } from '@/lib/whatsapp';
+import { localePath, type MarketingLocale } from '@utils/locale';
+import Icon from './Icon.astro';
+
+const locale = (Astro.locals.locale ?? 'id') as MarketingLocale;
+const t = Astro.locals.copy ?? getCopy(locale);
+const L = (path: string) => localePath(locale, path);
+const manualHref = locale === 'en' ? '/en/manual/' : '/manual/';
+const year = new Date().getFullYear();
+
+const solutions = (await getCollection('solutions'))
+  .filter((item) => item.data.locale === locale)
+  .sort((a, b) => a.data.order - b.data.order);
+---
+
+<footer class="mk-footer">
+  <div class="mk-footer-grid">
+    <div class="mk-footer-brand">
+      <a class="mk-brand" href={L('/')} aria-label="Chetree">
+        <span class="mk-footer-mark">C</span>
+        <span>Chetree</span>
+      </a>
+      <p>{BRAND.tagline} — {t.footer.description}</p>
+      <a class="mk-social-link" href={SOCIAL.instagram} target="_blank" rel="noopener noreferrer">
+        <Icon name="instagram" size={16} /> Instagram
+      </a>
+    </div>
+
+    <div>
+      <h3>{t.footer.companyTitle}</h3>
+      <ul>
+        <li><a href={L('/tentang')}>{t.nav.labels.tentang}</a></li>
+        <li><a href={L('/proyek')}>{t.nav.labels.proyek}</a></li>
+        <li><a href={L('/blog')}>{t.nav.labels.blog}</a></li>
+        <li><a href={L('/area-layanan')}>{t.serviceArea.title}</a></li>
+        <li><a href={L('/kontak')}>{t.nav.labels.kontak}</a></li>
+        <li><a href={manualHref}>Manual Chetree-GW OS</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h3>{t.footer.solutionsTitle}</h3>
+      <ul>
+        {solutions.map((solution) => (
+          <li>
+            <a href={L(`/solusi/${solution.id.replace(/-(id|en)$/, '')}/`)}>
+              {solution.data.title}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div>
+      <h3>{t.footer.contactTitle}</h3>
+      <ul class="mk-footer-contact">
+        <li><span>{CONTACT.address.formatted}</span></li>
+        <li><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
+        <li><a href={`tel:+${CONTACT.whatsappDigits}`}>{CONTACT.whatsappNumber}</a></li>
+      </ul>
+      <a class="mk-btn mk-btn-primary mk-btn-sm" href={waGeneralLink(locale)} target="_blank" rel="noopener noreferrer">
+        {t.nav.primaryCta}
+      </a>
+    </div>
+  </div>
+
+  <div class="mk-footer-bottom">
+    <p>{t.footer.copyright(year)}</p>
+    <p>{BRAND.legalName} · {BRAND.tagline}</p>
+  </div>
+</footer>

@@ -1,0 +1,371 @@
+---
+import { getCollection } from 'astro:content';
+import heroVisual from '../../assets/hero-monitoring.svg';
+import dashboardVisual from '@images/hero/mainDashboard.png';
+import Icon from './Icon.astro';
+import { getCopy } from '@/copy';
+import { LOCALE_INFO, localePath, type MarketingLocale } from '@utils/locale';
+import { waGeneralLink } from '@/lib/whatsapp';
+
+interface Props {
+  locale: MarketingLocale;
+}
+
+const { locale } = Astro.props;
+const t = getCopy(locale);
+const L = (path: string) => localePath(locale, path);
+const wa = waGeneralLink(locale);
+const dateFmt = new Intl.DateTimeFormat(LOCALE_INFO[locale].intl, {
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+});
+
+const solutions = (await getCollection('solutions'))
+  .filter((item) => item.data.locale === locale)
+  .sort((a, b) => a.data.order - b.data.order);
+
+const products = (await getCollection('products'))
+  .filter((item) => item.data.locale === locale)
+  .sort((a, b) => a.data.order - b.data.order);
+
+const projects = (await getCollection('projects'))
+  .filter((p) => !p.data.draft && (!p.data.locale || p.data.locale === locale))
+  .slice(0, 3);
+
+const posts = (await getCollection('blog'))
+  .filter((p) => !p.data.draft && p.id.split('/')[0] === locale)
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+
+const solutionIcons = ['waves', 'database', 'router', 'dashboard', 'workflow', 'sparkles'];
+const tints = ['mk-tint-teal', 'mk-tint-blue', 'mk-tint-amber', 'mk-tint-rose'];
+const stats = [t.stats.mainStat, ...t.stats.items];
+---
+
+<article class="home-page">
+  <!-- Hero -->
+  <section class="mk-hero">
+    <div class="mk-container mk-hero-grid">
+      <div>
+        <p class="mk-eyebrow">{t.hero.eyebrow}</p>
+        <h1 class="mk-title">{t.hero.title}</h1>
+        <p class="mk-lead">{t.hero.sub}</p>
+        <div class="mk-actions">
+          <a class="mk-btn mk-btn-primary" href={wa} target="_blank" rel="noopener noreferrer">
+            {t.hero.ctaPrimary} <Icon name="arrow" size={17} />
+          </a>
+          <a class="mk-btn mk-btn-ghost" href={L('/produk')}>{t.hero.ctaSecondary}</a>
+        </div>
+        <div class="mk-hero-strip">
+          {t.hero.strip.map((item) => <span class="mk-pill">{item}</span>)}
+        </div>
+      </div>
+      <div class="mk-hero-visual">
+        <img src={heroVisual.src} alt={t.home.platform.note} width="640" height="560" loading="eager" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="mk-container" aria-label={t.stats.title}>
+    <div class="mk-stats">
+      {stats.map((s) => (
+        <div class="mk-stat">
+          <strong>{s.stat}</strong>
+          <span>{s.description}</span>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Problem & solution -->
+  <section class="mk-section">
+    <div class="mk-container">
+      <div class="mk-section-head">
+        <p class="mk-eyebrow">{t.home.solutions.eyebrow}</p>
+        <h2 class="mk-h2">{t.problem.title}</h2>
+      </div>
+      <div class="mk-grid mk-grid-3">
+        {t.problem.problems.map((item, i) => (
+          <div class:list={['mk-card', i === 0 ? 'mk-tint-rose' : i === 1 ? 'mk-tint-amber' : 'mk-tint-blue']}>
+            <h3 class="mk-h3">{item.title}</h3>
+            <p>{item.desc}</p>
+          </div>
+        ))}
+      </div>
+      <p class="mk-lead">{t.problem.transition}</p>
+      <div class="mk-grid mk-grid-3 mk-gap-top">
+        {t.problem.solutions.map((item) => (
+          <div class="mk-card mk-tint-teal">
+            <span class="mk-icon"><Icon name="check" /></span>
+            <h3 class="mk-h3">{item.title}</h3>
+            <p>{item.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Solution pillars -->
+  <section class="mk-section">
+    <div class="mk-container">
+      <div class="mk-section-head">
+        <p class="mk-eyebrow">{t.home.solutions.eyebrow}</p>
+        <h2 class="mk-h2">{t.home.solutions.title}</h2>
+        <p class="mk-lead">{t.home.solutions.sub}</p>
+      </div>
+      <div class="mk-grid mk-grid-3">
+        {solutions.map((solution, i) => (
+          <a
+            class:list={['mk-card mk-card-link', tints[i % tints.length]]}
+            href={L(`/solusi/${solution.id.replace(/-(id|en)$/, '')}/`)}
+          >
+            <span class="mk-icon"><Icon name={solutionIcons[i % solutionIcons.length]} /></span>
+            <h3 class="mk-h3">{solution.data.title}</h3>
+            <p>{solution.data.summary}</p>
+            <span class="mk-more">{t.home.solutions.explore} <Icon name="arrow" size={15} /></span>
+          </a>
+        ))}
+      </div>
+      <div class="mk-actions">
+        <a class="mk-btn mk-btn-ghost" href={L('/solusi')}>{t.home.solutions.all}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Platform / features -->
+  <section class="mk-section">
+    <div class="mk-container mk-split">
+      <div>
+        <p class="mk-eyebrow">{t.home.platform.eyebrow}</p>
+        <h2 class="mk-h2">{t.featuresGeneral.title}</h2>
+        <p class="mk-lead">{t.featuresGeneral.sub}</p>
+        <div class="mk-grid mk-grid-2 mk-gap-top">
+          {t.featuresGeneral.items.map((item, i) => (
+            <div class:list={['mk-card', tints[i % tints.length]]}>
+              <span class="mk-icon mk-icon-inline"><Icon name={item.icon} size={19} /></span>
+              <h3 class="mk-h3 mk-gap-sm">{item.heading}</h3>
+              <p>{item.content}</p>
+            </div>
+          ))}
+        </div>
+        <div class="mk-actions">
+          <a class="mk-btn mk-btn-primary" href={L('/produk/device-management-online-dashboard/')}>
+            {t.home.platform.cta} <Icon name="arrow" size={17} />
+          </a>
+        </div>
+      </div>
+      <div class="mk-media">
+        <img src={dashboardVisual.src} alt={t.featuresGeneral.imageAlt} width="800" height="520" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Products -->
+  <section class="mk-section">
+    <div class="mk-container">
+      <div class="mk-section-head">
+        <p class="mk-eyebrow">{t.products.title}</p>
+        <h2 class="mk-h2">{t.productOverview.title}</h2>
+        <p class="mk-lead">{t.productOverview.sub}</p>
+      </div>
+      <div class="mk-grid mk-grid-4">
+        {products.map((product, i) => {
+          const copyItem = t.products.items.find((it) => it.name === product.data.title);
+          const slug = product.id.replace(/-(id|en)$/, '');
+          return (
+            <a class:list={['mk-card mk-card-link', tints[i % tints.length]]} href={L(`/produk/${slug}/`)}>
+              <span class="mk-icon"><Icon name={copyItem?.icon ?? 'database'} /></span>
+              <h3 class="mk-h3">{product.data.title}</h3>
+              <p>{product.data.summary}</p>
+              <span class="mk-more">{t.productDetail.requestQuote} <Icon name="arrow" size={15} /></span>
+            </a>
+          );
+        })}
+      </div>
+      <div class="mk-actions">
+        <a class="mk-btn mk-btn-ghost" href={L('/produk')}>{t.productOverview.more}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works + why -->
+  <section class="mk-section">
+    <div class="mk-container mk-split">
+      <div>
+        <p class="mk-eyebrow">{t.services.title}</p>
+        <h2 class="mk-h2">{t.how.title}</h2>
+        <div class="mk-flow">
+          {t.how.flow.map((step, i) => (
+            <>
+              <span class="mk-flow-chip">{step}</span>
+              {i < t.how.flow.length - 1 && <span class="mk-flow-arrow" aria-hidden="true">→</span>}
+            </>
+          ))}
+        </div>
+        <ol class="mk-steps">
+          {t.how.steps.map((step, i) => (
+            <li class="mk-step">
+              <span class="mk-step-num">0{i + 1}</span>
+              <div>
+                <h3 class="mk-h3">{step.title}</h3>
+                <p>{step.desc}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div>
+        <p class="mk-eyebrow">{t.why.title}</p>
+        <h2 class="mk-h2">{t.why.title}</h2>
+        <div class="mk-grid mk-grid-2 mk-gap-top">
+          {t.why.items.map((item, i) => (
+            <div class:list={['mk-card', tints[i % tints.length]]}>
+              <h3 class="mk-h3">{item.title}</h3>
+              <p>{item.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  {projects.length > 0 && (
+    <section class="mk-section">
+      <div class="mk-container">
+        <div class="mk-section-head">
+          <p class="mk-eyebrow">{t.nav.labels.proyek}</p>
+          <h2 class="mk-h2">{t.home.projects.title}</h2>
+          <p class="mk-lead">{t.home.projects.sub}</p>
+        </div>
+        <div class="mk-grid mk-grid-2">
+          {projects.map((project) => (
+            <a
+              class="mk-card mk-card-link mk-tint-teal"
+              href={L(`/proyek/${project.id.replace(/-(id|en)$/, '')}/`)}
+            >
+              <span class="mk-pill mk-pill-static">{project.data.category}</span>
+              <h3 class="mk-h3 mk-gap-sm">{project.data.title}</h3>
+              <p>{project.data.result}</p>
+              <span class="mk-more">{t.blog.readMore} <Icon name="arrow" size={15} /></span>
+            </a>
+          ))}
+        </div>
+        <div class="mk-actions">
+          <a class="mk-btn mk-btn-ghost" href={L('/proyek')}>{t.home.projects.all}</a>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- Clients & commitments -->
+  <section class="mk-section">
+    <div class="mk-container">
+      <div class="mk-section-head mk-center">
+        <p class="mk-eyebrow">{t.testimonials.title}</p>
+        <h2 class="mk-h2">{t.clients.title}</h2>
+        <p class="mk-lead mk-lead-center">{t.clients.sub}</p>
+      </div>
+      <div class="mk-hero-strip mk-strip-center">
+        {t.clients.items.map((item) => <span class="mk-pill">{item}</span>)}
+      </div>
+      <div class="mk-grid mk-grid-3 mk-gap-top">
+        {t.testimonials.items.map((item, i) => (
+          <div class:list={['mk-card', tints[i % tints.length]]}>
+            <span class="mk-icon"><Icon name="check" /></span>
+            <h3 class="mk-h3">{item.title}</h3>
+            <p>{item.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="mk-section">
+    <div class="mk-container">
+      <div class="mk-section-head">
+        <p class="mk-eyebrow">{t.nav.labels.layanan}</p>
+        <h2 class="mk-h2">{t.home.services.title}</h2>
+        <p class="mk-lead">{t.home.services.sub}</p>
+      </div>
+      <div class="mk-grid mk-grid-4">
+        {t.services.items.map((item, i) => (
+          <div class:list={['mk-card', tints[i % tints.length]]}>
+            <span class="mk-icon"><Icon name={item.icon} /></span>
+            <h3 class="mk-h3">{item.name}</h3>
+            <p>{item.desc}</p>
+          </div>
+        ))}
+      </div>
+      <div class="mk-actions">
+        <a class="mk-btn mk-btn-ghost" href={L('/layanan')}>{t.nav.labels.layanan} <Icon name="arrow" size={16} /></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Latest posts -->
+  {posts.length > 0 && (
+    <section class="mk-section">
+      <div class="mk-container">
+        <div class="mk-section-head">
+          <p class="mk-eyebrow">{t.nav.labels.blog}</p>
+          <h2 class="mk-h2">{t.home.blog.title}</h2>
+          <p class="mk-lead">{t.home.blog.sub}</p>
+        </div>
+        <div class="mk-grid mk-grid-3">
+          {posts.map((post, i) => {
+            const slug = post.id.split('/').slice(1).join('/');
+            return (
+              <a class:list={['mk-card mk-card-link', tints[i % tints.length]]} href={L(`/blog/${slug}/`)}>
+                <span class="mk-pill mk-pill-static">
+                  {post.data.category ?? t.nav.labels.blog} · {dateFmt.format(post.data.pubDate)}
+                </span>
+                <h3 class="mk-h3 mk-gap-sm">{post.data.title}</h3>
+                <p>{post.data.description}</p>
+                <span class="mk-more">{t.blog.readMore} <Icon name="arrow" size={15} /></span>
+              </a>
+            );
+          })}
+        </div>
+        <div class="mk-actions">
+          <a class="mk-btn mk-btn-ghost" href={L('/blog')}>{t.home.blog.all}</a>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- About snippet -->
+  <section class="mk-section">
+    <div class="mk-container">
+      <div class="mk-cta-band">
+        <div>
+          <p class="mk-eyebrow">{t.about.title}</p>
+          <h2 class="mk-h2">{t.about.title}</h2>
+          <p>{t.about.body[0]}</p>
+        </div>
+        <div class="mk-actions">
+          <a class="mk-btn mk-btn-ghost" href={L('/tentang')}>{t.nav.labels.tentang} <Icon name="arrow" size={16} /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="mk-section">
+    <div class="mk-container">
+      <div class="mk-cta-band">
+        <div>
+          <h2 class="mk-h2">{t.homeCta.title}</h2>
+          <p>{t.homeCta.desc}</p>
+        </div>
+        <div class="mk-actions">
+          <a class="mk-btn mk-btn-primary" href={L('/kontak')}>{t.homeCta.cta} <Icon name="arrow" size={17} /></a>
+          <a class="mk-btn mk-btn-ghost" href={L('/produk')}>{t.homeCta.alt}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</article>

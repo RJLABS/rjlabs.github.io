@@ -1,0 +1,36 @@
+{
+  "title": "Connectivity & Gateway",
+  "locale": "en",
+  "summary": "Connect on-site devices to the network and server through a reliable gateway.",
+  "overview": [
+    "The gateway bridges on-site devices and the Chetree server. Devices collect data, the gateway sends it, and the dashboard displays it.",
+    "Connectivity is chosen around the network conditions on site, the number of devices, and delivery needs. Technical details are discussed during consultation.",
+    "With a clear flow, data is still recorded on the device when connectivity drops temporarily, then sent once the network is available."
+  ],
+  "features": [
+    "Device-to-server data bridge",
+    "Scheduled delivery",
+    "Connectivity options",
+    "Supports a centralized flow"
+  ],
+  "useCases": [
+    {
+      "title": "Sites with limited networks",
+      "desc": "Data is stored first, then delivered when connectivity is available."
+    },
+    {
+      "title": "Many measurement points",
+      "desc": "Several devices on one site can feed a single data flow."
+    },
+    {
+      "title": "Server integration",
+      "desc": "On-site data is forwarded to the server and dashboard for monitoring."
+    }
+  ],
+  "relatedProducts": [
+    "gateway",
+    "data-logger",
+    "device-management-online-dashboard"
+  ],
+  "order": 3
+}

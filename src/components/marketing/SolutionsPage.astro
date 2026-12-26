@@ -1,0 +1,70 @@
+---
+import { getCollection } from 'astro:content';
+import MarketingLayout from '@/layouts/MarketingLayout.astro';
+import CtaBand from './CtaBand.astro';
+import Icon from './Icon.astro';
+import { getCopy } from '@/copy';
+import { waGeneralLink } from '@/lib/whatsapp';
+import { localePath, type MarketingLocale } from '@utils/locale';
+
+interface Props {
+  locale: MarketingLocale;
+}
+
+const { locale } = Astro.props;
+const t = getCopy(locale);
+const L = (path: string) => localePath(locale, path);
+const tints = ['mk-tint-teal', 'mk-tint-blue', 'mk-tint-amber', 'mk-tint-rose'];
+const icons = ['waves', 'database', 'router', 'dashboard', 'workflow', 'sparkles'];
+
+const solutions = (await getCollection('solutions'))
+  .filter((item) => item.data.locale === locale)
+  .sort((a, b) => a.data.order - b.data.order);
+---
+
+<MarketingLayout
+  title={t.pages.solusi.title}
+  description={t.pages.solusi.description}
+  section={t.nav.labels.solusi}
+  breadcrumbs={[
+    { name: t.nav.labels.home, path: L('/') },
+    { name: t.nav.labels.solusi, path: L('/solusi') },
+  ]}
+>
+  <section class="mk-page-hero">
+    <div class="mk-container">
+      <p class="mk-eyebrow">{t.nav.labels.solusi}</p>
+      <h1 class="mk-title mk-title-sm">{t.home.solutions.title}</h1>
+      <p class="mk-lead">{t.home.solutions.sub}</p>
+    </div>
+  </section>
+
+  <section class="mk-section">
+    <div class="mk-container">
+      <div class="mk-grid mk-grid-3">
+        {solutions.map((solution, i) => (
+          <a
+            class:list={['mk-card mk-card-link', tints[i % tints.length]]}
+            href={L(`/solusi/${solution.id.replace(/-(id|en)$/, '')}/`)}
+          >
+            <span class="mk-icon"><Icon name={icons[i % icons.length]} /></span>
+            <h2 class="mk-h3">{solution.data.title}</h2>
+            <p>{solution.data.summary}</p>
+            <span class="mk-more">{t.home.solutions.explore} <Icon name="arrow" size={15} /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    eyebrow={t.nav.labels.kontak}
+    title={t.homeCta.title}
+    body={t.homeCta.desc}
+    primaryLabel={t.nav.primaryCta}
+    primaryHref={waGeneralLink(locale)}
+    primaryExternal
+    secondaryLabel={t.nav.labels.kontak}
+    secondaryHref={L('/kontak')}
+  />
+</MarketingLayout>

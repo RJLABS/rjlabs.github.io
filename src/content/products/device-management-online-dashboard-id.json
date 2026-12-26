@@ -1,0 +1,52 @@
+{
+  "title": "Device Management & Online Dashboard",
+  "locale": "id",
+  "summary": "Pantau status perangkat, kelola konfigurasi, dan lihat data real-time serta riwayat lewat browser.",
+  "overview": [
+    "Dashboard online adalah tempat seluruh data dan perangkat dipantau. Lewat browser, tim Anda dapat melihat status perangkat, data terkini, dan riwayat pengukuran dalam satu tampilan.",
+    "Karena tidak perlu memasang aplikasi khusus, akses dapat dilakukan dari komputer kantor maupun ponsel. Data dari berbagai lokasi dikumpulkan di satu tempat, sehingga evaluasi tidak lagi bergantung pada catatan yang terpisah-pisah.",
+    "Dashboard juga menjadi alat pengelolaan perangkat: konfigurasi dapat diperiksa dan disesuaikan, sementara status tiap perangkat membantu tim mengetahui apakah sistem bekerja sebagaimana mestinya."
+  ],
+  "features": [
+    "Status perangkat dan konektivitas dalam satu tampilan.",
+    "Data terkini dan riwayat pengukuran.",
+    "Pengelolaan konfigurasi perangkat dari dashboard.",
+    "Akses lewat browser tanpa instalasi aplikasi."
+  ],
+  "useCases": [
+    {
+      "title": "Pemantauan multi-lokasi",
+      "desc": "Melihat data dari beberapa titik ukur dalam satu dashboard."
+    },
+    {
+      "title": "Operasional harian",
+      "desc": "Memeriksa kondisi terkini dan status perangkat sebelum mengambil tindakan."
+    },
+    {
+      "title": "Evaluasi dan pelaporan",
+      "desc": "Menelusuri riwayat pengukuran untuk analisis dan dokumentasi."
+    }
+  ],
+  "howItWorks": [
+    "Perangkat di lapangan mengirim data ke server.",
+    "Server menyimpan data dan status setiap perangkat.",
+    "Dashboard menampilkan data terkini, riwayat, dan konfigurasi perangkat."
+  ],
+  "specs": [],
+  "faq": [
+    {
+      "question": "Apakah perlu memasang aplikasi untuk mengakses dashboard?",
+      "answer": "Tidak. Dashboard dibuka melalui browser, sehingga dapat diakses dari komputer maupun ponsel tanpa instalasi aplikasi tambahan."
+    },
+    {
+      "question": "Apakah data bisa diakses dari ponsel?",
+      "answer": "Bisa. Tampilan dashboard menyesuaikan ukuran layar, sehingga data terkini dan riwayat tetap dapat dibaca dari ponsel."
+    },
+    {
+      "question": "Bagaimana pengaturan akun dan hak akses pengguna?",
+      "answer": "Pengaturan akun dan hak akses dibahas saat implementasi, disesuaikan dengan struktur tim dan kebutuhan organisasi Anda."
+    }
+  ],
+  "images": [],
+  "order": 4
+}

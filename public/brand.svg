@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 72" fill="none" role="img" aria-label="Chetree — Integrated Smart Solution">
+  <rect x="16" y="28" width="18" height="16" rx="4" fill="#0F7A5A" opacity="0.25"/>
+  <rect x="10" y="34" width="30" height="4" rx="2" fill="#19B394"/>
+  <circle cx="25" cy="36" r="9" fill="none" stroke="#0F7A5A" stroke-width="3"/>
+  <text x="58" y="42" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="700" fill="#0F1A17">Chetree</text>
+  <text x="60" y="60" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10" font-weight="600" letter-spacing="2" fill="#55645F">INTEGRATED SMART SOLUTION</text>
+</svg>

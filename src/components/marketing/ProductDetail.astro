@@ -1,0 +1,210 @@
+---
+import { getCollection } from 'astro:content';
+import MarketingLayout from '@/layouts/MarketingLayout.astro';
+import CtaBand from './CtaBand.astro';
+import Icon from './Icon.astro';
+import { getCopy } from '@/copy';
+import { waProductLink } from '@/lib/whatsapp';
+import { localePath, type MarketingLocale } from '@utils/locale';
+
+interface Props {
+  locale: MarketingLocale;
+  product: any;
+}
+
+const { locale, product } = Astro.props;
+const t = getCopy(locale);
+const L = (path: string) => localePath(locale, path);
+const p = product.data;
+const slug = product.id.replace(/-(id|en)$/, '');
+const tints = ['mk-tint-teal', 'mk-tint-blue', 'mk-tint-amber', 'mk-tint-rose'];
+
+const otherProducts = (await getCollection('products'))
+  .filter((item) => item.data.locale === locale && item.id !== product.id)
+  .sort((a, b) => a.data.order - b.data.order);
+
+const relatedSolutions = (await getCollection('solutions'))
+  .filter((s) => s.data.locale === locale && s.data.relatedProducts.includes(slug))
+  .sort((a, b) => a.data.order - b.data.order);
+---
+
+<MarketingLayout
+  title={p.title}
+  description={p.summary}
+  section={t.nav.labels.produk}
+  kind={{ type: 'Product' }}
+  faq={p.faq}
+  breadcrumbs={[
+    { name: t.nav.labels.home, path: L('/') },
+    { name: t.nav.labels.produk, path: L('/produk') },
+    { name: p.title, path: L(`/produk/${slug}/`) },
+  ]}
+>
+  <section class="mk-page-hero">
+    <div class="mk-container">
+      <a class="mk-back" href={L('/produk')}><Icon name="arrow-left" size={16} /> {t.productDetail.back}</a>
+      <p class="mk-eyebrow">{t.nav.labels.produk}</p>
+      <h1 class="mk-title mk-title-sm">{p.title}</h1>
+      <p class="mk-lead">{p.summary}</p>
+      <div class="mk-actions">
+        <a class="mk-btn mk-btn-primary" href={waProductLink(locale, p.title)} target="_blank" rel="noopener noreferrer">
+          {t.productDetail.requestQuote} <Icon name="arrow" size={17} />
+        </a>
+        <a class="mk-btn mk-btn-ghost" href={L('/kontak')}>{t.nav.labels.kontak}</a>
+      </div>
+    </div>
+  </section>
+
+  {p.overview.length > 0 && (
+    <section class="mk-section">
+      <div class="mk-container mk-container-narrow">
+        <div class="mk-prose">
+          {p.overview.map((para: string) => <p>{para}</p>)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {(p.features.length > 0 || p.useCases.length > 0) && (
+    <section class="mk-section">
+      <div class="mk-container mk-split">
+        {p.features.length > 0 && (
+          <div>
+            <p class="mk-eyebrow">{t.productDetail.features}</p>
+            <h2 class="mk-h2">{t.productDetail.features}</h2>
+            <ul class="mk-check-list">
+              {p.features.map((feature: string) => (
+                <li><Icon name="check" size={17} /> <span>{feature}</span></li>
+              ))}
+            </ul>
+          </div>
+        )}
+        {p.useCases.length > 0 && (
+          <div>
+            <p class="mk-eyebrow">{t.productDetail.useCases}</p>
+            <h2 class="mk-h2">{t.productDetail.useCases}</h2>
+            <div class="mk-grid mk-grid-2 mk-gap-top">
+              {p.useCases.map((uc: any, i: number) => (
+                <div class:list={['mk-card', tints[i % tints.length]]}>
+                  <h3 class="mk-h3">{uc.title}</h3>
+                  <p>{uc.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+    </section>
+  )}
+
+  {p.howItWorks.length > 0 && (
+    <section class="mk-section">
+      <div class="mk-container mk-container-narrow">
+        <p class="mk-eyebrow">{t.productDetail.howItWorks}</p>
+        <h2 class="mk-h2">{t.productDetail.howItWorks}</h2>
+        <ol class="mk-steps">
+          {p.howItWorks.map((step: string, i: number) => (
+            <li class="mk-step">
+              <span class="mk-step-num">0{i + 1}</span>
+              <p>{step}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  )}
+
+  <section class="mk-section">
+    <div class="mk-container mk-container-narrow">
+      <p class="mk-eyebrow">{t.productDetail.specs}</p>
+      <h2 class="mk-h2">{p.specs.length > 0 ? t.productDetail.specs : t.productDetail.customSpecsTitle}</h2>
+      {p.specs.length > 0 ? (
+        <div class="mk-table-wrap mk-gap-top">
+          <table class="mk-table">
+            <tbody>
+              {p.specs.map((spec: any) => (
+                <tr>
+                  <td>{spec.label}</td>
+                  <td>{spec.value}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : (
+        <p class="mk-lead">{t.productDetail.customSpecsBody}</p>
+      )}
+    </div>
+  </section>
+
+  {p.faq.length > 0 && (
+    <section class="mk-section">
+      <div class="mk-container mk-container-narrow">
+        <p class="mk-eyebrow">FAQ</p>
+        <h2 class="mk-h2">{t.productDetail.faqTitle}</h2>
+        <div class="mk-faq mk-gap-top">
+          {p.faq.map((item: any) => (
+            <details>
+              <summary>{item.question}</summary>
+              <div class="mk-faq-body"><p>{item.answer}</p></div>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {relatedSolutions.length > 0 && (
+    <section class="mk-section">
+      <div class="mk-container">
+        <div class="mk-section-head">
+          <p class="mk-eyebrow">{t.productDetail.relatedSolutions}</p>
+          <h2 class="mk-h2">{t.productDetail.relatedSolutions}</h2>
+        </div>
+        <div class="mk-grid mk-grid-3">
+          {relatedSolutions.map((solution, i) => (
+            <a
+              class:list={['mk-card mk-card-link', tints[i % tints.length]]}
+              href={L(`/solusi/${solution.id.replace(/-(id|en)$/, '')}/`)}
+            >
+              <h3 class="mk-h3">{solution.data.title}</h3>
+              <p>{solution.data.summary}</p>
+              <span class="mk-more">{t.home.solutions.explore} <Icon name="arrow" size={15} /></span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="mk-section">
+    <div class="mk-container">
+      <div class="mk-section-head">
+        <p class="mk-eyebrow">{t.productDetail.related}</p>
+        <h2 class="mk-h2">{t.productDetail.related}</h2>
+      </div>
+      <div class="mk-grid mk-grid-3">
+        {otherProducts.map((item, i) => (
+          <a
+            class:list={['mk-card mk-card-link', tints[i % tints.length]]}
+            href={L(`/produk/${item.id.replace(/-(id|en)$/, '')}/`)}
+          >
+            <h3 class="mk-h3">{item.data.title}</h3>
+            <p>{item.data.summary}</p>
+            <span class="mk-more">{t.productDetail.requestQuote} <Icon name="arrow" size={15} /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    title={t.homeCta.title}
+    body={t.homeCta.desc}
+    primaryLabel={t.productDetail.requestQuote}
+    primaryHref={waProductLink(locale, p.title)}
+    primaryExternal
+    secondaryLabel={t.productDetail.back}
+    secondaryHref={L('/produk')}
+  />
+</MarketingLayout>
