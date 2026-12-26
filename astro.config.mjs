@@ -23,16 +23,6 @@ export default defineConfig({
         replacesTitle: false,
       },
       favicon: '/favicon.svg',
-      social: [
-        {
-          icon: 'github',
-          label: 'GitHub',
-          href: 'https://github.com/RJLABS/rjlabs.github.io',
-        },
-      ],
-      editLink: {
-        baseUrl: 'https://github.com/RJLABS/rjlabs.github.io/edit/main/',
-      },
       customCss: [
         './src/styles/custom.css',
         '@fontsource-variable/inter',

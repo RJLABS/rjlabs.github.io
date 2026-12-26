@@ -23,7 +23,7 @@ Requires Node.js 24 (see `.nvmrc`).
 
 ```text
 .
-├── astro.config.mjs            # Starlight config: title, sidebar, social links, site URL
+├── astro.config.mjs            # Starlight config: title, sidebar, locales, site URL
 ├── public/
 │   ├── favicon.svg             # browser tab icon
 │   ├── robots.txt              # crawler rules + sitemap URL
