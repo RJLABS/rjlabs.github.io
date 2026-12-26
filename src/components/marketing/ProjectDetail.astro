@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
 import MarketingLayout from '@/layouts/MarketingLayout.astro';
 import CtaBand from './CtaBand.astro';
 import Icon from './Icon.astro';
@@ -81,7 +82,13 @@ const cards = [
       {gallery.length > 0 && (
         <div class="mk-gallery">
           {gallery.map((img) => (
-            <img src={img.src} alt={`${p.title} — ${t.featuresGeneral.imageAlt}`} width={img.width} height={img.height} loading="lazy" />
+            <Image
+              src={img}
+              alt={`${p.title} — ${t.featuresGeneral.imageAlt}`}
+              widths={[400, 700, 1000]}
+              sizes="(max-width: 62rem) 100vw, 480px"
+              loading="lazy"
+            />
           ))}
         </div>
       )}

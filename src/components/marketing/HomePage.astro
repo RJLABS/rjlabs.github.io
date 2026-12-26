@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
 import heroVisual from '../../assets/hero-monitoring.svg';
 import dashboardVisual from '@images/hero/mainDashboard.png';
 import Icon from './Icon.astro';
@@ -157,7 +158,13 @@ const stats = [t.stats.mainStat, ...t.stats.items];
         </div>
       </div>
       <div class="mk-media">
-        <img src={dashboardVisual.src} alt={t.featuresGeneral.imageAlt} width="800" height="520" loading="lazy" />
+        <Image
+          src={dashboardVisual}
+          alt={t.featuresGeneral.imageAlt}
+          widths={[420, 640, 900]}
+          sizes="(max-width: 62rem) 100vw, 480px"
+          loading="lazy"
+        />
       </div>
     </div>
   </section>
