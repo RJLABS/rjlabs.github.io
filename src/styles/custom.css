@@ -78,7 +78,7 @@ header.header {
   border-bottom: 1px solid var(--ch-border) !important;
 }
 
-/* Main frame background: soft brand glows + faint grid on the landing page */
+/* Main frame background: soft brand glows */
 .main-frame {
   background-color: var(--sl-color-bg);
   background-image:
@@ -87,16 +87,6 @@ header.header {
   background-repeat: no-repeat;
 }
 
-.page:has(.landing-root) .main-frame {
-  background-image:
-    radial-gradient(44rem 28rem at 90% 0%, rgba(25, 179, 148, 0.17), transparent 66%),
-    radial-gradient(38rem 26rem at -4% 24%, rgba(56, 189, 248, 0.11), transparent 66%),
-    radial-gradient(38rem 28rem at 80% 72%, rgba(251, 191, 36, 0.08), transparent 66%),
-    linear-gradient(var(--ch-grid-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--ch-grid-line) 1px, transparent 1px);
-  background-size: auto, auto, auto, 46px 46px, 46px 46px;
-  background-attachment: fixed;
-}
 
 /* ---------- Header controls ---------- */
 header site-search button {
@@ -122,65 +112,6 @@ starlight-lang-select label {
 
 starlight-theme-select label {
   --sl-select-width: 7.5em !important;
-}
-
-/* ---------- Splash hero ---------- */
-.hero {
-  padding-block: clamp(2.75rem, 6vw, 4.5rem) clamp(1.5rem, 3vw, 2.25rem);
-}
-
-.hero .title,
-.hero h1 {
-  font-family: var(--ch-display);
-  font-weight: 800;
-  font-size: clamp(2.45rem, 5vw, 3.85rem);
-  line-height: 1.04;
-  letter-spacing: -0.045em;
-  color: var(--ch-heading);
-  background: none;
-  -webkit-text-fill-color: currentColor;
-}
-
-.hero .tagline {
-  font-size: clamp(1.04rem, 1.3vw, 1.18rem);
-  line-height: 1.72;
-  color: var(--ch-muted);
-  max-width: 41rem;
-}
-
-.hero .actions a.button {
-  border-radius: 0.5rem;
-  padding: 0.68rem 1.2rem;
-  font-weight: 600;
-  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, border-color 0.15s ease;
-}
-
-.hero .actions a.button:hover {
-  transform: translateY(-1px);
-}
-
-.hero .actions a.button.primary {
-  background: linear-gradient(135deg, #19b394, #0f7a5a);
-  border-color: transparent;
-  color: #ffffff;
-  box-shadow: 0 12px 26px -12px rgba(25, 179, 148, 0.8);
-}
-
-.hero .actions a.button.secondary {
-  border: 1px solid var(--ch-border-strong);
-  background: var(--ch-card-bg-solid);
-  color: var(--ch-heading);
-}
-
-.hero .actions a.button.secondary:hover {
-  border-color: var(--ch-eyebrow);
-  background: var(--ch-chip-bg);
-}
-
-@media (max-width: 50rem) {
-  .hero {
-    padding-block: 2rem 1.25rem;
-  }
 }
 
 /* ---------- Sidebar (reference-style category card + active pill) ---------- */
@@ -485,15 +416,6 @@ main h1#_top {
 .right-sidebar-panel starlight-toc nav a:hover,
 .right-sidebar-panel starlight-toc nav a[aria-current='true'] {
   color: var(--ch-eyebrow);
-}
-
-/* ---------- Landing page tuning ---------- */
-.page:has(.landing-root) .sl-container {
-  max-width: 72rem;
-}
-
-.sl-markdown-content .card-grid .card {
-  border-radius: 0.65rem;
 }
 
 /* Scrollbar (subtle) */
